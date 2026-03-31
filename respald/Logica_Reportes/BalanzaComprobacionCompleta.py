@@ -42,7 +42,7 @@ class BalanzaCompleta:
         documento["Mes"] = self.variables.nombre_mes()
         documento["Prog"] = self.variables.date_movement_config_document().month
         documento["Año"] = self.variables.date_movement_config_document().year
-        documento["Resultado"] = 0
+        documento["Resultado"] = 0.0
         prefijos = documento["Cuenta"].str.split("-").str[0]
         documento["Prefijo_Cuenta"] = pd.to_numeric(prefijos, errors='coerce')
         

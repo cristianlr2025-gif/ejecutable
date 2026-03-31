@@ -245,7 +245,7 @@ class SaldosBalanzaCarteraController:
         df_filtrado = documento_balanza[documento_balanza["SaldoFinalAcreedor"] != 0]
         idx_max = df_filtrado.groupby("idCliente")["SaldoFinalAcreedor"].idxmax()
 
-        documento_balanza["Saldo_En_Cartera"] = 0
+        documento_balanza["Saldo_En_Cartera"] = 0.0
 
         mask = documento_balanza.index.isin(idx_max)
 

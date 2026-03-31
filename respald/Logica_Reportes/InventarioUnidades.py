@@ -63,7 +63,7 @@ class InventarioUnidades():
             df1["Año"] = "A" + df1["Año"].map(str)
             df1["Año Fab"] = "A" + df1["Año Fab"].fillna(0).astype(int).astype(str)
             columnas_float=df1.select_dtypes(include=float).columns.tolist()
-            df1[columnas_float] = df1[columnas_float].fillna(0).applymap(lambda x: f"{x:.2f}")
+            df1[columnas_float] = df1[columnas_float].fillna(0).apply(lambda col: col.map(lambda x: f"{x:.2f}"))
         
         self.variables.guardar_datos_dataframe(nombre_doc, df1, self.concesionario)
     
