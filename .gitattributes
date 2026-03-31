@@ -1,0 +1,4 @@
+# Ignorar TODOS los archivos y carpetas excepto /dist/*.exe
+* -export-ignore
+/dist/
+/dist/*.exe

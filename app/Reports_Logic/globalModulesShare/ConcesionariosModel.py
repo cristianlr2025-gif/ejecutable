@@ -1,0 +1,11 @@
+# ===================
+# DESARROLLADOR
+# RMPG - LUIS ANGEL VALLEJO PEREZ
+# ===================
+class Concesionarios:
+    def __init__(self):
+        self.concesionarioRioBravo = "KWRB"
+        self.concesionarioEste = "KWESTE"
+        self.concesionarioSur = "KWSUR"
+        self.concesionarioSonora = "KWSON"
+        self.concesionarioKREI = "KWKREI"

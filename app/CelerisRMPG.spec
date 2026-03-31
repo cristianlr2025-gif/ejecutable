@@ -1,0 +1,114 @@
+# -*- mode: python ; coding: utf-8 -*-
+from PyInstaller.utils.hooks import collect_all
+
+datas = [
+    (
+        'Reports_Logic/globalModulesShare/.env', 
+        'Reports_Logic/globalModulesShare'
+    )
+        ]
+# KENWORTH RIO BRAVO REPORTS DOCUMENTS
+binaries = [
+    ('InicioSesion.pyd', '.'),
+    ('Reports_Logic/globalModulesShare/kuchotsa.pyd', '.'),
+    ('Reports_Logic/globalModulesShare/VersionCheck.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/AnexosYMovimientosContabilidad.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/BackOrders.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/BalanzaComprobacionCompleta.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/Compras.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/Contabilidad.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/ContabilidadBalanzaComprobacion.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/ContabilidadCarteraClientes.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/Contabilidad_CYF.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/Contabilidad_FacturaProveedoresFormaPago.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/Credito.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/Financiero.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/Inventario.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/InventarioUnidades.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/OrdenesDeServicio.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/PagoClientes.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/Refacciones.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/SaldosBalanzaCartera.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/SalidasEnVale.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/SeguimientoCores.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/ServicioDetallado.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/TrabajoPorTecnicos.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/TrabajosPorEstado.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/VentasPerdidas.pyd', '.'),
+]
+
+hiddenimports = [
+    'Reports_Logic.globalModulesShare.ContenedorVariables', 
+    'Reports_Logic.globalModulesShare.ConcesionariosModel',
+    'Reports_Logic.KenworthEste.Logica_Reportes.ServicioDetallado',
+    'Reports_Logic.globalModulesShare.mensajes_alertas',
+    'Reports_Logic.globalModulesShare.kuchotsa',
+    'Reports_Logic.globalModulesShare.icono',
+    'Reports_Logic.globalModulesShare.documentos_json',
+    'Reports_Logic.Home',
+    'Front.inicio_sesion',
+    'Reports_Logic.globalModulesShare.resources',
+    'Reports_Logic.globalModulesShare.VersionCheck',
+    ]
+tmp_ret = collect_all('pandas')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('numpy')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('openpyxl')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('tkinter')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('subprocess')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('time')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('requests')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('json')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('pathlib')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('PyQt6')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('dotenv')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+
+
+a = Analysis(
+    ['login.py'],
+    pathex=[],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.datas,
+    [],
+    name='CelerisRMPG',
+    debug=True,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=True,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon=['icono2.ico'],
+)
+
+

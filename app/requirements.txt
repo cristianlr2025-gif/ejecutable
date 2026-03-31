@@ -1,0 +1,12 @@
+beautifulsoup4
+numpy
+openpyxl
+pandas
+psutil
+PyQt6
+python-dotenv
+python_dateutil
+Requests
+urllib3
+xlrd
+pyinstaller
