@@ -17,20 +17,26 @@
    <string notr="true">#w_login{
 	border-top-right-radius: 10px;
 	border-bottom-right-radius: 10px;
+	background-color: qconicalgradient(cx:1, cy:0, angle:174.1, stop:0 rgba(0, 112, 169, 255), stop:0.585227 rgba(255, 255, 255, 255));
+}
+#w_panelderecho_login{
+	background-color: rgb(245, 245, 245);
+	border-radius:15px;
 }
 #btn_aceptar_ingreso{
-	background-color: rgb(76, 175, 80);
-	border-radius: 12px;
-	color: rgb(255, 255, 255);
+	background-color: rgb(255, 255, 255);
+	border-radius: 5px;
+	color: rgb(0, 0, 0);
+	text-transform: uppercase;
 }
-#btn_aceptar_ingreso:hover{
-	background-color: rgb(0, 194, 12);
+#btn_aceptar_ingreso:pressed{
+	background-color: rgb(216, 216, 216);
 }
 *[objectName *=&quot;btn_manejoventana&quot;]{
 	background-color: transparent;
 }
 *[objectName *=&quot;txt&quot;]{
-	background-color: #BDC3C7;
+	background-color: rgb(255, 255, 255);
 	color:	rgb(0, 0, 0);
 	font-size: 14px;
 	font-family:Arial;
@@ -39,7 +45,8 @@
 font-family:Arial;
 font-weight: bold;
 font-size: 20px;
-color: #BDC3C7;
+color: #rgb(255, 255, 255);
+text-transform:uppercase;
 }
 #label_2{
 	image: url(:/Source/logo_analytics.png);
@@ -62,7 +69,7 @@ color: #BDC3C7;
     <number>0</number>
    </property>
    <item row="0" column="0">
-    <widget class="QWidget" name="widget" native="true">
+    <widget class="QWidget" name="contenedorGlobal" native="true">
      <property name="styleSheet">
       <string notr="true"/>
      </property>
@@ -82,17 +89,14 @@ color: #BDC3C7;
        </size>
       </property>
       <property name="styleSheet">
-       <string notr="true">#w_login{
-	background-color: qconicalgradient(cx:1, cy:0.955, angle:13.7, stop:0.136364 rgba(89, 89, 89, 255), stop:0.694444 rgba(69, 69, 69, 255));
-	box-shadow: 5px 5px 50px rgba(0, 0, 0, 20);
-}</string>
+       <string notr="true"/>
       </property>
       <widget class="QLabel" name="label">
        <property name="geometry">
         <rect>
-         <x>30</x>
+         <x>10</x>
          <y>15</y>
-         <width>171</width>
+         <width>211</width>
          <height>23</height>
         </rect>
        </property>
@@ -139,7 +143,7 @@ color: #BDC3C7;
        <property name="geometry">
         <rect>
          <x>20</x>
-         <y>90</y>
+         <y>83</y>
          <width>191</width>
          <height>25</height>
         </rect>
@@ -163,8 +167,8 @@ color: #BDC3C7;
       <widget class="QPushButton" name="btn_aceptar_ingreso">
        <property name="geometry">
         <rect>
-         <x>40</x>
-         <y>124</y>
+         <x>46</x>
+         <y>121</y>
          <width>141</width>
          <height>31</height>
         </rect>
@@ -186,7 +190,7 @@ color: #BDC3C7;
         <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="text">
-        <string>Aceptar</string>
+        <string>ingresar</string>
        </property>
       </widget>
      </widget>
@@ -200,10 +204,7 @@ color: #BDC3C7;
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">QWidget{
-	background-color: #BDC3C7;
-	border-radius:25px;
-}</string>
+       <string notr="true"/>
       </property>
       <widget class="QLabel" name="label_2">
        <property name="geometry">
@@ -218,7 +219,6 @@ color: #BDC3C7;
         <string notr="true">QLabel{
 	border-radius: 0px;
 	border-image: url(:/imgs/LOGO_KREI.png);
-		box-shadow: 5px 5px 50px rgba(0, 0, 0, 20);
 }</string>
        </property>
        <property name="text">
@@ -228,7 +228,7 @@ color: #BDC3C7;
       <widget class="QPushButton" name="btn_manejoventana_2">
        <property name="geometry">
         <rect>
-         <x>210</x>
+         <x>10</x>
          <y>10</y>
          <width>21</width>
          <height>21</height>
@@ -254,7 +254,7 @@ color: #BDC3C7;
       <widget class="QPushButton" name="btn_manejoventana">
        <property name="geometry">
         <rect>
-         <x>187</x>
+         <x>35</x>
          <y>10</y>
          <width>21</width>
          <height>21</height>

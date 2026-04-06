@@ -12,7 +12,7 @@ from Reports_Logic.globalModulesShare.VersionCheck import VersionCheckController
 from Reports_Logic.globalModulesShare.resources import *
 from Reports_Logic.globalModulesShare import *
 from dotenv import load_dotenv
-from Front.inicio_sesion import Ui_Form
+from Reports_Logic.ventanaspy.inicio_sesion import Ui_Form
 from Reports_Logic.globalModulesShare.mensajes_alertas import Mensajes_Alertas
 from Reports_Logic.globalModulesShare.kuchotsa import *
 from Reports_Logic.Home import PrincipalWindow
