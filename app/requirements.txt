@@ -10,3 +10,4 @@ Requests
 urllib3
 xlrd
 pyinstaller
+polars[all]

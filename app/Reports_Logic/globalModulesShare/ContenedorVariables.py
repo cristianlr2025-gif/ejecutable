@@ -12,6 +12,7 @@ import locale
 from dateutil import parser
 from openpyxl import *
 import xlrd
+import polars as pl
 
 from .documentos_json import creacion_json
 locale.setlocale(locale.LC_TIME, 'es_ES.UTF-8')
@@ -150,6 +151,27 @@ class Variables:
         else:
             dataframe.to_csv(ruta_csv, encoding="utf-8-sig", index=False)
             dataframe.to_excel(ruta_excel, index=False)
+
+    def guardar_datos_dataframe_polar(self, nombre_documento, dataframe, concesionario = None):
+        ruta_csv, ruta_excel = self.comprobar_reporte_documento_rutas(nombre_documento, concesionario)
+        
+        # Determinar extensión de la ruta devuelta
+        if ruta_csv is None:
+            extension_documento_ruta_devuelta = os.path.basename(ruta_excel).split(".")[1]
+        else:
+            extension_documento_ruta_devuelta = os.path.basename(ruta_csv).split(".")[1]
+        
+        extensión_documento_insertado = nombre_documento.split(".")[1]
+        
+        # Guardar según la extensión
+        if extension_documento_ruta_devuelta == extensión_documento_insertado:
+            # Polars para Excel (requiere xlsxwriter)
+            dataframe.write_excel(ruta_excel, worksheet="Datos")
+        else:
+            # Polars para CSV
+            dataframe.write_csv(ruta_csv, encoding="utf-8-sig")
+            # Polars para Excel
+            dataframe.write_excel(ruta_excel, worksheet="Datos")
             
     def guardar_xls(self, nombre_documento, dataframe, concesionario = None):
         ruta_devuelta_csv, ruta_devuelta_excel = self.comprobar_reporte_documento_rutas(nombre_documento, concesionario)

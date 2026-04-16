@@ -425,6 +425,7 @@ class trabajohilo(QThread):
             "VPTUXTLA1.xls" : kwe.VentasPerdidasTuxtla1,
             "VPOAXACA.xls" : kwe.VentasPerdidasOaxaca,
             "VPTUXTLA2.xls" : kwe.VentasPerdidasTuxtla2,
+            "NCP.xlsx":kwe.NotaCreditoProveedor
         }
         while True:
             carpeta_de_trabajos = os.listdir(self.variables.ruta_Trabajos_kwe)

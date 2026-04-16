@@ -28,6 +28,7 @@ from .Logica_Reportes.Contabilidad_CYF import CYFCAnalisis, CFDIs
 from .Logica_Reportes.BalanzaComprobacionCompleta import BalanzaCompleta
 from .Logica_Reportes.Inventario import InventarioContabilidad
 from .Logica_Reportes.Refacciones import Ventas
+from .Logica_Reportes.NotaCreditoProveedor import NotaCreditoProveedor
 
 class KenworthConnect():
     def __init__(self):
@@ -182,5 +183,7 @@ class KenworthConnect():
         CFDIs().reporteCFDsMensual()
     def CFDIsContabilidadCierre(self):
         CFDIs().reporteCFDsCierre()
+    def NotaCreditoProveedor(self):
+        NotaCreditoProveedor()
         
     
