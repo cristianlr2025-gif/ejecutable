@@ -35,6 +35,7 @@ binaries = [
     ('Reports_Logic/KenworthEste/Logica_Reportes/TrabajoPorTecnicos.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/TrabajosPorEstado.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/VentasPerdidas.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/NotaCreditoProveedor.pyd', '.'),
 ]
 
 hiddenimports = [
@@ -83,6 +84,10 @@ datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('lxml')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('charset_normalizer')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('fastexcel')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('xlsxwriter')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 

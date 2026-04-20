@@ -169,7 +169,7 @@ class Variables:
             dataframe.write_excel(ruta_excel, worksheet="Datos")
         else:
             # Polars para CSV
-            dataframe.write_csv(ruta_csv, encoding="utf-8-sig")
+            dataframe.write_csv(ruta_csv)
             # Polars para Excel
             dataframe.write_excel(ruta_excel, worksheet="Datos")
             
