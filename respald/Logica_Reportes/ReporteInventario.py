@@ -1,0 +1,62 @@
+import os
+import polars as pl
+from ...globalModulesShare.ContenedorVariables import Variables
+from ...globalModulesShare.ConcesionariosModel import Concesionarios
+class ReporteInventarioClass:
+    def __init__(self):
+        self.concesionario = Concesionarios().concesionarioEste
+        self.variables = Variables()
+        self.nombre_doc = "RIE.xlsx"
+        path = os.path.join(self.variables.ruta_Trabajos_kwe, self.nombre_doc)
+        mapData = {
+            'Id.Inventario':pl.String,
+            'FechaInventario':pl.String,
+            'Estado':pl.String,
+            'Stand':pl.String,
+            'NombreStand':pl.String,
+            'Id.Sucursal':pl.String,
+            'NombreSucursal':pl.String,
+            'Id.Almacén':pl.String,
+            'NombreAlmacén':pl.String,
+            'Observaciones':pl.String,
+            'TipoConteo':pl.String,
+            'Usuario Alta':pl.String,
+            'Usuario Autoriza':pl.String,
+            'Usuario Ajusta':pl.String,
+            'Fecha Autoriza':pl.String,
+            'Fecha Cierre':pl.String,
+            'Fecha Ajuste':pl.String,
+            'Diferencias':pl.Decimal(20,2),
+            'Costo Total':pl.Decimal(20,2)
+        }
+        data = pl.read_excel(path, sheet_id=2, schema_overrides=mapData)
+        data = (
+            data.with_columns(
+                pl.col('Stand').str.split(by=',')
+            )
+            .explode('Stand')
+            .with_columns(
+                pl.col('Stand').str.strip_chars()
+            )
+        )
+        for columnaFecha in data.columns:
+            if 'fecha' in columnaFecha.lower():
+                data = data.with_columns(
+                    pl.col(columnaFecha).str.to_date(format='%Y-%m-%d %H:%M:%S', strict=False)
+                )
+        data = data.with_columns(
+            pl.col('FechaInventario')
+            .map_elements(self.variables.nombre_mes_completo_base_columna, return_dtype=pl.String)
+            .alias('Mes')
+        )
+        data = data.with_columns(
+            pl.col('FechaInventario')
+            .map_elements(self.variables.nombre_año_completo_base_columna, return_dtype=pl.String)
+            .alias('Año')
+        )
+        data = data.with_columns(
+            (pl.lit('STAND-')+pl.col('Stand')).alias('NombreStand')
+        )
+        self.variables.guardar_datos_dataframe_polar(
+                self.nombre_doc, data, self.concesionario
+            )

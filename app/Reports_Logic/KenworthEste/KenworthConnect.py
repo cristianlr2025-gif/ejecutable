@@ -29,33 +29,26 @@ from .Logica_Reportes.BalanzaComprobacionCompleta import BalanzaCompleta
 from .Logica_Reportes.Inventario import InventarioContabilidad
 from .Logica_Reportes.Refacciones import Ventas
 from .Logica_Reportes.NotaCreditoProveedor import NotaCreditoProveedor
+from .Logica_Reportes.ReporteInventario import ReporteInventarioClass
 
 class KenworthConnect():
     def __init__(self):
         self.saldosCarteraBalanza = SaldosBalanzaCarteraController()
         self.trabajosTecnicosServicioDetallado  = TrabajosPorTecnicosController()
-        
     def cartera_saldos_kweste1004(self):
         self.saldosCarteraBalanza.cartera()
-    
     def cartera_saldos_kweste2001(self):
         self.saldosCarteraBalanza.cartera2001()
-    
     def balanza_saldos_kweste1004(self):
         self.saldosCarteraBalanza.balanza()
-    
     def balanza_saldos_kweste2001(self):
         self.saldosCarteraBalanza.balanza2001()
-    
     def cartera_saldos_kweste_mes1004(self):
         self.saldosCarteraBalanza.cartera_mes()
-    
     def cartera_saldos_kweste_mes2001(self):
         self.saldosCarteraBalanza.cartera_mes2001()
-    
     def balanza_saldos_kweste_mes1004(self):
         self.saldosCarteraBalanza.balanza_mes()
-    
     def balanza_saldos_kweste_mes2001(self):
         self.saldosCarteraBalanza.balanza_mes2001()
     def Credito(self):
@@ -80,19 +73,14 @@ class KenworthConnect():
         InventarioUnidades().inventarioKWESTE()
     def ServicioDetallado(self):
         ServicioDetallado().obtenerDocumentoServicioDetallado()
-        
     def ServicioDetalladoTecnicos(self):
         self.trabajosTecnicosServicioDetallado.ejecutarServicioDetallado()
-        
     def TrabajosPorTecnicosFact(self):
         self.trabajosTecnicosServicioDetallado.ejecutarTrabajosPorTecnico()
-    
     def Refacciones(self):
         Refacciones()
-    
     def ResultadosFinancieros(self):
         ResultadosFinancieros()
-        
     def ComprasDetalladoFactSitic(self):
         FactSitic_document().compras_detallado
     def NotasCargoProveedor(self):
@@ -185,5 +173,7 @@ class KenworthConnect():
         CFDIs().reporteCFDsCierre()
     def NotaCreditoProveedor(self):
         NotaCreditoProveedor()
+    def ReporteInventarioConnect(self):
+        ReporteInventarioClass()
         
     

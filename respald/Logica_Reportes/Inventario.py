@@ -39,29 +39,20 @@ class Inventario(Variables):
                 pass
         
         df2["ClasDias"] = df2["Antigüedad"].apply(lambda x:self.ClasDias(x))
-        for column_name in df2.columns:
-            if "fecha entrada" in column_name.lower():
-                df2 = self.variables.global_date_format_mdy_america(df2, column_name)
-            elif "fecha" in column_name.lower():
-                df2 = self.variables.global_date_format_dmy_mexican(df2, column_name)
-
-
         df2.drop(["Fecha_Hoy"], axis=1, inplace=True)
         df_inventarioCosteado = df2.copy()
-        self.variables.guardar_datos_dataframe(self.nombre_doc, df_inventarioCosteado, self.concesionario)
+        
+        columnas_bol=df_inventarioCosteado.select_dtypes(include=bool).columns.tolist()
+        df_inventarioCosteado[columnas_bol] = df_inventarioCosteado[columnas_bol].astype(str)
 
         df_inventarioCosteadoxDia = df2.copy()
-        df_inventarioCosteadoxDia= self.variables.global_date_format_america(df_inventarioCosteadoxDia, "Fecha Entrada")
-        df_inventarioCosteadoxDia= self.variables.global_date_format_dmy_mexican(df_inventarioCosteadoxDia, "Fecha Entrada")
-        df_inventarioCosteadoxDia.drop(["ClasDias"],axis=1,inplace=True)
         df_inventarioCosteadoxDia["Fecha_Dias"] = self.variables.date_movement_config_document()
         df_inventarioCosteadoxDia["ClasSF"] = ""
 
-        
         df_inventarioCosteadoxDia["ClasSF"] = df_inventarioCosteadoxDia.apply(lambda fila:self.ClasSF_TipoDocumento(fila["TipoDocumento"], fila["ClasSF"]),axis=1)
-
-       
         df_inventarioCosteadoxDia["ClasSF"] = df_inventarioCosteadoxDia.apply(lambda fila:self.ClasSF_Almacen(fila["Almacén"],fila["TipoDocumento"], fila["ClasSF"]),axis=1)
+
+
         df_inventarioCosteadoxDia["Marca"] = df_inventarioCosteadoxDia.apply(
             lambda fila: pd.Series(
                 self.marca_inventario(
@@ -71,9 +62,6 @@ class Inventario(Variables):
             axis=1,
         )
         df_inventarioCosteadoxDia["Mes"] = self.variables.nombre_mes_actual_abreviado()
-        df_inventarioCosteadoxDia= self.variables.global_date_format_america(df_inventarioCosteadoxDia, "Fecha_Dias")
-
-        df_inventarioCosteadoxDia= self.variables.global_date_format_mdy_america(df_inventarioCosteadoxDia, "Fecha_Dias")
 
         df_inventarioCosteadoxDia["ClassAlmacen"] = "Inventario"
 
@@ -103,6 +91,24 @@ class Inventario(Variables):
         df_inventarioCosteadoxDia.loc[(df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("con ")) | 
                                      ( df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("consig")), "ClassAlmacen"] = "Consigna"
 
+        columnas_bol=df_inventarioCosteadoxDia.select_dtypes(include=bool).columns.tolist()
+        df_inventarioCosteadoxDia[columnas_bol] = df_inventarioCosteadoxDia[columnas_bol].astype(str)
+
+        columnas_bol=df_inventarioCosteado.select_dtypes(include=bool).columns.tolist()
+        df_inventarioCosteado[columnas_bol] = df_inventarioCosteado[columnas_bol].astype(str)
+
+        for column_name in df_inventarioCosteado.columns:
+            if "fecha entrada" in column_name.lower():
+                df_inventarioCosteado = self.variables.global_date_format_mdy_america(df_inventarioCosteado, column_name)
+            elif "fecha" in column_name.lower():
+                df_inventarioCosteado = self.variables.global_date_format_dmy_mexican(df_inventarioCosteado, column_name)
+        
+        for column_name in df_inventarioCosteadoxDia.columns:
+            if "fecha" in column_name.lower():
+                df_inventarioCosteadoxDia = self.variables.global_date_format_dmy_mexican(df_inventarioCosteadoxDia, column_name)
+
+        self.variables.guardar_datos_dataframe(self.nombre_doc, df_inventarioCosteado, self.concesionario)
+        
         self.variables.guardar_datos_dataframe(self.nombre_doc2, df_inventarioCosteadoxDia, self.concesionario)
 
     def ClasDias(self, valor):
