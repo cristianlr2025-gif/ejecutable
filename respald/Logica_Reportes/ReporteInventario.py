@@ -39,11 +39,19 @@ class ReporteInventarioClass:
                 pl.col('Stand').str.strip_chars()
             )
         )
+
+        data = data.with_columns(
+            pl.col('FechaInventario').str.strptime(pl.Datetime, format='%Y-%m-%d %H:%M:%S', strict=False)
+            .dt.strftime("%H:%M:%S")
+            .alias("HoraInventario")
+        )
+        
         for columnaFecha in data.columns:
             if 'fecha' in columnaFecha.lower():
                 data = data.with_columns(
                     pl.col(columnaFecha).str.to_date(format='%Y-%m-%d %H:%M:%S', strict=False)
                 )
+
         data = data.with_columns(
             pl.col('FechaInventario')
             .map_elements(self.variables.nombre_mes_completo_base_columna, return_dtype=pl.String)

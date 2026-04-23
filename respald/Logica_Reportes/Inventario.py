@@ -18,6 +18,7 @@ class Inventario(Variables):
         df = pd.read_excel(path, sheet_name="Hoja2")
         df = df.replace(to_replace=";", value="-", regex=True)
         df2 = df[df.columns[0:36]].copy()
+# Invetario Costeado        
         df2.insert(loc=27,column="Fecha_Hoy",value=self.variables.date_movement_config_document(), allow_duplicates=False)
         for column_name in df2.columns:
             if "fecha" in column_name.lower():
@@ -41,18 +42,13 @@ class Inventario(Variables):
         df2["ClasDias"] = df2["Antigüedad"].apply(lambda x:self.ClasDias(x))
         df2.drop(["Fecha_Hoy"], axis=1, inplace=True)
         df_inventarioCosteado = df2.copy()
-        
-        columnas_bol=df_inventarioCosteado.select_dtypes(include=bool).columns.tolist()
-        df_inventarioCosteado[columnas_bol] = df_inventarioCosteado[columnas_bol].astype(str)
-
+# Inventario por dia
         df_inventarioCosteadoxDia = df2.copy()
+        df_inventarioCosteadoxDia.drop(['ClasDias'], axis=1, inplace=True)
         df_inventarioCosteadoxDia["Fecha_Dias"] = self.variables.date_movement_config_document()
         df_inventarioCosteadoxDia["ClasSF"] = ""
-
         df_inventarioCosteadoxDia["ClasSF"] = df_inventarioCosteadoxDia.apply(lambda fila:self.ClasSF_TipoDocumento(fila["TipoDocumento"], fila["ClasSF"]),axis=1)
         df_inventarioCosteadoxDia["ClasSF"] = df_inventarioCosteadoxDia.apply(lambda fila:self.ClasSF_Almacen(fila["Almacén"],fila["TipoDocumento"], fila["ClasSF"]),axis=1)
-
-
         df_inventarioCosteadoxDia["Marca"] = df_inventarioCosteadoxDia.apply(
             lambda fila: pd.Series(
                 self.marca_inventario(
@@ -62,38 +58,22 @@ class Inventario(Variables):
             axis=1,
         )
         df_inventarioCosteadoxDia["Mes"] = self.variables.nombre_mes_actual_abreviado()
-
         df_inventarioCosteadoxDia["ClassAlmacen"] = "Inventario"
-
         df_inventarioCosteadoxDia.insert(12, "ClassAlmacen", df_inventarioCosteadoxDia.pop("ClassAlmacen"))
-
         df_inventarioCosteadoxDia.loc[df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("infan"), "ClassAlmacen"] = "Inventario de Seguridad"
-
-
         df_inventarioCosteadoxDia.loc[df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("mx"), "ClassAlmacen"] = "Inventario de Seguridad"
-
         df_inventarioCosteadoxDia.loc[df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("kw45"), "ClassAlmacen"] = "Inventario de Seguridad"
-        
         df_inventarioCosteadoxDia.loc[df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("t380"), "ClassAlmacen"] = "Inventario de Seguridad"
-        
         df_inventarioCosteadoxDia.loc[df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("t680"), "ClassAlmacen"] = "Inventario de Seguridad"
-        
         df_inventarioCosteadoxDia.loc[df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("daf"), "ClassAlmacen"] = "Inventario de Seguridad"
-
         df_inventarioCosteadoxDia.loc[df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("servicio express"), "ClassAlmacen"] = "Inventario de Seguridad"
-        
         df_inventarioCosteadoxDia.loc[df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("ultrashift"), "ClassAlmacen"] = "Inventario de Seguridad"
-
         df_inventarioCosteadoxDia.loc[(df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("rescates")) | 
                                      (df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("rescate")), "ClassAlmacen"] = "Inventario de Seguridad"
-
-
         df_inventarioCosteadoxDia.loc[(df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("con ")) | 
                                      ( df_inventarioCosteadoxDia["Almacén"].str.lower().str.contains("consig")), "ClassAlmacen"] = "Consigna"
-
         columnas_bol=df_inventarioCosteadoxDia.select_dtypes(include=bool).columns.tolist()
         df_inventarioCosteadoxDia[columnas_bol] = df_inventarioCosteadoxDia[columnas_bol].astype(str)
-
         columnas_bol=df_inventarioCosteado.select_dtypes(include=bool).columns.tolist()
         df_inventarioCosteado[columnas_bol] = df_inventarioCosteado[columnas_bol].astype(str)
 
@@ -104,8 +84,10 @@ class Inventario(Variables):
                 df_inventarioCosteado = self.variables.global_date_format_dmy_mexican(df_inventarioCosteado, column_name)
         
         for column_name in df_inventarioCosteadoxDia.columns:
-            if "fecha" in column_name.lower():
+            if "fecha" in column_name.lower() and column_name != "Fecha_Dias":
                 df_inventarioCosteadoxDia = self.variables.global_date_format_dmy_mexican(df_inventarioCosteadoxDia, column_name)
+            elif column_name.lower() == 'fecha_dias':
+                df_inventarioCosteadoxDia = self.variables.global_date_format_mdy_america(df_inventarioCosteadoxDia, column_name)
 
         self.variables.guardar_datos_dataframe(self.nombre_doc, df_inventarioCosteado, self.concesionario)
         
