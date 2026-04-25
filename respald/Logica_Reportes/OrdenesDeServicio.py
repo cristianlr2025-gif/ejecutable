@@ -140,6 +140,7 @@ class OrdenesDeServicio(Variables):
 
         Completo.loc[~Completo['Num_Orden'].duplicated(keep=False), 'SF Unico OS'] = 1
         Completo.loc[Completo['Num_Orden'].duplicated(keep=False) & ~Completo["Num_Orden"].duplicated(keep="first"), 'SF Unico OS'] = 1
+        Completo["Id_Personalizado"] = Completo["Num_Orden"] + " - " + Completo["Sucursal"]
 
         for column_name in Completo.columns:
             if "fecha" in column_name.lower():
@@ -171,7 +172,7 @@ class OrdenesDeServicio(Variables):
             (~Completo_resumido_para_historico["Estado Trabajo"].isin(["Cancelado", "Facturado", ""])) &
             (Completo_resumido_para_historico["Estado Trabajo"].notna())
         ]
-        Completo_resumido_para_historico.drop(["Cantidad Trabajos", "Dias Antigüedad PS", "SF Unico OS"], axis = 1, inplace=True)
+        Completo_resumido_para_historico.drop(["Cantidad Trabajos", "Dias Antigüedad PS", "SF Unico OS", "Id Personalizado"], axis = 1, inplace=True)
 
         self.variables.guardar_datos_dataframe(self.nombre_docHistorico, Completo_resumido_para_historico, self.concesionario)
     

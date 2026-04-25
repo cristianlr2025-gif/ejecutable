@@ -117,13 +117,17 @@ class AnexosYMovimientosContabilidadAnalisis:
         })
         
         df = df.replace(to_replace=';', value='-', regex=True)
+        df["Mes"] = ""
+        df["Año"] = ""
+        df["Mes"] = df["Mes"].astype(object)
+        df["Año"] = df["Año"].astype(object)
         
-        df["Mes"] = self.variables.nombre_mes()
-        df["Año"] = self.variables.date_movement_config_document().year
+        df.loc[:, "Mes"] = self.variables.nombre_mes()
+        anio_actual = str(self.variables.date_movement_config_document().year)
+        df.loc[:, "Año"] = anio_actual
         
         columnas_bol=df.select_dtypes(include=bool).columns.tolist()
-        df[columnas_bol] = df[columnas_bol].astype(str)
-        df["Año"] = df["Año"].map(str)
+        df.loc[:,columnas_bol] = df[columnas_bol].astype(str)
         
         for column_name in df.columns:
             if "fecha" in column_name.lower():
@@ -139,10 +143,14 @@ class AnexosYMovimientosContabilidadAnalisis:
         
         documento = pd.read_excel(path, sheet_name='Hoja2')
         documento = documento.replace(to_replace=';', value='-', regex=True)
-        
-        documento["Mes"] = self.variables.nombre_mes()
-        documento["Año"] = self.variables.date_movement_config_document().year
+        documento["Mes"] = ""
+        documento["Año"] = ""
+        documento["Mes"] = documento["Mes"].astype(object)
         documento["Año"] = documento["Año"].astype(object)
+        
+        documento.loc[:, "Mes"] = self.variables.nombre_mes()
+        anio_actual = str(self.variables.date_movement_config_document().year)
+        documento.loc[:, "Año"] = anio_actual
         documento = documento.sort_values(by="Referencia")
         
         columnas_bol=documento.select_dtypes(include=bool).columns.tolist()
@@ -163,12 +171,12 @@ class AnexosYMovimientosContabilidadAnalisis:
         documento = pd.read_excel(path, sheet_name='Hoja2')
         documento = documento.replace(to_replace=';', value='-', regex=True)
         
-        documento["Mes"] = self.variables.nombre_mes()
-        documento["Año"] = self.variables.date_movement_config_document().year
-        documento["Año"] = documento["Año"].astype(object)
-        documento["Unidad"] = documento["Unidad"].astype(str)
+        documento.loc[:, "Mes"] = self.variables.nombre_mes()
+        anio_actual = str(self.variables.date_movement_config_document().year)
+        documento.loc[:, "Año"] = anio_actual
+        documento.loc[:, "Unidad"] = documento["Unidad"].astype(str)
         unidad = "UN-" + documento["Unidad"]
-        documento["Unidad"] = unidad
+        documento.loc[:, "Unidad"] = unidad
         
         columnas_bol=documento.select_dtypes(include=bool).columns.tolist()
         documento[columnas_bol] = documento[columnas_bol].astype(str)

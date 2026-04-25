@@ -12,6 +12,7 @@ binaries = [
     ('InicioSesion.pyd', '.'),
     ('Reports_Logic/globalModulesShare/kuchotsa.pyd', '.'),
     ('Reports_Logic/globalModulesShare/VersionCheck.pyd', '.'),
+    ('Reports_Logic/KenworthEste/KenworthConnect.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/AnexosYMovimientosContabilidad.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/BackOrders.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/BalanzaComprobacionCompleta.pyd', '.'),
@@ -36,6 +37,7 @@ binaries = [
     ('Reports_Logic/KenworthEste/Logica_Reportes/TrabajosPorEstado.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/VentasPerdidas.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/NotaCreditoProveedor.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Logica_Reportes/ReporteInventario.pyd', '.'),
 ]
 
 hiddenimports = [
@@ -50,6 +52,37 @@ hiddenimports = [
     'Reports_Logic.ventanaspy.inicio_sesion',
     'Reports_Logic.globalModulesShare.resources',
     'Reports_Logic.globalModulesShare.VersionCheck',
+    'Reports_Logic.globalModulesShare.Home_rutas',
+    'Reports_Logic.globalModulesShare.InicialClassObjetivos',
+    'Reports_Logic.ventanaspy.V_ProcesadorGeneral',
+    'Reports_Logic.KenworthEste.Controller.FuncionesBalanzaComprobacionContabilidad',
+    'Reports_Logic.globalModulesShare.Inicio_FechaMovimiento',
+    'Reports_Logic.KenworthEste.KenworthConnect',
+    'Reports_Logic.KenworthEste.Logica_Reportes.AnexosYMovimientosContabilidad',
+    'Reports_Logic.KenworthEste.Logica_Reportes.BackOrders',
+    'Reports_Logic.KenworthEste.Logica_Reportes.BalanzaComprobacionCompleta',
+    'Reports_Logic.KenworthEste.Logica_Reportes.Compras',
+    'Reports_Logic.KenworthEste.Logica_Reportes.Contabilidad',
+    'Reports_Logic.KenworthEste.Logica_Reportes.ContabilidadBalanzaComprobacion',
+    'Reports_Logic.KenworthEste.Logica_Reportes.ContabilidadCarteraClientes',
+    'Reports_Logic.KenworthEste.Logica_Reportes.Contabilidad_CYF',
+    'Reports_Logic.KenworthEste.Logica_Reportes.Contabilidad_FacturaProveedoresFormaPago',
+    'Reports_Logic.KenworthEste.Logica_Reportes.Credito',
+    'Reports_Logic.KenworthEste.Logica_Reportes.Financiero',
+    'Reports_Logic.KenworthEste.Logica_Reportes.Inventario',
+    'Reports_Logic.KenworthEste.Logica_Reportes.InventarioUnidades',
+    'Reports_Logic.KenworthEste.Logica_Reportes.OrdenesDeServicio',
+    'Reports_Logic.KenworthEste.Logica_Reportes.PagoClientes',
+    'Reports_Logic.KenworthEste.Logica_Reportes.Refacciones',
+    'Reports_Logic.KenworthEste.Logica_Reportes.SaldosBalanzaCartera',
+    'Reports_Logic.KenworthEste.Logica_Reportes.SalidasEnVale',
+    'Reports_Logic.KenworthEste.Logica_Reportes.SeguimientoCores',
+    'Reports_Logic.KenworthEste.Logica_Reportes.ServicioDetallado',
+    'Reports_Logic.KenworthEste.Logica_Reportes.TrabajoPorTecnicos',
+    'Reports_Logic.KenworthEste.Logica_Reportes.TrabajosPorEstado',
+    'Reports_Logic.KenworthEste.Logica_Reportes.VentasPerdidas',
+    'Reports_Logic.KenworthEste.Logica_Reportes.NotaCreditoProveedor',
+    'Reports_Logic.KenworthEste.Logica_Reportes.ReporteInventario',
     ]
 tmp_ret = collect_all('pandas')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
@@ -88,6 +121,10 @@ datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('fastexcel')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('xlsxwriter')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('traceback')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+tmp_ret = collect_all('shutil')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 

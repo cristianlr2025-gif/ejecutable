@@ -10,7 +10,6 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 from PyQt6.QtWidgets import *
 from PyQt6.QtGui import QIcon, QPixmap, QBrush, QColor
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
-from webbrowser import *
 from ..globalModulesShare.ContenedorVariables import Variables
 from ..globalModulesShare.Inicio_FechaMovimiento import *
 from .KenworthConnect import *
@@ -94,9 +93,9 @@ class VContabilidadKWESTE(QMainWindow):
         super().closeEvent(event)
         self.closed.emit()
 
-    def Aceptar_callback(self):
+    def Aceptar_callback(self, clicked=False):
         pass
-    def Ayuda_callback(self):
+    def Ayuda_callback(self, clicked=False):
         open_new(self.variables.pdf_contabilidad)
         
     def CodigosCuentas(self):
@@ -117,7 +116,7 @@ class VContabilidadKWESTE(QMainWindow):
         self.ventana_obj = Home_DateMovement()
         self.ventana_obj.show()
 
-    def abrir_ruta_errores(self):
+    def abrir_ruta_errores(self, clicked=False):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
         options |= QFileDialog.Option.ReadOnly
@@ -139,7 +138,7 @@ class VContabilidadKWESTE(QMainWindow):
                 ).mostrar
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
-    def abrir_ruta_originales(self):
+    def abrir_ruta_originales(self, clicked=False):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
         options |= QFileDialog.Option.ReadOnly
@@ -161,7 +160,7 @@ class VContabilidadKWESTE(QMainWindow):
                 ).mostrar
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
-    def abrir_ruta_procesados(self):
+    def abrir_ruta_procesados(self, clicked=False):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
         options |= QFileDialog.Option.ReadOnly
@@ -293,11 +292,11 @@ class VContabilidadKWESTE(QMainWindow):
                 if not os.path.exists(ruta):
                     os.makedirs(ruta, exist_ok=True)
             
-    def Cerrar(self):
+    def Cerrar(self, clicked=False):
         self.close()
-    def Minimizar(self):
+    def Minimizar(self, clicked=False):
         self.showMinimized()
-    def Cargar(self):
+    def Cargar(self, clicked=False):
         self.Creacion_Carpetas()
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
@@ -338,13 +337,13 @@ class VContabilidadKWESTE(QMainWindow):
                 pass
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
-    def ComenzarProceso(self):
+    def ComenzarProceso(self, clicked=False):
         if self.Hilo.isRunning():
             self.Hilo.requestInterruption()
         else:
             self.Hilo.start()
 
-    def eliminar(self):
+    def eliminar(self, clicked=False):
         carpeta_contenido_eliminar = os.listdir(self.variables.ruta_exitosos_kwe)
         for archivo in carpeta_contenido_eliminar:
             if (len(carpeta_contenido_eliminar) != 0):
@@ -356,7 +355,7 @@ class VContabilidadKWESTE(QMainWindow):
             else:
                 pass
 
-    def RemoveProcessed(self):
+    def RemoveProcessed(self, clicked=False):
         self.Creacion_Carpetas()
         ruta_trabajos_procesados = os.listdir(self.variables.ruta_exitosos_kwe)
         if (len(ruta_trabajos_procesados) == 0):
@@ -367,7 +366,7 @@ class VContabilidadKWESTE(QMainWindow):
         self.Show_Data_Procesado()
 
 
-    def Ayuda(self):
+    def Ayuda(self, clicked=False):
         Mensajes_Alertas(
             "Información de Ayuda",
             'Si tienes problemas con la aplicación debido a que no sabes como guardar tus archivos de excel para que puedan ser transformados.\nPuedes ver el manual de usuario dando click en el boton de "Ver"',

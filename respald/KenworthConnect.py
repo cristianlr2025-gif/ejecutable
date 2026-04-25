@@ -2,10 +2,9 @@
 # DESARROLLADOR
 # RMPG - LUIS ANGEL VALLEJO PEREZ
 # ===================
-import traceback
 from .Logica_Reportes.Credito import *
 from .Logica_Reportes.Inventario import *
-from .Logica_Reportes.BackOrders import *
+from .Logica_Reportes.BackOrders import * 
 from .Logica_Reportes.SalidasEnVale import *
 from .Logica_Reportes.SeguimientoCores import *
 from .Logica_Reportes.OrdenesDeServicio import *
@@ -13,23 +12,23 @@ from .Logica_Reportes.TrabajosPorEstado import *
 from .Logica_Reportes.PagoClientes import *
 from .Logica_Reportes.Compras import *
 from .Logica_Reportes.InventarioUnidades import *
-from .Logica_Reportes.ServicioDetallado import ServicioDetallado, VentasServicio
+from .Logica_Reportes.ServicioDetallado import *
 from .Logica_Reportes.Refacciones import *
 from .Logica_Reportes.Financiero import *
-from .Logica_Reportes.VentasPerdidas import VentasPerdidas
-from .Logica_Reportes.SaldosBalanzaCartera import SaldosBalanzaCarteraController
-from .Logica_Reportes.TrabajoPorTecnicos import TrabajosPorTecnicosController
+from .Logica_Reportes.VentasPerdidas import *
+from .Logica_Reportes.SaldosBalanzaCartera import *
+from .Logica_Reportes.TrabajoPorTecnicos import *
 from .Logica_Reportes.ContabilidadBalanzaComprobacion import *
 from .Logica_Reportes.AnexosYMovimientosContabilidad import *
-from .Logica_Reportes.Contabilidad import FactSitic_document, Nota_credito_retenido, FactSat_document
-from .Logica_Reportes.ContabilidadCarteraClientes import CarteraClientesContabilidad
-from .Logica_Reportes.Contabilidad_FacturaProveedoresFormaPago import FacturaProveedoresFormaPago
-from .Logica_Reportes.Contabilidad_CYF import CYFCAnalisis, CFDIs
-from .Logica_Reportes.BalanzaComprobacionCompleta import BalanzaCompleta
-from .Logica_Reportes.Inventario import InventarioContabilidad
-from .Logica_Reportes.Refacciones import Ventas
-from .Logica_Reportes.NotaCreditoProveedor import NotaCreditoProveedor
-from .Logica_Reportes.ReporteInventario import ReporteInventarioClass
+from .Logica_Reportes.Contabilidad import *
+from .Logica_Reportes.ContabilidadCarteraClientes import *
+from .Logica_Reportes.Contabilidad_FacturaProveedoresFormaPago import *
+from .Logica_Reportes.Contabilidad_CYF import *
+from .Logica_Reportes.BalanzaComprobacionCompleta import *
+from .Logica_Reportes.Inventario import *
+from .Logica_Reportes.Refacciones import *
+from .Logica_Reportes.NotaCreditoProveedor import *
+from .Logica_Reportes.ReporteInventario import *
 
 class KenworthConnect():
     def __init__(self):

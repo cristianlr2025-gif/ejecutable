@@ -63,7 +63,14 @@ class ReporteInventarioClass:
             .alias('Año')
         )
         data = data.with_columns(
-            (pl.lit('STAND-')+pl.col('Stand')).alias('NombreStand')
+            pl.when(pl.col('Stand').is_null() | (pl.col('Stand') == ''))
+            .then(pl.col('NombreAlmacén'))
+            .otherwise(pl.col('Stand'))
+            .alias('Stand'),
+            pl.when(pl.col('Stand').is_null() | (pl.col('Stand') == ''))
+            .then(pl.col('NombreAlmacén'))
+            .otherwise(pl.lit('STAND-') + pl.col('Stand'))
+            .alias('NombreStand')
         )
         self.variables.guardar_datos_dataframe_polar(
                 self.nombre_doc, data, self.concesionario
