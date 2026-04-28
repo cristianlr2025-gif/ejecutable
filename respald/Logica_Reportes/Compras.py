@@ -28,7 +28,6 @@ class Compras(Variables):
         for column_name in df2.columns:
             if "fecha" in column_name.lower():
                 df2 = self.variables.global_date_format_america(df2, column_name)
-                df2[column_name] = pd.to_datetime(df2[column_name], errors='coerce')
 
         # Operaciones matemáticas (Soportan NaT sin romperse)
         antiguedad = (df2['Fecha Captura'] - df2['Fecha Docto.'])
@@ -58,6 +57,6 @@ class Compras(Variables):
         # Formato de salida para las fechas
         for column_name in df2.columns:
             if "fecha" in column_name.lower():
-                df2 = self.variables.global_date_format_mdy_america(df2, column_name)
+                df2 = self.variables.global_date_format_dmy_mexican(df2, column_name)
         
         self.variables.guardar_datos_dataframe(self.nombre_doc, df2, self.concesionario)

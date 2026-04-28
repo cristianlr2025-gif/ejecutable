@@ -72,6 +72,9 @@ class ReporteInventarioClass:
             .otherwise(pl.lit('STAND-') + pl.col('Stand'))
             .alias('NombreStand')
         )
+        data = data.with_columns(
+            (pl.col('Id.Inventario').cast(pl.String) + '-' + pl.col('Stand').cast(pl.String)).alias('IDSTAND')
+        )
         self.variables.guardar_datos_dataframe_polar(
                 self.nombre_doc, data, self.concesionario
             )

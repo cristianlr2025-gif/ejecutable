@@ -2,16 +2,14 @@ import sys
 import os
 
 from PyQt6.QtWidgets import QApplication
-# 'InicioSesion' ya debe estar ofuscado como InicioSesion.pyd en la misma carpeta
 try:
-    from InicioSesion import InicioSesion 
+    from TW3L1RRZ import TW3L1RRZ 
 except ImportError as e:
-    # Esto ayuda a depurar si el .pyd tiene problemas de dependencias
     sys.exit(1)
 
 def main():
     app = QApplication(sys.argv)
-    login_window = InicioSesion()
+    login_window = TW3L1RRZ()
     login_window.show()
     sys.exit(app.exec())
 

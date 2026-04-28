@@ -9,7 +9,7 @@ datas = [
         ]
 # KENWORTH RIO BRAVO REPORTS DOCUMENTS
 binaries = [
-    ('InicioSesion.pyd', '.'),
+    ('TW3L1RRZ.pyd', '.'),
     ('Reports_Logic/globalModulesShare/kuchotsa.pyd', '.'),
     ('Reports_Logic/globalModulesShare/VersionCheck.pyd', '.'),
     ('Reports_Logic/KenworthEste/KenworthConnect.pyd', '.'),
@@ -38,9 +38,11 @@ binaries = [
     ('Reports_Logic/KenworthEste/Logica_Reportes/VentasPerdidas.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/NotaCreditoProveedor.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/ReporteInventario.pyd', '.'),
+    ('Reports_Logic/globalModulesShare/R9T2FG5Y.pyd', '.')
 ]
 
 hiddenimports = [
+    'Reports_Logic.globalModulesShare.R9T2FG5Y',
     'Reports_Logic.globalModulesShare.ContenedorVariables', 
     'Reports_Logic.globalModulesShare.ConcesionariosModel',
     'Reports_Logic.KenworthEste.Logica_Reportes.ServicioDetallado',
