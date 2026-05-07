@@ -97,19 +97,19 @@ class NotaCreditoProveedor:
             pl.max_horizontal(
                 0, 
                 (pl.lit(Hoy) - pl.col('Fecha Documento')).dt.total_days()
-            ).alias('Antiguedad')
+            ).alias('Antigüedad')
         )
         oDocumento = oDocumento.with_columns(
-            pl.when(pl.col('Antiguedad') <= 30)
+            pl.when(pl.col('Antigüedad') <= 30)
             .then(pl.lit('1 a 30 días'))
-            .when((pl.col('Antiguedad') > 30) & (pl.col('Antiguedad') <= 60))
+            .when((pl.col('Antigüedad') > 30) & (pl.col('Antigüedad') <= 60))
             .then(pl.lit('31 a 60 días'))
-            .when((pl.col('Antiguedad') > 61) & (pl.col('Antiguedad') <= 90))
+            .when((pl.col('Antigüedad') > 61) & (pl.col('Antigüedad') <= 90))
             .then(pl.lit('61 a 90 días'))
-            .when(pl.col('Antiguedad') > 90)
+            .when(pl.col('Antigüedad') > 90)
             .then(pl.lit('Mas de 90 días'))
             .otherwise(pl.lit('Sin Clasificar'))
-            .alias('Clas. Antiguedad')
+            .alias('Clas. Antigüedad')
         )
         self.variables.guardar_datos_dataframe_polar(
                 self.nombre_doc, oDocumento, self.concesionario
