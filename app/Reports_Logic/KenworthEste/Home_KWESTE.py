@@ -347,13 +347,16 @@ class Home_KWESTE(QMainWindow, QDialog):
 
     def ComenzarProceso(self):
         if self.ventKWESTE.casilla_ejecucionAutomaticaDB.isChecked():
-            self.conexionBaseDatos().conectarDB()
-            if self.hiloAutomaticoDB.isRunning():
-                self.hiloAutomaticoDB.requestInterruption()
+            self.conn, self.cursor = ConexionDB().conectarDB()
+            if self.conn is not None and self.cursor is not None:
+                if self.hiloAutomaticoDB.isRunning():
+                    self.hiloAutomaticoDB.requestInterruption()
+                else:
+                    self.hiloAutomaticoDB.set_connection(self.conn, self.cursor)
+                    self.hiloAutomaticoDB.start()
             else:
-                self.hiloAutomaticoDB.start()
+                pass
         else:
-            print("Manual")
             if self.Hilo.isRunning():
                 self.Hilo.requestInterruption()
             else:
@@ -519,24 +522,21 @@ class EjecucionAutomaticaDBThread(QThread):
         super().__init__()
         self.reportesProcesados = []
         self.variables = Variables()
-        self.conn, self.cursor = self.ConnectDB()
+        self.conn = None
+        self.cursor = None
 
-    def ConnectDB(self):
-        self.variables = Variables()
-        self.json = creacion_json(self.variables.help_directory, self.variables.credenciales_db_file, None).verificar_si_existe
-        self.conn = pymysql.connect(
-            host=self.json[0]['servidor'],
-            user=self.json[0]['usuario'],
-            password=self.json[0]['password'],
-            database=self.json[0]['base_datos'],
-            port=int(self.json[0]['puerto'])
-        )
-        self.cursor = self.conn.cursor()
-        return self.conn, self.cursor
+    def set_connection(self, conn, cursor):
+        self.conn = conn
+        self.cursor = cursor
+        if self.conn is not None and self.cursor is not None:
+            print("Conexión recibida correctamente en el hilo de EjecucionAutomaticaDB")
+        else:
+            print("No se recibió una conexión válida en el hilo de EjecucionAutomaticaDB")
 
     def run(self):
         diccionarioProcedimientosDB = {
             'FacturaVentasRefacciones': """
+                SET NOCOUNT ON;
                 EXEC [ReportesSP].[ReportesSPVentasDetallado]
                 @TiposDoctos = NULL,
                 @IncluyeCores = 1,
@@ -574,6 +574,7 @@ class EjecucionAutomaticaDBThread(QThread):
                 @RegresarFiltrosGenerales = 0
             """,
             'VentaServicioDetallado':"""
+                SET NOCOUNT ON;
                 EXEC [ReportesSP].[VentasServicioSA]
                 @IdCliente='',
                 @IdSucursal='',
@@ -600,6 +601,7 @@ class EjecucionAutomaticaDBThread(QThread):
                 @VIIgualDeptoDifSuc=0
             """,
             'Credito': """
+                SET NOCOUNT ON;
                 EXEC [ReportesSP].[ClientesVencimientos]
                 @Clientes = NULL,
                 @Actual = 0,
@@ -631,18 +633,25 @@ class EjecucionAutomaticaDBThread(QThread):
                 @SoloDF = 0,
                 @SaleForceService = 0"""
         }
-        for procedimientoAlmacenado in diccionarioProcedimientosDB:
+        import pandas as pd
+        self.datasets = {} # Diccionario para guardar cada dataset
+        
+        for nombreProc, queryProc in diccionarioProcedimientosDB.items():
             # Ejecuta el procedimiento almacenado y guarda el resultado en un archivo csv y si todo esta correcto guarda el nombre del procedimiento en la lista de procedimientosEjecutados
             try:
-                self.cursor.execute(procedimientoAlmacenado)
+                df = pd.read_sql(queryProc, self.conn)
+                self.datasets[nombreProc] = df
                 self.conn.commit()
-                self.cursor.close()
-                self.conn.close()
-                self.reportesProcesados.append(procedimientoAlmacenado)
+                self.reportesProcesados.append(nombreProc)
             except Exception as e:
-                self.cursor.close()
-                self.conn.close()
-                self.signalDocumentosErroneos.emit(procedimientoAlmacenado, str(e))
+                self.signalDocumentosErroneos.emit(nombreProc, str(e))
                 continue
+                
+        try:
+            self.cursor.close()
+            self.conn.close()
+        except Exception:
+            pass
+            
         print(self.reportesProcesados)
         
