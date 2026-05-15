@@ -26,7 +26,10 @@
    <string>KENWORTH DEL ESTE</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">#Kenworth_del_Este{
+   <string notr="true">*{
+color: rgb(0, 0, 0);
+}
+#Kenworth_del_Este{
 min-width: 800px;
 min-height:520px;
 max-width: 800px;
@@ -66,11 +69,22 @@ background-color: rgb(64, 150, 216);
 [objectName^=&quot;btn_btn&quot;]:hover{
 background-color: rgb(69, 163, 235);
 }
-#menuBar{
-background-color: rgb(255, 255, 255);
+QMenuBar{
+background-color: #ffffff;	
+}
+QMenu{
+background-color: #ffffff;	
 color: rgb(0, 0, 0);
-border-top-left-radius: 10px;
-border-top-right-radius: 10px;
+border-radius: 10px;
+}
+QMenu::item {
+padding: 8px 20px;
+border-radius: 10px;
+}
+QMenu::item:selected {
+background-color: #e2e2e2;
+color: black;
+border-radius: 10px;
 }</string>
   </property>
   <widget class="QWidget" name="WPrincipal">
@@ -619,6 +633,13 @@ border-top-right-radius: 10px;
            <number>0</number>
           </property>
           <item>
+           <widget class="QCheckBox" name="casilla_ejecucionAutomaticaDB">
+            <property name="text">
+             <string>Ejecucion Automatica</string>
+            </property>
+           </widget>
+          </item>
+          <item>
            <widget class="QLabel" name="lbl_TrabajandoCon">
             <property name="enabled">
              <bool>false</bool>
@@ -799,6 +820,7 @@ border-top-right-radius: 10px;
     <addaction name="menuPagosClientes"/>
     <addaction name="actionFechaMovimiento"/>
     <addaction name="actionDirecciones_de_envio"/>
+    <addaction name="actionBadeDeDatos"/>
    </widget>
    <addaction name="menuOpciones"/>
   </widget>
@@ -840,6 +862,11 @@ border-top-right-radius: 10px;
   <action name="actionVendedoresVentasPerdidas">
    <property name="text">
     <string>Vendedores Ventas Perdidas</string>
+   </property>
+  </action>
+  <action name="actionBadeDeDatos">
+   <property name="text">
+    <string>Bade de datos</string>
    </property>
   </action>
  </widget>

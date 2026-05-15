@@ -17,6 +17,7 @@ from .KenworthConnect import *
 from ..globalModulesShare.InicialClassObjetivos import *
 from ..ventanaspy.V_KWESTE import *
 from ..globalModulesShare.Home_rutas import *
+from ..globalModulesShare.ConexionDB import *
 from .Controller.Vendedores import *
 from .Controller.VendedoresVentasPerdidas import VendedoresVentasPerdidaController
 from ..globalModulesShare.mensajes_alertas import Mensajes_Alertas
@@ -53,6 +54,7 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.ventKWESTE.btn_btn_Subir.setIcon(Icon_Upload)
         self.ventKWESTE.btn_btn_Subir.setIconSize(QtCore.QSize(24, 24))
         self.Hilo = trabajohilo()
+        self.hiloAutomaticoDB = EjecucionAutomaticaDBThread()
         self.ventKWESTE.btn_btn_Subir.clicked.connect(self.Cargar)
         self.ventKWESTE.btn_btn_Comenzar.clicked.connect(self.ComenzarProceso)
         self.ventKWESTE.btn_btn_Eliminar.clicked.connect(self.RemoveProcessed)
@@ -68,6 +70,7 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.ventKWESTE.actionDirecciones_de_envio.triggered.connect(self.direcciones_envio)
         self.ventKWESTE.actionDepartamentos.triggered.connect(self.departamentos_vendedores)
         self.ventKWESTE.actionVendedoresVentasPerdidas.triggered.connect(self.ventanaVentasPerdidas)
+        self.ventKWESTE.actionBadeDeDatos.triggered.connect(self.conexionBaseDatos)
 
         self.Hilo.signal.connect(self.mensajeTrabajoTerminado)
         self.Hilo.signalDocumentosErroneos.connect(self.mensajeArchivoErroneo)
@@ -83,10 +86,15 @@ class Home_KWESTE(QMainWindow, QDialog):
         super().closeEvent(event)
         self.closed.emit()
 
-    def Aceptar_callback(self):
+    def Aceptar_callback(self, clic=False):
         pass
+    
     def Ayuda_callback(self):
         open_new(self.variables.pdf_BI)
+
+    def conexionBaseDatos(self):
+        self.ventana_conexion = ConexionDB()
+        self.ventana_conexion.show()
         
     def ventanaVentasPerdidas(self):
         self.ventasPerdidasVentana = VendedoresVentasPerdidaController()
@@ -130,6 +138,7 @@ class Home_KWESTE(QMainWindow, QDialog):
                 ).mostrar
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
+    
     def abrir_ruta_originales(self):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
@@ -152,6 +161,7 @@ class Home_KWESTE(QMainWindow, QDialog):
                 ).mostrar
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
+    
     def abrir_ruta_procesados(self):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
@@ -175,6 +185,7 @@ class Home_KWESTE(QMainWindow, QDialog):
 
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
+    
     def mensajeTrabajoTerminado(self):
         Mensajes_Alertas(
             "Trabajos Terminados",
@@ -269,7 +280,6 @@ class Home_KWESTE(QMainWindow, QDialog):
         verticalHeader = self.ventKWESTE.Tabla_Procesados.verticalHeader()
         verticalHeader.setStyleSheet("background-color: #4096d8; color:#FFFFFF;")
 
-
     def Creacion_Carpetas(self):
         rutas_a_verificar = [
             self.variables.ruta_Trabajos_kwe,
@@ -289,6 +299,7 @@ class Home_KWESTE(QMainWindow, QDialog):
             
     def Cerrar(self):
         self.close()
+    
     def Minimizar(self):
         self.showMinimized()
     
@@ -335,10 +346,18 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.Show_Data_Procesado()
 
     def ComenzarProceso(self):
-        if self.Hilo.isRunning():
-            self.Hilo.requestInterruption()
+        if self.ventKWESTE.casilla_ejecucionAutomaticaDB.isChecked():
+            self.conexionBaseDatos().conectarDB()
+            if self.hiloAutomaticoDB.isRunning():
+                self.hiloAutomaticoDB.requestInterruption()
+            else:
+                self.hiloAutomaticoDB.start()
         else:
-            self.Hilo.start()
+            print("Manual")
+            if self.Hilo.isRunning():
+                self.Hilo.requestInterruption()
+            else:
+                self.Hilo.start()
 
     def eliminar(self):
         carpeta_contenido_eliminar = os.listdir(self.variables.ruta_exitosos_kwe)
@@ -362,7 +381,6 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
 
-
     def Ayuda(self):
         Mensajes_Alertas(
             "Información de Ayuda",
@@ -375,8 +393,6 @@ class Home_KWESTE(QMainWindow, QDialog):
             ]
         ).Apartado_Ayuda
         
-        
-
 class trabajohilo(QThread):
     signal = pyqtSignal()
     signalDocumentosErroneos = pyqtSignal(str, str)
@@ -491,3 +507,142 @@ class trabajohilo(QThread):
         else:
             os.remove(destino_archivoOriginal)
             shutil.move(ruta_origen, self.variables.ruta_errores_kwe)
+
+class EjecucionAutomaticaDBThread(QThread):
+    signal = pyqtSignal()
+    signalDocumentosErroneos = pyqtSignal(str, str)
+    signalShowTrabajos = pyqtSignal()
+    signalShowProcesados = pyqtSignal()
+    signalNombreArchivo =  pyqtSignal(str)
+
+    def __init__(self):
+        super().__init__()
+        self.reportesProcesados = []
+        self.variables = Variables()
+        self.conn, self.cursor = self.ConnectDB()
+
+    def ConnectDB(self):
+        self.variables = Variables()
+        self.json = creacion_json(self.variables.help_directory, self.variables.credenciales_db_file, None).verificar_si_existe
+        self.conn = pymysql.connect(
+            host=self.json[0]['servidor'],
+            user=self.json[0]['usuario'],
+            password=self.json[0]['password'],
+            database=self.json[0]['base_datos'],
+            port=int(self.json[0]['puerto'])
+        )
+        self.cursor = self.conn.cursor()
+        return self.conn, self.cursor
+
+    def run(self):
+        diccionarioProcedimientosDB = {
+            'FacturaVentasRefacciones': """
+                EXEC [ReportesSP].[ReportesSPVentasDetallado]
+                @TiposDoctos = NULL,
+                @IncluyeCores = 1,
+                @AfectarUtilidad = 0,
+                @Departamentos = '1',
+                @ArticulosCat = NULL,
+                @Articulos = NULL,
+                @SeriesFacturas = NULL,
+                @SeriesNotasCredito = NULL,
+                @Sucursales = NULL,
+                @IdCliente = NULL,
+                @Vendedores = NULL,
+                @FechaDoctoRangoIni = '2026-04-01',
+                @FechaDoctoRangoFin = '2026-04-30',
+                @FormatoQuery = 1,
+                @RegresarComoQuery = 0,
+                @Unidades = 0,
+                @FormaPago = NULL,
+                @IdMoneda = NULL,
+                @IdArticuloClasTipo = NULL,
+                @IdTipoGrupo = NULL,
+                @SoloCteFlotDep = 0,
+                @ConverteoFiltra = 'C',
+                @IncluirCostosContabilidad = 0,
+                @ConsultaReporteInventario = 1,
+                @Tabla = NULL,
+                @Tabla2 = NULL,
+                @SaleForceService = 0,
+                @SalesI = 0,
+                @IndicadorETL = 0,
+                @IntercambiarCtePxCteS = 0,
+                @IdUsuarioActual = 11604,
+                @IdSucursalActual = 21,
+                @IdsGruposClientes = NULL,
+                @RegresarFiltrosGenerales = 0
+            """,
+            'VentaServicioDetallado':"""
+                EXEC [ReportesSP].[VentasServicioSA]
+                @IdCliente='',
+                @IdSucursal='',
+                @FechaInicial='20260401',
+                @FechaFinal='20260430',
+                @Cores=0,
+                @VentaInterna=1,
+                @TipoConsulta=1,
+                @Articulo='',
+                @FormaPago=NULL,
+                @IdMoneda=1,
+                @IdArea='',
+                @TipoServicio='',
+                @IncluirNC=1,
+                @TablaTemp='',
+                @MonedaSeleccionada=0,
+                @IncluirMovtosConta=0,
+                @IncluirTrabajoTec=0,
+                @IncluirTrabFact=0,
+                @VIIgualDepto=1,
+                @IdUsuarioActual=NULL,
+                @IdSucursalActual=NULL,
+                @IncluirCitas=0,
+                @VIIgualDeptoDifSuc=0
+            """,
+            'Credito': """
+                EXEC [ReportesSP].[ClientesVencimientos]
+                @Clientes = NULL,
+                @Actual = 0,
+                @Fecha = '20260429',
+                @IdMoneda = 0,
+                @IdVendedor = NULL,
+                @IdSucursal = NULL,
+                @Cores = NULL,
+                @Col1 = 30,
+                @Col2 = 60,
+                @Col3 = 90,
+                @DiasVencido = 0,
+                @SaldoaFavor = 1,
+                @TipoReporte = 0,
+                @Departamento = '1, 2, 5',
+                @InsertarCIC = 0,
+                @SaldosFavorFContado = 0,
+                @TipoDoctos = '2, 6',
+                @IncluirGrupo = 0,
+                @Grupos = NULL,
+                @IdComprobacion = NULL,
+                @EnviarReporte = 0,
+                @IdSucursalResponsable = NULL,
+                @IncluirRequisContado = 0,
+                @RegresarFiltros = 0,
+                @TablaIndidcadores = 0,
+                @TablConciliacion = NULL,
+                @FormaPago = '',
+                @SoloDF = 0,
+                @SaleForceService = 0"""
+        }
+        for procedimientoAlmacenado in diccionarioProcedimientosDB:
+            # Ejecuta el procedimiento almacenado y guarda el resultado en un archivo csv y si todo esta correcto guarda el nombre del procedimiento en la lista de procedimientosEjecutados
+            try:
+                self.cursor.execute(procedimientoAlmacenado)
+                self.conn.commit()
+                self.cursor.close()
+                self.conn.close()
+                self.reportesProcesados.append(procedimientoAlmacenado)
+            except Exception as e:
+                self.cursor.close()
+                self.conn.close()
+                self.signalDocumentosErroneos.emit(procedimientoAlmacenado, str(e))
+                continue
+        print(self.reportesProcesados)
+        
