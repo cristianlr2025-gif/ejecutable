@@ -66,9 +66,7 @@ class KenworthConnect():
         BackOrders(nombre_archivo = nombre, df = data)
         
     def SalidasEnVale(self, nombre_archivo = None, df = None):
-        nombre = nombre_archivo
-        data = df
-        SalidasEnVale(nombre_archivo = nombre, df = data)
+        SalidasEnVale(nombre_archivo = nombre_archivo, df = df)
         
     def SeguimientoCores(self, nombre_archivo = None, df = None):
         nombre = nombre_archivo
