@@ -7,10 +7,10 @@ import pandas as pd
 from ...globalModulesShare.ContenedorVariables import Variables
 from ...globalModulesShare.ConcesionariosModel import Concesionarios
 class ResultadosFinancieros(Variables):
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
-        self.nombre_doc = 'RFE.xlsx'
+        self.nombre_doc = nombre_archivo
             
         columnas = [
             "Sucursal",
@@ -40,9 +40,15 @@ class ResultadosFinancieros(Variables):
             "ProvNCredAbono",
             "NotaCargoCte"
         ]
-        
-        path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
-        df = pd.read_excel(path, sheet_name='Hoja2', dtype={'Numarticulo': str})
+        if df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
+            try:
+                df = pd.read_excel(path, sheet_name='Hoja2', dtype={'Numarticulo': str})
+            except:
+                df = pd.read_excel(path, sheet_name=0, dtype={'Numarticulo': str})
+        else:
+            df = df
+            
         df = df.replace(to_replace=';', value='-', regex=True)
         df.columns = df.columns.str.replace(" ", "_")
         

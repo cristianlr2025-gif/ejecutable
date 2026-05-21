@@ -10,7 +10,8 @@ from ...globalModulesShare.ConcesionariosModel import Concesionarios
 class FactSitic_document:
     def __init__(self) :
         self.compras_detallado_nombredoc = 'CDEFS.xlsx'
-        self.notas_cargo_proveedor_detallado = 'NCPDFS.xlsx'
+        # self.notas_cargo_proveedor_detallado = 'NCPDFS.xlsx'
+        self.notas_cargo_proveedor_detallado = None
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
         self.uso_columnas = ['Tipo Docto.','UUID','Sucursal','Subtotal','Total','Saldo']
@@ -28,9 +29,16 @@ class FactSitic_document:
         self.completo_compras['UUID'] = uuid_mayusculas
         self.variables.guardar_datos_dataframe(self.compras_detallado_nombredoc, self.completo_compras, self.concesionario)
 
-    @property
-    def notas_cargo_proveedor(self):
-        self.nb_nota_cargo_proveedor = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.notas_cargo_proveedor_detallado), sheet_name='Hoja2', usecols=self.uso_columnas)
+    def notas_cargo_proveedor(self, nombre_archivo = None, df = None):
+        self.notas_cargo_proveedor_detallado = nombre_archivo
+        if df is None:
+            try:
+                self.nb_nota_cargo_proveedor = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.notas_cargo_proveedor_detallado), sheet_name='Hoja2', usecols=self.uso_columnas)
+            except:
+                self.nb_nota_cargo_proveedor = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.notas_cargo_proveedor_detallado), sheet_name=0, usecols=self.uso_columnas)
+        else:
+            self.nb_nota_cargo_proveedor = df
+            
         self.nb_nota_cargo_proveedor = self.nb_nota_cargo_proveedor.dropna(subset=['UUID'])
         self.nb_nota_cargo_proveedor_pivote = self.nb_nota_cargo_proveedor.pivot_table(index=['UUID','Sucursal'],values=['Subtotal', 'Total'], aggfunc='sum').reset_index()
         self.saldo_max = self.nb_nota_cargo_proveedor.groupby('UUID')['Saldo'].max().reset_index()

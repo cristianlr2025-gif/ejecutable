@@ -52,136 +52,236 @@ class KenworthConnect():
     def balanza_saldos_kweste_mes2001(self, nombre_archivo = None, df = None):
         self.saldosCarteraBalanza.balanza_mes2001(self, nombre_archivo = None, df = None)
     def Credito(self, nombre_archivo = None, df = None):
-        Credito(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        Credito(nombre_archivo = nombre, df = data)
     def Inventario(self, nombre_archivo = None, df = None):
-        Inventario(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        Inventario(nombre_archivo = nombre, df = data)
+        
     def BackOrders(self, nombre_archivo = None, df = None):
-        BackOrders(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        BackOrders(nombre_archivo = nombre, df = data)
+        
     def SalidasEnVale(self, nombre_archivo = None, df = None):
-        SalidasEnVale(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        SalidasEnVale(nombre_archivo = nombre, df = data)
+        
     def SeguimientoCores(self, nombre_archivo = None, df = None):
-        SeguimientoCores(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        SeguimientoCores(nombre_archivo = nombre, df = data)
+        
     def OrdenesDeServicio(self, nombre_archivo = None, df = None):
         nombre = nombre_archivo
         data = df
-        OrdenesDeServicio().ordenesServicioKWESTE(self, nombre_archivo = nombre, df = data)
+        OrdenesDeServicio().ordenesServicioKWESTE(nombre_archivo = nombre, df = data)
+        
     def TrabajosPorEstado(self, nombre_archivo = None, df = None):
-        TrabajosPorEstado(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        TrabajosPorEstado(nombre_archivo = nombre, df = data)
+        
     def PagoClientes(self, nombre_archivo = None, df = None):
-        PagoClientes(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        PagoClientes(nombre_archivo = nombre, df = data)
+        
     def Compras(self, nombre_archivo = None, df = None):
-        Compras(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        Compras(nombre_archivo = nombre, df = data)
+        
     def InventarioUnidades(self, nombre_archivo = None, df = None):
-        InventarioUnidades().inventarioKWESTE(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        InventarioUnidades().inventarioKWESTE(nombre_archivo = nombre, df = data)
+        
     def ServicioDetallado(self, nombre_archivo = None, df = None):
         nombre = nombre_archivo
         data = df
         ServicioDetallado().obtenerDocumentoServicioDetallado(nombre_archivo = nombre, df = data)
+        
     def ServicioDetalladoTecnicos(self, nombre_archivo = None, df = None):
-        self.trabajosTecnicosServicioDetallado.ejecutarServicioDetallado(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        self.trabajosTecnicosServicioDetallado.ejecutarServicioDetallado(nombre_archivo = nombre, df = data)
+        
     def TrabajosPorTecnicosFact(self, nombre_archivo = None, df = None):
-        self.trabajosTecnicosServicioDetallado.ejecutarTrabajosPorTecnico(self, nombre_archivo = None, df = None)
+        nombre = nombre_archivo
+        data = df
+        self.trabajosTecnicosServicioDetallado.ejecutarTrabajosPorTecnico(nombre_archivo = nombre, df = data)
+        
     def Refacciones(self, nombre_archivo = None, df = None):
         nombre = nombre_archivo
         data = df
         Refacciones(nombre, data)
+        
     def ResultadosFinancieros(self, nombre_archivo = None, df = None):
-        ResultadosFinancieros(self, nombre_archivo = None, df = None)
-    def ComprasDetalladoFactSitic(self, nombre_archivo = None, df = None):
-        FactSitic_document().compras_detallado(self, nombre_archivo = None, df = None)
-    def NotasCargoProveedor(self, nombre_archivo = None, df = None):
-        FactSitic_document().notas_cargo_proveedor(self, nombre_archivo = None, df = None)
-    def NcrFactSitic(self, nombre_archivo = None, df = None):
-        Nota_credito_retenido().Ncr(self, nombre_archivo = None, df = None)
-    def FacturasFactSat(self, nombre_archivo = None, df = None):
-        FactSat_document().Facturas(self, nombre_archivo = None, df = None)
-    def NotaCreditoFactSat(self, nombre_archivo = None, df = None):
-        FactSat_document().Nota_de_credito(self, nombre_archivo = None, df = None)
-    def VentasPerdidasMatriz(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_matriz(self, nombre_archivo = None, df = None)
-    def VentasPerdidasTrebol(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_trebol(self, nombre_archivo = None, df = None)
-    def VentasPerdidasVeracruz(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_veracruz(self, nombre_archivo = None, df = None)
-    def VentasPerdidasOrizaba(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_orizaba(self, nombre_archivo = None, df = None)
-    def VentasPerdidasTehuacan(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_tehuacan(self, nombre_archivo = None, df = None)
-    def VentasPerdidasVillahermosa(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_villahermosa(self, nombre_archivo = None, df = None)
-    def VentasPerdidasCoatzacoalcos(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_coatzacoalcos(self, nombre_archivo = None, df = None)
-    def VentasPerdidasMerida(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_merida(self, nombre_archivo = None, df = None)
-    def VentasPerdidasOaxaca(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_oaxaca(self, nombre_archivo = None, df = None)
-    def VentasPerdidasTuxtla1(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_tuxtla1(self, nombre_archivo = None, df = None)
-    def VentasPerdidasTuxtla2(self, nombre_archivo = None, df = None):
-        VentasPerdidas().venta_perdida_tuxtla2(self, nombre_archivo = None, df = None)
-    def Ventas(self, nombre_archivo = None, df = None):
-        Ventas(self, nombre_archivo = None, df = None)
-    def BalanzaComprobacionCierre(self, nombre_archivo = None, df = None):
-        ContabilidadBalanzaComprobacionAnalisis().balanza_comprobacion_cierre(self, nombre_archivo = None, df = None)
-    def BalanzaComprobacionMensual(self, nombre_archivo = None, df = None):
-        ContabilidadBalanzaComprobacionAnalisis().balanza_comprobacion_Mensual(self, nombre_archivo = None, df = None)
-    def FondoFijoCajaCierre(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().caja_chica_funcion_cierre(self, nombre_archivo = None, df = None)
-    def FondoFijoCajaMensual(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().caja_chica_funcion_mensual(self, nombre_archivo = None, df = None)
-    def CarteraClientesCierre(self, nombre_archivo = None, df = None):
-        CarteraClientesContabilidad().cartera_clientes_cierre(self, nombre_archivo = None, df = None)
-    def CarteraClientesMensual(self, nombre_archivo = None, df = None):
-        CarteraClientesContabilidad().cartera_clientes_mensual(self, nombre_archivo = None, df = None)
-    def DepositosGarantiaCierre(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().depositos_garantia_funcion_cierre(self, nombre_archivo = None, df = None)
-    def DepositosGarantiaMensual(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().depositos_garantia_funcion_mensual(self, nombre_archivo = None, df = None)
-    def AnticipoProveedorCierre(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().anticipo_proveedores_funcion_cierre(self, nombre_archivo = None, df = None)
-    def AnticipoProveedorMensual(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().anticipo_proveedores_funcion_mensual(self, nombre_archivo = None, df = None)
-    def AnexoMovimientoComparativoServicio(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().anexos_movimientos_comparativo_servicio(self, nombre_archivo = None, df = None)
-    def AnexoMovimientoComparativoServicioMensual(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().anexos_movimientos_comparativo_servicio_mensual(self, nombre_archivo = None, df = None)
-    def ServicioMensualKenmex(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().servicio_kenmex(self, nombre_archivo = None, df = None)
-    def ServicioMensualKenmexMensual(self, nombre_archivo = None, df = None):
-        AnexosYMovimientosContabilidadAnalisis().servicio_kenmex_mensual(self, nombre_archivo = None, df = None)
-    def FacturaProveedorContabilidad(self, nombre_archivo = None, df = None):
-        FacturaProveedoresFormaPago(self, nombre_archivo = None, df = None)
-    def CYFinter_mensual(self, nombre_archivo = None, df = None):
-        CYFCAnalisis().reporte_cyf_mensual(self, nombre_archivo = None, df = None)
-    def CYFcierre_mensual(self, nombre_archivo = None, df = None):
-        CYFCAnalisis().reporte_cyf_final(self, nombre_archivo = None, df = None)
-    def BalanzaCompletaMensual(self, nombre_archivo = None, df = None):
-        BalanzaCompleta().balanza_completa_mensual(self, nombre_archivo = None, df = None)
-    def BalanzaCompletaCierre(self, nombre_archivo = None, df = None):
-        BalanzaCompleta().balanza_completa_cierre(self, nombre_archivo = None, df = None)
-    def InventarioUnidadesContabilidadMensual(self, nombre_archivo = None, df = None):
-        InventarioUnidades().inventarioContabilidadMensual(self, nombre_archivo = None, df = None)
-    def InventarioUnidadesContabilidadCierre(self, nombre_archivo = None, df = None):
-        InventarioUnidades().inventarioContabilidadCierre(self, nombre_archivo = None, df = None)
-    def InventarioCosteadoContabilidadCierre(self, nombre_archivo = None, df = None):
-        InventarioContabilidad().nomenclaturaInventarioCierre(self, nombre_archivo = None, df = None)
-    def InventarioCosteadoContabilidadMenusal(self, nombre_archivo = None, df = None):
-        InventarioContabilidad().nomenclaturaInventarioMes(self, nombre_archivo = None, df = None)
-    def OrdenesDeServicioContabilidad(self, nombre_archivo = None, df = None):
-        OrdenesDeServicio().ordenesServicioKWESTEContabilidad(self, nombre_archivo = None, df = None)
-    def VentaDeServicioContabilidadMensual(self, nombre_archivo = None, df = None):
-        VentasServicio().reporteVentasServicioMensual(self, nombre_archivo = None, df = None)
-    def VentaDeServicioContabilidadCierre(self, nombre_archivo = None, df = None):
-        VentasServicio().reporteVentasServicioCierre(self, nombre_archivo = None, df = None)
-    def CFDIsContabilidadMensual(self, nombre_archivo = None, df = None):
-        CFDIs().reporteCFDsMensual(self, nombre_archivo = None, df = None)
-    def CFDIsContabilidadCierre(self, nombre_archivo = None, df = None):
-        CFDIs().reporteCFDsCierre(self, nombre_archivo = None, df = None)
-    def NotaCreditoProveedor(self, nombre_archivo = None, df = None):
-        NotaCreditoProveedor(self, nombre_archivo = None, df = None)
-    def ReporteInventarioConnect(self, nombre_archivo = None, df = None):
         nombre = nombre_archivo
         data = df
-        ReporteInventarioClass(nombre, data)
+        ResultadosFinancieros(nombre_archivo = nombre, df = data)
+        
+    def ComprasDetalladoFactSitic(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        data = df
+        FactSitic_document().compras_detallado(nombre_archivo = nombre, df = data)
+        
+    def NotasCargoProveedor(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        data = df
+        FactSitic_document().notas_cargo_proveedor(nombre_archivo = nombre, df = data)
+        
+    def NcrFactSitic(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        data = df
+        Nota_credito_retenido().Ncr(nombre_archivo = nombre, df = data)
+        
+    def FacturasFactSat(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        data = df
+        FactSat_document().Facturas(nombre_archivo = nombre, df = data)
+        
+    def NotaCreditoFactSat(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        data = df
+        FactSat_document().Nota_de_credito(nombre_archivo = nombre, df = data)
+        
+    def VentasPerdidasMatriz(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        data = df
+        VentasPerdidas().venta_perdida_matriz(nombre_archivo = nombre, df = data)
+        
+    def VentasPerdidasTrebol(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        data = df
+        VentasPerdidas().venta_perdida_trebol(nombre_archivo = nombre, df = data)
+        
+    def VentasPerdidasVeracruz(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        data = df
+        VentasPerdidas().venta_perdida_veracruz(nombre_archivo = nombre, df = data)
+        
+    def VentasPerdidasOrizaba(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        data = df
+        VentasPerdidas().venta_perdida_orizaba(nombre_archivo = nombre, df = data)
+        
+    def VentasPerdidasTehuacan(self, nombre_archivo = None, df = None):
+        VentasPerdidas().venta_perdida_tehuacan(nombre_archivo = nombre_archivo, df = df)
+        
+    def VentasPerdidasVillahermosa(self, nombre_archivo = None, df = None):
+        VentasPerdidas().venta_perdida_villahermosa(nombre_archivo = nombre_archivo, df = df)
+        
+    def VentasPerdidasCoatzacoalcos(self, nombre_archivo = None, df = None):
+        VentasPerdidas().venta_perdida_coatzacoalcos(nombre_archivo = nombre_archivo, df = df)
+        
+    def VentasPerdidasMerida(self, nombre_archivo = None, df = None):
+        VentasPerdidas().venta_perdida_merida(nombre_archivo = nombre_archivo, df = df)
+        
+    def VentasPerdidasOaxaca(self, nombre_archivo = None, df = None):
+        VentasPerdidas().venta_perdida_oaxaca(nombre_archivo = nombre_archivo, df = df)
+        
+    def VentasPerdidasTuxtla1(self, nombre_archivo = None, df = None):
+        VentasPerdidas().venta_perdida_tuxtla1(nombre_archivo = nombre_archivo, df = df)
+        
+    def VentasPerdidasTuxtla2(self, nombre_archivo = None, df = None):
+        VentasPerdidas().venta_perdida_tuxtla2(nombre_archivo = nombre_archivo, df = df)
+        
+    def Ventas(self, nombre_archivo = None, df = None):
+        Ventas(self, nombre_archivo = nombre_archivo, df = df)
+        
+    def BalanzaComprobacionCierre(self, nombre_archivo = None, df = None):
+        ContabilidadBalanzaComprobacionAnalisis().balanza_comprobacion_cierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def BalanzaComprobacionMensual(self, nombre_archivo = None, df = None):
+        ContabilidadBalanzaComprobacionAnalisis().balanza_comprobacion_Mensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def FondoFijoCajaCierre(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().caja_chica_funcion_cierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def FondoFijoCajaMensual(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().caja_chica_funcion_mensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def CarteraClientesCierre(self, nombre_archivo = None, df = None):
+        CarteraClientesContabilidad().cartera_clientes_cierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def CarteraClientesMensual(self, nombre_archivo = None, df = None):
+        CarteraClientesContabilidad().cartera_clientes_mensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def DepositosGarantiaCierre(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().depositos_garantia_funcion_cierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def DepositosGarantiaMensual(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().depositos_garantia_funcion_mensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def AnticipoProveedorCierre(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().anticipo_proveedores_funcion_cierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def AnticipoProveedorMensual(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().anticipo_proveedores_funcion_mensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def AnexoMovimientoComparativoServicio(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().anexos_movimientos_comparativo_servicio(nombre_archivo = nombre_archivo, df = df)
+        
+    def AnexoMovimientoComparativoServicioMensual(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().anexos_movimientos_comparativo_servicio_mensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def ServicioMensualKenmex(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().servicio_kenmex(nombre_archivo = nombre_archivo, df = df)
+        
+    def ServicioMensualKenmexMensual(self, nombre_archivo = None, df = None):
+        AnexosYMovimientosContabilidadAnalisis().servicio_kenmex_mensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def FacturaProveedorContabilidad(self, nombre_archivo = None, df = None):
+        FacturaProveedoresFormaPago(nombre_archivo = nombre_archivo, df = df)
+        
+    def CYFinter_mensual(self, nombre_archivo = None, df = None):
+        CYFCAnalisis().reporte_cyf_mensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def CYFcierre_mensual(self, nombre_archivo = None, df = None):
+        CYFCAnalisis().reporte_cyf_final(nombre_archivo = nombre_archivo, df = df)
+        
+    def BalanzaCompletaMensual(self, nombre_archivo = None, df = None):
+        BalanzaCompleta().balanza_completa_mensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def BalanzaCompletaCierre(self, nombre_archivo = None, df = None):
+        BalanzaCompleta().balanza_completa_cierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def InventarioUnidadesContabilidadMensual(self, nombre_archivo = None, df = None):
+        InventarioUnidades().inventarioContabilidadMensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def InventarioUnidadesContabilidadCierre(self, nombre_archivo = None, df = None):
+        InventarioUnidades().inventarioContabilidadCierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def InventarioCosteadoContabilidadCierre(self, nombre_archivo = None, df = None):
+        InventarioContabilidad().nomenclaturaInventarioCierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def InventarioCosteadoContabilidadMenusal(self, nombre_archivo = None, df = None):
+        InventarioContabilidad().nomenclaturaInventarioMes(nombre_archivo = nombre_archivo, df = df)
+        
+    def OrdenesDeServicioContabilidad(self, nombre_archivo = None, df = None):
+        OrdenesDeServicio().ordenesServicioKWESTEContabilidad(nombre_archivo = nombre_archivo, df = df)
+        
+    def VentaDeServicioContabilidadMensual(self, nombre_archivo = None, df = None):
+        VentasServicio().reporteVentasServicioMensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def VentaDeServicioContabilidadCierre(self, nombre_archivo = None, df = None):
+        VentasServicio().reporteVentasServicioCierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def CFDIsContabilidadMensual(self, nombre_archivo = None, df = None):
+        CFDIs().reporteCFDsMensual(nombre_archivo = nombre_archivo, df = df)
+        
+    def CFDIsContabilidadCierre(self, nombre_archivo = None, df = None):
+        CFDIs().reporteCFDsCierre(nombre_archivo = nombre_archivo, df = df)
+        
+    def NotaCreditoProveedor(self, nombre_archivo = None, df = None):
+        NotaCreditoProveedor(nombre_archivo = nombre_archivo, df = df)
+        
+    def ReporteInventarioConnect(self, nombre_archivo = None, df = None):
+        ReporteInventarioClass(nombre_archivo=nombre_archivo, df=df)
         
     

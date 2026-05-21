@@ -7,7 +7,7 @@ class ReporteInventarioClass:
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
         
-        self.nombre_doc = "RIE.xlsx"
+        self.nombre_doc = nombre_archivo
         path = os.path.join(self.variables.ruta_Trabajos_kwe, self.nombre_doc)
         mapData = {
             'Id.Inventario':pl.String,
@@ -30,7 +30,14 @@ class ReporteInventarioClass:
             'Diferencias':pl.Decimal(20,2),
             'Costo Total':pl.Decimal(20,2)
         }
-        data = pl.read_excel(path, sheet_id=2, schema_overrides=mapData)
+        if df is None:
+            try:
+                data = pl.read_excel(path, sheet_id=2, schema_overrides=mapData)
+            except:
+                data = pl.read_excel(path, sheet_id=1, schema_overrides=mapData)
+        else:
+            data = df
+        
         data = (
             data.with_columns(
                 pl.col('Stand').str.split(by=',')

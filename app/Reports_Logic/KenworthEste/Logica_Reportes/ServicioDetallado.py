@@ -30,16 +30,19 @@ class ServicioDetallado(Variables):
         else:
             documento = self.logicaDesarrollo(rutaDocumento=None, nombreDocumento=nombre_archivo)
         self.variables.guardar_datos_dataframe(nombreDocumento, documento, self.concesionario)
-        print(rutaDocumento)
     
-    def obtenerDocumentoServicioDetalladoTrabajosTecnicos(self):
-        nombreDocumento ="SDET.xlsx"
-        rutaDocumento = self.variables.obtenerRutaDocumento(
-            rutaBase=self.variables.ruta_Trabajos_kwe,
-            nombreDocumento=nombreDocumento
-            )
-        if os.path.exists(rutaDocumento):
-            documento = self.logicaDesarrollo(rutaDocumento, nombreDocumento)
+    def obtenerDocumentoServicioDetalladoTrabajosTecnicos(self, nombre_archivo = None, df = None):
+        nombreDocumento = nombre_archivo
+        if df is None:
+            rutaDocumento = self.variables.obtenerRutaDocumento(
+                rutaBase=self.variables.ruta_Trabajos_kwe,
+                nombreDocumento=nombreDocumento
+                )
+            if os.path.exists(rutaDocumento):
+                documento = self.logicaDesarrollo(rutaDocumento = rutaDocumento, nombreDocumento = nombreDocumento, df = None)
+                return documento
+        else:
+            documento = self.logicaDesarrollo(rutaDocumento = None, nombreDocumento = nombreDocumento, df = df)
             return documento
     
     def logicaDesarrollo(self, rutaDocumento = None, nombreDocumento = None, df = None):

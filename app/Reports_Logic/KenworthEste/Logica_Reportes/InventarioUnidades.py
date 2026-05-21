@@ -7,40 +7,53 @@ import pandas as pd
 from ...globalModulesShare.ContenedorVariables import Variables
 from ...globalModulesShare.ConcesionariosModel import Concesionarios
 class InventarioUnidades():
-    def __init__(self, nombre_archivo = None, df = None):
+    def __init__(self):
         super().__init__()
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
         
     def inventarioKWESTE(self, nombre_archivo = None, df = None):
-        nombre_doc = 'IUE.xlsx'
-        if nombre_archivo is None and df is None:
-            self.logica(nombre_doc=nombre_doc)
+        nombre_doc = nombre_archivo
+        if df is None:
+            self.logica(nombre_archivo=nombre_doc)
         else:
-            self.logica(nombre_doc=nombre_doc, nombre_archivo = nombre_archivo, df = df)
+            self.logica(nombre_archivo = nombre_doc, df = df)
         
     def inventarioContabilidadMensual(self, nombre_archivo = None, df = None):
-        nombre_doc = 'IUCM.xlsx'
-        if nombre_archivo is None and df is None:
-            self.logica(nombre_doc=nombre_doc)
+        nombre_doc = nombre_archivo
+        if df is None:
+            self.logica(nombre_archivo=nombre_doc)
         else:
-            self.logica(nombre_doc=nombre_doc, nombre_archivo = nombre_archivo, df = df)
+            self.logica(nombre_archivo = nombre_doc, df = df)
     
     def inventarioContabilidadCierre(self, nombre_archivo = None, df = None):
-        nombre_doc = 'IUC.xlsx'
-        self.logica(nombre_doc=nombre_doc)
+        nombre_doc = nombre_archivo
+        if df is None:
+            self.logica(nombre_archivo=nombre_doc)
+        else:
+            self.logica(nombre_archivo = nombre_doc, df = df)
         
-    def logica(self, nombre_doc, nombre_archivo = None, df = None):
-        if nombre_archivo is None and df is None:
-            path = os.path.join(self.variables.ruta_Trabajos_kwe, nombre_doc)
-            df = pd.read_excel(path, sheet_name="Hoja2", dtype={
-            "Semana Fab.":float,
-            "Dias Inv.": float,
-            "Precio Lista": float,
-            "CTB": float,
-            "Kilometraje": float,
-            "Fact. Compra TipoCambio": float
-        })
+    def logica(self, nombre_archivo = None, df = None):
+        if df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe, nombre_archivo)
+            try:
+                df = pd.read_excel(path, sheet_name="Hoja2", dtype={
+                "Semana Fab.":float,
+                "Dias Inv.": float,
+                "Precio Lista": float,
+                "CTB": float,
+                "Kilometraje": float,
+                "Fact. Compra TipoCambio": float
+            })
+            except:
+                df = pd.read_excel(path, sheet_name=0 , dtype={
+                "Semana Fab.":float,
+                "Dias Inv.": float,
+                "Precio Lista": float,
+                "CTB": float,
+                "Kilometraje": float,
+                "Fact. Compra TipoCambio": float
+            })
         else:
             df = df
         
@@ -69,13 +82,13 @@ class InventarioUnidades():
         columnas_bol=df1.select_dtypes(include=bool).columns.tolist()
         df1[columnas_bol] = df1[columnas_bol].astype(str)
         df1.columns = df1.columns.str.replace("_", " ")
-        if nombre_doc == "IUC.xlsx":
+        if nombre_archivo == "IUC.xlsx":
             df1["Año"] = "A" + df1["Año"].map(str)
             df1["Año Fab"] = "A" + df1["Año Fab"].fillna(0).astype(int).astype(str)
             columnas_float=df1.select_dtypes(include=float).columns.tolist()
             df1[columnas_float] = df1[columnas_float].fillna(0).apply(lambda col: col.map(lambda x: f"{x:.2f}"))
         
-        self.variables.guardar_datos_dataframe(nombre_doc, df1, self.concesionario)
+        self.variables.guardar_datos_dataframe(nombre_archivo, df1, self.concesionario)
     
     def ClasificacionTipoInv(self, valor):
             if (valor == "Factura"):

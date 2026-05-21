@@ -13,10 +13,13 @@ class Compras(Variables):
         super().__init__()
         self.variables = Variables()
         self.concesionario = Concesionarios().concesionarioEste
-        self.nombre_doc = 'CDE.xlsx'
-        if nombre_archivo is None and df is None:
+        self.nombre_doc = nombre_archivo
+        if df is None:
             path = os.path.join(self.variables.ruta_Trabajos_kwe, self.nombre_doc)
-            df = pd.read_excel(path, sheet_name='Hoja2')
+            try:
+                df = pd.read_excel(path, sheet_name='Hoja2')
+            except:
+                df = pd.read_excel(path, sheet_name=0)
         else:
             df = df
         df = df.replace(to_replace=';', value='-', regex=True)

@@ -17,11 +17,14 @@ class TrabajosPorEstado(Variables):
         array_Garantia = ["KENWORTH MEXICANA", "PACCAR PARTS MEXICO", "DISTRIBUIDORA MEGAMAK"]
         array_PLM = ["PACCAR FINANCIAL MEXICO", "PACLEASE MEXICANA"]
 
-        self.nombre_doc = 'TEE.xlsx'
+        self.nombre_doc = nombre_archivo
 
-        if nombre_archivo is None and df is None:
+        if  df is None:
             path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
-            df = pd.read_excel(path, sheet_name="Hoja2")
+            try:
+                df = pd.read_excel(path, sheet_name="Hoja2")
+            except:
+                df = pd.read_excel(path, sheet_name=0)
         else:
             df = df
         df = df.replace(to_replace=';', value='-', regex=True)

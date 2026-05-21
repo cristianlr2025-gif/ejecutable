@@ -16,11 +16,11 @@ class OrdenesDeServicio(Variables):
     def ordenesServicioKWESTE(self, nombre_archivo = None, df = None):
         nombre_doc = nombre_archivo
         if df is None:
-            ruta = self.obtener_ruta_archivo(nombre_doc, nombre_archivo, df)
+            ruta = self.obtener_ruta_archivo(nombre_doc = nombre_doc)
             if ruta:
-                self.logicaOrdenesServicio(ruta, nombre_doc, nombre_archivo, df)
+                self.logicaOrdenesServicio(path=ruta, nombreDocumento=nombre_doc, df=None)
         else:
-            self.logicaOrdenesServicio(None, nombre_doc, nombre_archivo, df)
+            self.logicaOrdenesServicio(path=None, nombreDocumento=nombre_doc, df=df)
     
     def ordenesServicioKWESTEContabilidad(self, nombre_archivo = None, df = None):
         nombre_doc = nombre_archivo
@@ -31,17 +31,17 @@ class OrdenesDeServicio(Variables):
         else:
             self.logicaOrdenesServicio(None, nombre_doc, nombre_archivo, df)
         
-    def obtener_ruta_archivo(self, nombre_doc, nombre_archivo = None, df = None):
-        if nombre_archivo is None and df is None:
+    def obtener_ruta_archivo(self, nombre_doc = None):
+        if nombre_doc is not None :
             ruta_documento = os.path.join(self.variables.ruta_Trabajos_kwe, nombre_doc)
             if os.path.exists(ruta_documento):
                 return ruta_documento
             else:
                 return None
         else:
-            return nombre_archivo
+            return nombre_doc
         
-    def logicaOrdenesServicio(self, path = None, nombreDocumento = None, nombre_archivo = None, df = None):
+    def logicaOrdenesServicio(self, path = None, nombreDocumento = None,  df = None):
         if df is None:
             try:
                 df = pd.read_excel(path, sheet_name="Hoja2")
