@@ -20,24 +20,33 @@ class BalanzaCompleta:
         else:
             return None
             
-    def balanza_completa_cierre(self):
-        nombre_doc = 'BCCC.xlsx'
-        
-        path = self.obtener_ruta_archivo(nombre_doc)
-        
-        if path:
-            self.logica(path)
+    def balanza_completa_cierre(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            path = self.obtener_ruta_archivo(nombre_doc)
+            if path:
+                self.logica(path=path, nombre_archivo=nombre_doc, df = None)
+        else:
+            self.logica(path=None, nombre_archivo=nombre_doc, df = df)
     
-    def balanza_completa_mensual(self):
-        nombre_doc = 'BCCCM.xlsx'
+    def balanza_completa_mensual(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            path = self.obtener_ruta_archivo(nombre_doc)
+            if path:
+                self.logica(path=path, nombre_archivo=nombre_doc, df = None)
+        else:
+            self.logica(path=None, nombre_archivo=nombre_doc, df = df)
+                
         
-        path = self.obtener_ruta_archivo(nombre_doc)
-        
-        if path:
-            self.logica(path)
-        
-    def logica(self, path=None):
-        documento = pd.read_excel(path, sheet_name='Hoja2')
+    def logica(self, path=None, nombre_archivo = None, df=None):
+        if df is None:
+            try:
+                documento = pd.read_excel(path, sheet_name='Hoja2')
+            except:
+                documento = pd.read_excel(path, sheet_name=0)
+        else:
+            documento = df
         documento = documento.replace(to_replace=';', value='-', regex=True)
         documento["Mes"] = self.variables.nombre_mes()
         documento["Prog"] = self.variables.date_movement_config_document().month
@@ -68,5 +77,5 @@ class BalanzaCompleta:
         documento[columnas_bol] = documento[columnas_bol].astype(str)
         
         documento.drop(['Prefijo_Cuenta'], axis=1, inplace=True)
-        nombre_final = os.path.basename(path)
+        nombre_final = nombre_archivo
         self.variables.guardar_datos_dataframe(nombre_final, documento, self.concesionario)

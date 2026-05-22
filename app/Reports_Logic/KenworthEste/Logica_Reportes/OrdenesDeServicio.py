@@ -25,11 +25,11 @@ class OrdenesDeServicio(Variables):
     def ordenesServicioKWESTEContabilidad(self, nombre_archivo = None, df = None):
         nombre_doc = nombre_archivo
         if df is None:
-            ruta = self.obtener_ruta_archivo(nombre_doc, nombre_archivo, df)
+            ruta = self.obtener_ruta_archivo(nombre_doc = nombre_doc)
             if ruta:
-                self.logicaOrdenesServicio(ruta, nombre_doc, nombre_archivo, df)
+                self.logicaOrdenesServicio(path = ruta, nombreDocumento = nombre_doc, df = None)
         else:
-            self.logicaOrdenesServicio(None, nombre_doc, nombre_archivo, df)
+            self.logicaOrdenesServicio(path = None, nombreDocumento = nombre_doc, df = df)
         
     def obtener_ruta_archivo(self, nombre_doc = None):
         if nombre_doc is not None :
@@ -49,6 +49,7 @@ class OrdenesDeServicio(Variables):
                 df = pd.read_excel(path, sheet_name=0)
         else:
             df = df
+        print("ejecutando conta")
         df = df.replace(to_replace=';', value='-', regex=True)
         df.columns = df.columns.str.replace(' ', '_')
         df2 = df.copy()
@@ -164,6 +165,7 @@ class OrdenesDeServicio(Variables):
                 pass
             
         if nombreDocumento == "OSC.xlsx":
+            print("ejecutando conta")
             Completo["Mes"] = self.variables.nombre_mes()
             Completo["Año"] = self.variables.date_movement_config_document().year
             columnas_float=Completo.select_dtypes(include=float).columns.tolist()
@@ -214,6 +216,7 @@ class OrdenesDeServicio(Variables):
                 return row["Clasificacion_Cliente"]
         except:
             pass
+    
     def dia_laboral(self,fila):
         fecha_orden = fila["Fecha_Orden"]
         salida = fila["Fecha_Pase_Salida"]

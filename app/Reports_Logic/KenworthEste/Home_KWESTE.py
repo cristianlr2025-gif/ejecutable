@@ -95,7 +95,7 @@ class Home_KWESTE(QMainWindow, QDialog):
     def Aceptar_callback(self, clic=False):
         pass
     
-    def Ayuda_callback(self):
+    def Ayuda_callback(self, clic=False):
         open_new(self.variables.pdf_BI)
 
     def conexionBaseDatos(self):
@@ -434,11 +434,6 @@ class trabajohilo(QThread):
             "TTF.xlsx" : kwe.TrabajosPorTecnicosFact,
             "RE.xlsx" : kwe.Refacciones,
             "RFE.xlsx" : kwe.ResultadosFinancieros,
-            "CDEFS.xlsx" : kwe.ComprasDetalladoFactSitic,
-            "NCPDFS.xlsx" : kwe.NotasCargoProveedor,
-            "NCRFS.xlsx" : kwe.NcrFactSitic,
-            "FFS.xlsx" : kwe.FacturasFactSat,
-            "NCFS.xlsx" : kwe.NotaCreditoFactSat,
             "VPMATRIZ.xls" : kwe.VentasPerdidasMatriz,
             "VPTREBOL.xls" : kwe.VentasPerdidasTrebol,
             "VPVERACRUZ.xls" : kwe.VentasPerdidasVeracruz,

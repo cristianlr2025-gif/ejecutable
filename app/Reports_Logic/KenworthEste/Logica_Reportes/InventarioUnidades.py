@@ -15,21 +15,21 @@ class InventarioUnidades():
     def inventarioKWESTE(self, nombre_archivo = None, df = None):
         nombre_doc = nombre_archivo
         if df is None:
-            self.logica(nombre_archivo=nombre_doc)
+            self.logica(nombre_archivo=nombre_doc, df = None)
         else:
             self.logica(nombre_archivo = nombre_doc, df = df)
         
     def inventarioContabilidadMensual(self, nombre_archivo = None, df = None):
         nombre_doc = nombre_archivo
         if df is None:
-            self.logica(nombre_archivo=nombre_doc)
+            self.logica(nombre_archivo=nombre_doc, df = None)
         else:
             self.logica(nombre_archivo = nombre_doc, df = df)
     
     def inventarioContabilidadCierre(self, nombre_archivo = None, df = None):
         nombre_doc = nombre_archivo
         if df is None:
-            self.logica(nombre_archivo=nombre_doc)
+            self.logica(nombre_archivo=nombre_doc, df = None)
         else:
             self.logica(nombre_archivo = nombre_doc, df = df)
         

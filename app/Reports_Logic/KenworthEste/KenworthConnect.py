@@ -36,13 +36,13 @@ class KenworthConnect():
         self.saldosCarteraBalanza = SaldosBalanzaCarteraController()
         self.trabajosTecnicosServicioDetallado  = TrabajosPorTecnicosController()
     def cartera_saldos_kweste1004(self, nombre_archivo = None, df = None):
-        self.saldosCarteraBalanza.cartera(self, nombre_archivo = None, df = None)
+        self.saldosCarteraBalanza.cartera(nombre_archivo = nombre_archivo, df = df)
     def cartera_saldos_kweste2001(self, nombre_archivo = None, df = None):
-        self.saldosCarteraBalanza.cartera2001(self, nombre_archivo = None, df = None)
+        self.saldosCarteraBalanza.cartera2001(nombre_archivo = nombre_archivo, df = df)
     def balanza_saldos_kweste1004(self, nombre_archivo = None, df = None):
-        self.saldosCarteraBalanza.balanza(self, nombre_archivo = None, df = None)
+        self.saldosCarteraBalanza.balanza(nombre_archivo = nombre_archivo, df = df)
     def balanza_saldos_kweste2001(self, nombre_archivo = None, df = None):
-        self.saldosCarteraBalanza.balanza2001(self, nombre_archivo = None, df = None)
+        self.saldosCarteraBalanza.balanza2001(nombre_archivo = nombre_archivo, df = df)
     def cartera_saldos_kweste_mes1004(self, nombre_archivo = None, df = None):
         self.saldosCarteraBalanza.cartera_mes(self, nombre_archivo = None, df = None)
     def cartera_saldos_kweste_mes2001(self, nombre_archivo = None, df = None):
@@ -124,29 +124,19 @@ class KenworthConnect():
         ResultadosFinancieros(nombre_archivo = nombre, df = data)
         
     def ComprasDetalladoFactSitic(self, nombre_archivo = None, df = None):
-        nombre = nombre_archivo
-        data = df
-        FactSitic_document().compras_detallado(nombre_archivo = nombre, df = data)
+        FactSitic_document().compras_detallado(nombre_archivo = nombre_archivo, df = df)
         
     def NotasCargoProveedor(self, nombre_archivo = None, df = None):
-        nombre = nombre_archivo
-        data = df
-        FactSitic_document().notas_cargo_proveedor(nombre_archivo = nombre, df = data)
+        FactSitic_document().notas_cargo_proveedor(nombre_archivo = nombre_archivo, df = df)
         
     def NcrFactSitic(self, nombre_archivo = None, df = None):
-        nombre = nombre_archivo
-        data = df
-        Nota_credito_retenido().Ncr(nombre_archivo = nombre, df = data)
+        Nota_credito_retenido().Ncr(nombre_archivo = nombre_archivo, df = df)
         
     def FacturasFactSat(self, nombre_archivo = None, df = None):
-        nombre = nombre_archivo
-        data = df
-        FactSat_document().Facturas(nombre_archivo = nombre, df = data)
+        FactSat_document().Facturas(nombre_archivo = nombre_archivo, df = df)
         
     def NotaCreditoFactSat(self, nombre_archivo = None, df = None):
-        nombre = nombre_archivo
-        data = df
-        FactSat_document().Nota_de_credito(nombre_archivo = nombre, df = data)
+        FactSat_document().Nota_de_credito(nombre_archivo = nombre_archivo, df = df)
         
     def VentasPerdidasMatriz(self, nombre_archivo = None, df = None):
         nombre = nombre_archivo
@@ -190,7 +180,7 @@ class KenworthConnect():
         VentasPerdidas().venta_perdida_tuxtla2(nombre_archivo = nombre_archivo, df = df)
         
     def Ventas(self, nombre_archivo = None, df = None):
-        Ventas(self, nombre_archivo = nombre_archivo, df = df)
+        Ventas(nombre_archivo = nombre_archivo, df = df)
         
     def BalanzaComprobacionCierre(self, nombre_archivo = None, df = None):
         ContabilidadBalanzaComprobacionAnalisis().balanza_comprobacion_cierre(nombre_archivo = nombre_archivo, df = df)

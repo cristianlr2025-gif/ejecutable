@@ -20,27 +20,34 @@ class CarteraClientesContabilidad(Variables):
         else:
             return None
         
-    def cartera_clientes_cierre(self):
-        nombre_doc = 'CCC.xlsx'
-        
-        path = self.obtener_ruta_archivo(nombre_doc)
-        
-        if path:
-            self.logica(path)
-    
-    def cartera_clientes_mensual(self):
-        nombre_doc = 'CCCM.xlsx'
-        
-        path = self.obtener_ruta_archivo(nombre_doc)
-        
-        if path:
-            self.logica(path)
+    def cartera_clientes_cierre(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            path = self.obtener_ruta_archivo(nombre_doc)
             
-    def logica(self, path=None):
-        if path is None:
-            return
-        
-        df = pd.read_excel(path, sheet_name="Hoja2")
+            if path:
+                self.logica(path = path, nombre_archivo=nombre_doc, df = None)
+        else:
+            self.logica(path = None, nombre_archivo=nombre_doc, df = df)
+    
+    def cartera_clientes_mensual(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            path = self.obtener_ruta_archivo(nombre_doc)
+            
+            if path:
+                self.logica(path=path, nombre_archivo=nombre_doc, df = None)
+        else:
+            self.logica(path=None, nombre_archivo=nombre_doc, df = df)
+    
+    def logica(self, path=None, nombre_archivo = None, df=None):
+        if df is None:
+            try:
+                df = pd.read_excel(path, sheet_name="Hoja2")
+            except:
+                df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
         
         df = df.replace(to_replace = ";", value = "_", regex = True)
         df.columns = df.columns.str.replace(" ", "_")
@@ -55,9 +62,12 @@ class CarteraClientesContabilidad(Variables):
         df["Mes"] = self.variables.nombre_mes()
         df["Año"] = self.variables.date_movement_config_document().year
         df["Año"] = df["Año"].map(str)
-        df.drop(["Órdenes Servicio"], axis=1, inplace=True)
+        try:
+            df.drop(["Órdenes Servicio"], axis=1, inplace=True)
+        except:
+            pass
         columnas_bol=df.select_dtypes(include=bool).columns.tolist()
         df[columnas_bol] = df[columnas_bol].astype(str)
         
-        self.nombre_final = os.path.basename(path)
+        self.nombre_final = nombre_archivo
         self.variables.guardar_datos_dataframe(self.nombre_final, df, self.concesionario)

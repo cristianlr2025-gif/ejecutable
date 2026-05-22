@@ -9,14 +9,19 @@ from ...globalModulesShare.ConcesionariosModel import Concesionarios
 
 
 class FacturaProveedoresFormaPago:
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
         
-        self.nombre_doc = 'FPC.xlsx'
-
-        path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
-        df = pd.read_excel(path, sheet_name='Hoja2')
+        self.nombre_doc = nombre_archivo
+        if df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
+            try:
+                df = pd.read_excel(path, sheet_name='Hoja2')
+            except:
+                df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
         df = df.replace(to_replace=';', value='-', regex=True)
         unicos = df['Id Proveedor'].unique()
         df_depurado = pd.DataFrame(unicos, columns=['Id Proveedor'])

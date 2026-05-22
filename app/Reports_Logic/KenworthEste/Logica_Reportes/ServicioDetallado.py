@@ -200,28 +200,41 @@ class VentasServicio:
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
     
-    def reporteVentasServicioMensual(self):
-        nombreDocumento = "VSCM.xlsx"
-        ruta =self.variables.obtenerRutaDocumento(
-            rutaBase=self.variables.ruta_Trabajos_kwe,
-            nombreDocumento=nombreDocumento
-        )
-        if not os.path.exists(ruta):
-            return
-        self.logica_ventas_servicio(ruta)
+    def reporteVentasServicioMensual(self, nombre_archivo = None, df = None):
+        nombreDocumento = nombre_archivo
+        if df is None:
+            ruta =self.variables.obtenerRutaDocumento(
+                rutaBase=self.variables.ruta_Trabajos_kwe,
+                nombreDocumento=nombreDocumento
+            )
+            if not os.path.exists(ruta):
+                return
+            self.logica_ventas_servicio(ruta = ruta, nombre_archivo = nombreDocumento, df = None)
+        else:
+            self.logica_ventas_servicio(ruta = None, nombre_archivo = nombre_archivo, df = df)
     
-    def reporteVentasServicioCierre(self):
-        nombreDocumento = "VSC.xlsx"
-        ruta =self.variables.obtenerRutaDocumento(
-            rutaBase=self.variables.ruta_Trabajos_kwe,
-            nombreDocumento=nombreDocumento
-        )
-        if not os.path.exists(ruta):
-            return
-        self.logica_ventas_servicio(ruta)
+    def reporteVentasServicioCierre(self, nombre_archivo = None, df = None):
+        nombreDocumento = nombre_archivo
+        if df is None:
+            ruta =self.variables.obtenerRutaDocumento(
+                rutaBase=self.variables.ruta_Trabajos_kwe,
+                nombreDocumento=nombreDocumento
+            )
+            if not os.path.exists(ruta):
+                return
+            self.logica_ventas_servicio(ruta = ruta, nombre_archivo = nombreDocumento, df = None)
+        else:
+            self.logica_ventas_servicio(ruta = None, nombre_archivo = nombre_archivo, df = df)
         
-    def logica_ventas_servicio(self, ruta):
-        documento = pd.read_excel(ruta, sheet_name="Hoja2")
+    def logica_ventas_servicio(self, ruta, nombre_archivo = None, df = None):
+        if df is None:
+            try:
+                documento = pd.read_excel(ruta, sheet_name="Hoja2")
+            except:
+                documento = pd.read_excel(ruta, sheet_name=0)
+        else:
+            documento = df
+            
         documento["Número Orden"] = documento["Número Orden"].apply(
             lambda x: "OS" if pd.isna(x) else f"OS{int(x)}"
         )
@@ -239,5 +252,5 @@ class VentasServicio:
         documento["Mes"] = self.variables.nombre_mes()
         documento["Año"] = self.variables.date_movement_config_document().year
         documento["Año"] = documento["Año"].astype(object)
-        nombre_final = os.path.basename(ruta)
+        nombre_final = nombre_archivo
         self.variables.guardar_datos_dataframe(nombre_final, documento, self.concesionario)

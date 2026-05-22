@@ -19,24 +19,32 @@ class CYFCAnalisis:
             return ruta_documento
         else:
             return None
-    def reporte_cyf_final(self):
-        nombre_doc = 'CYFC.xlsx'
-        path = self.obtener_ruta_archivo(nombre_doc)
-        
-        if path:
-            self.logica(path)
+    def reporte_cyf_final(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            path = self.obtener_ruta_archivo(nombre_doc)
+            if path:
+                self.logica(path = path,  nombre_archivo= nombre_doc, df = None)
+        else:
+            self.logica(path = None,  nombre_archivo= nombre_doc, df = df)
             
-    def reporte_cyf_mensual(self):
-        nombre_doc = 'CYFCM.xlsx'
-        path = self.obtener_ruta_archivo(nombre_doc)
-        
-        if path:
-            self.logica(path)
+    def reporte_cyf_mensual(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            path = self.obtener_ruta_archivo(nombre_doc)
+            if path:
+                self.logica(path = path,  nombre_archivo= nombre_doc, df = None)
+        else:
+            self.logica(path = None,  nombre_archivo= nombre_doc, df = df)
             
-    def logica(self, path=None):
-        if path is None:
-            return
-        df = pd.read_excel(path, sheet_name="Hoja2")
+    def logica(self, path=None, nombre_archivo = None, df=None):
+        if df is None:
+            try:
+                df = pd.read_excel(path, sheet_name="Hoja2")
+            except:
+                df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
         
         df = df.replace(to_replace = ";", value = "_", regex = True)
         
@@ -49,7 +57,7 @@ class CYFCAnalisis:
         df_filtrado["Año"] = self.variables.date_movement_config_document().year
         df_filtrado["Número_de_mes"] = self.variables.date_movement_config_document().month
         df_filtrado["Fecha_Completa_Textual"] = self.variables.fecha_completa_texto()
-        nombre_final = os.path.basename(path)
+        nombre_final = nombre_archivo
         self.variables.guardar_datos_dataframe(nombre_final, df_filtrado, self.concesionario)
         
 class CFDIs:
@@ -57,28 +65,40 @@ class CFDIs:
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
         
-    def reporteCFDsMensual(self):
-        nombreDocumento = "CFDISM.xls"
-        ruta =self.variables.obtenerRutaDocumento(
-            rutaBase=self.variables.ruta_Trabajos_kwe,
-            nombreDocumento=nombreDocumento
-        )
-        if not os.path.exists(ruta):
-            return
-        self.logicaCFDIs(ruta)
+    def reporteCFDsMensual(self, nombre_archivo = None, df = None):
+        nombreDocumento = nombre_archivo
+        if df is None:
+            ruta =self.variables.obtenerRutaDocumento(
+                rutaBase=self.variables.ruta_Trabajos_kwe,
+                nombreDocumento=nombreDocumento
+            )
+            if not os.path.exists(ruta):
+                return
+            self.logicaCFDIs(ruta = ruta, nombre_archivo = nombreDocumento, df = None)
+        else:
+            self.logicaCFDIs(ruta = None, nombre_archivo = nombreDocumento, df = df)
     
-    def reporteCFDsCierre(self):
-        nombreDocumento = "CFDIS.xls"
-        ruta =self.variables.obtenerRutaDocumento(
-            rutaBase=self.variables.ruta_Trabajos_kwe,
-            nombreDocumento=nombreDocumento
-        )
-        if not os.path.exists(ruta):
-            return
-        self.logicaCFDIs(ruta)
+    def reporteCFDsCierre(self, nombre_archivo = None, df = None):
+        nombreDocumento = nombre_archivo
+        if df is None:
+            ruta =self.variables.obtenerRutaDocumento(
+                rutaBase=self.variables.ruta_Trabajos_kwe,
+                nombreDocumento=nombreDocumento
+            )
+            if not os.path.exists(ruta):
+                return
+            self.logicaCFDIs(ruta = ruta, nombre_archivo = nombreDocumento, df = None)
+        else:
+            self.logicaCFDIs(ruta = None, nombre_archivo = nombreDocumento, df = df)
         
-    def logicaCFDIs(self, ruta):
-        documento = pd.read_excel(ruta)
+    def logicaCFDIs(self, ruta, nombre_archivo = None, df = None):
+        if df is None:
+            try:
+                documento = pd.read_excel(ruta)
+            except:
+                return
+        else:
+            documento = df
         documento.columns = documento.columns.str.lower()
         documento.drop(["cadenaoriginal", "nombrearchivoxml", "fechatimbrado"], axis=1, inplace=True)
         filtro = documento['serie'].str.startswith('A', na=False) & documento['serie'].str.endswith('R', na=False)
@@ -96,5 +116,5 @@ class CFDIs:
         documento["Año"] = documento["Año"].astype(object)
         documento.columns = documento.columns.str.upper()
         print(f'tipos de datos de columnas: {documento.dtypes}')
-        nombre_final = os.path.basename(ruta)
+        nombre_final = nombre_archivo
         self.variables.guardar_xls(nombre_final, documento, self.concesionario)

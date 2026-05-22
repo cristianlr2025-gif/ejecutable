@@ -166,19 +166,34 @@ class InventarioContabilidad:
             return
         rutaDocumento = os.path.join(self.variables.ruta_Trabajos_kwe,nombreDocumento)
         return rutaDocumento
-    def nomenclaturaInventarioCierre(self):
-        nombre = "ICC.xlsx"
-        rutaDocumentoObtenida = self.obtenerRutaDocumento(nombreDocumento=nombre)
-        if rutaDocumentoObtenida:
-            self.logica(rutaObtenida=rutaDocumentoObtenida)
-    def nomenclaturaInventarioMes(self):
-        nombre = "ICCM.xlsx"
-        rutaDocumentoObtenida = self.obtenerRutaDocumento(nombreDocumento=nombre)
-        if rutaDocumentoObtenida:
-            self.logica(rutaObtenida=rutaDocumentoObtenida)
-    def logica(self, rutaObtenida):
-        nombreDocuento = os.path.basename(rutaObtenida)
-        documento = pd.read_excel(rutaObtenida, sheet_name='Hoja2')
+    def nomenclaturaInventarioCierre(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        if df is None:
+            rutaDocumentoObtenida = self.obtenerRutaDocumento(nombreDocumento=nombre)
+            if rutaDocumentoObtenida:
+                self.logica(rutaObtenida=rutaDocumentoObtenida, nombre_archivo = nombre, df = None)
+        else:
+            self.logica(rutaObtenida=None, nombre_archivo = nombre, df = df)
+                
+    def nomenclaturaInventarioMes(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        if df is None:
+            rutaDocumentoObtenida = self.obtenerRutaDocumento(nombreDocumento=nombre)
+            if rutaDocumentoObtenida:
+                self.logica(rutaObtenida=rutaDocumentoObtenida, nombre_archivo = nombre, df = None)
+        else:
+            self.logica(rutaObtenida=None, nombre_archivo = nombre, df = df)
+            
+    def logica(self, rutaObtenida, nombre_archivo = None, df = None):
+        nombreDocuento = nombre_archivo
+        if df is None:
+            try:
+                documento = pd.read_excel(rutaObtenida, sheet_name='Hoja2')
+            except:
+                documento = pd.read_excel(rutaObtenida, sheet_name=0)
+        else:
+            documento = df
+            
         documento = documento.replace(to_replace=";", value="-", regex=True)
         documento = documento[documento.columns[0:36]].copy()
         documento["Fecha Hoy"] = self.variables.date_movement_config_document()

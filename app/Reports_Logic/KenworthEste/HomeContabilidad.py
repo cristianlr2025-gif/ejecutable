@@ -5,6 +5,7 @@
 import sys
 import os
 import shutil
+from webbrowser import *
 from ..globalModulesShare.resources import *
 from PyQt6 import QtCore, QtGui, QtWidgets
 from PyQt6.QtWidgets import *
@@ -95,6 +96,7 @@ class VContabilidadKWESTE(QMainWindow):
 
     def Aceptar_callback(self, clicked=False):
         pass
+    
     def Ayuda_callback(self, clicked=False):
         open_new(self.variables.pdf_contabilidad)
         
@@ -433,6 +435,11 @@ class trabajohilo(QThread):
             "VSC.xlsx": kwe.VentaDeServicioContabilidadCierre,
             "CFDIS.xls": kwe.CFDIsContabilidadCierre,
             "CFDISM.xls": kwe.CFDIsContabilidadMensual,
+            "CDEFS.xlsx" : kwe.ComprasDetalladoFactSitic,
+            "NCPDFS.xlsx" : kwe.NotasCargoProveedor,
+            "NCRFS.xlsx" : kwe.NcrFactSitic,
+            "FFS.xlsx" : kwe.FacturasFactSat,
+            "NCFS.xlsx" : kwe.NotaCreditoFactSat,
         }
         while True:
             carpeta_de_trabajos = os.listdir(self.variables.ruta_Trabajos_kwe)
@@ -446,7 +453,7 @@ class trabajohilo(QThread):
                         try:
                             self.signalNombreArchivo.emit(nombre_archivo)
                             Metodo = diccionario_archivos[nombre_archivo]
-                            Metodo()
+                            Metodo(nombre_archivo = nombre_archivo, df=None)
                             self.Comprobacion_Originales(nombre_archivo)
                             self.signalShowTrabajos.emit()
                             self.signalShowProcesados.emit()
