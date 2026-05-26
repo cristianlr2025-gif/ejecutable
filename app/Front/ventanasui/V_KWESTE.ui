@@ -822,7 +822,14 @@ border-radius: 10px;
     <addaction name="actionDirecciones_de_envio"/>
     <addaction name="actionBadeDeDatos"/>
    </widget>
+   <widget class="QMenu" name="menuOPCIONESAUTOMATICAS">
+    <property name="title">
+     <string>OPCIONES AUTOMATICAS</string>
+    </property>
+    <addaction name="actionFiltros"/>
+   </widget>
    <addaction name="menuOpciones"/>
+   <addaction name="menuOPCIONESAUTOMATICAS"/>
   </widget>
   <action name="actionFechaMovimiento">
    <property name="text">
@@ -867,6 +874,16 @@ border-radius: 10px;
   <action name="actionBadeDeDatos">
    <property name="text">
     <string>Bade de datos</string>
+   </property>
+  </action>
+  <action name="actionFiltros">
+   <property name="text">
+    <string>Filtros Globales</string>
+   </property>
+   <property name="font">
+    <font>
+     <strikeout>false</strikeout>
+    </font>
    </property>
   </action>
  </widget>

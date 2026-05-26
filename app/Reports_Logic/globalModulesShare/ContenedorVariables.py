@@ -46,6 +46,7 @@ class Variables:
         documentoDatosVersion = "DataVersion.json"
         self.ventasPerdidasKWESTE = "VendedoresVentasPerdidas.json"
         self.credenciales_db_file = "CredencialesDB.json"
+        self.nombre_archivo_configuracion_filtros_reportes_autonomos = "configuracion_filtros_reportes_autonomos.json"
         self.root_directory_system = os.path.expanduser(f'~{self.separador}')
         self.global_route_project = os.path.join(self.root_directory_system, self.folder_global).replace('\\','/')
         self.route_kwrb = os.path.join(self.global_route_project, self.folder_name_kwrb).replace('\\','/')
@@ -72,6 +73,7 @@ class Variables:
         self.rutaDatosVersion = os.path.join(self.help_directory, documentoDatosVersion).replace('\\', '/')
         self.rutaVendedoresVentasPerdidadKWESTE = os.path.join(self.help_directory, self.ventasPerdidasKWESTE).replace('\\','/')
         self.customerPaymentGoals = os.path.join(self.help_directory, self.customer_payment_goals_file).replace('\\','/')
+        self.rutaConfiguracionFiltrosReportesAutonomos = os.path.join(self.help_directory, self.nombre_archivo_configuracion_filtros_reportes_autonomos).replace('\\','/')
         self.documentSavingPaths = os.path.join(self.help_directory, self.document_saving_paths_file).replace('\\','/')
         self.ruta_credenciales_db_file = os.path.join(self.help_directory, self.credenciales_db_file).replace('\\','/')
         self.movement_date_document = os.path.join(self.help_directory,  self.movement_date_document_file).replace('\\','/')

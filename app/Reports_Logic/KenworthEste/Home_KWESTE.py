@@ -13,6 +13,7 @@ from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from webbrowser import *
 from ..globalModulesShare.ContenedorVariables import Variables
 from ..globalModulesShare.Inicio_FechaMovimiento import *
+from .Controller.FiltrosReportesAutonomosController import FiltrosReportesAutonomosController
 from .KenworthConnect import *
 from ..globalModulesShare.InicialClassObjetivos import *
 from ..ventanaspy.V_KWESTE import *
@@ -54,7 +55,7 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.ventKWESTE.btn_btn_Subir.setIcon(Icon_Upload)
         self.ventKWESTE.btn_btn_Subir.setIconSize(QtCore.QSize(24, 24))
         self.Hilo = trabajohilo()
-        # self.hiloAutomaticoDB = EjecucionAutomaticaDBThread()
+        self.hiloAutomaticoDB = EjecucionAutomaticaDBThread()
         self.ventKWESTE.btn_btn_Subir.clicked.connect(self.Cargar)
         self.ventKWESTE.btn_btn_Comenzar.clicked.connect(self.ComenzarProceso)
         self.ventKWESTE.btn_btn_Eliminar.clicked.connect(self.RemoveProcessed)
@@ -71,6 +72,9 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.ventKWESTE.actionDepartamentos.triggered.connect(self.departamentos_vendedores)
         self.ventKWESTE.actionVendedoresVentasPerdidas.triggered.connect(self.ventanaVentasPerdidas)
         self.ventKWESTE.actionBadeDeDatos.triggered.connect(self.conexionBaseDatos)
+        
+        self.ventKWESTE.actionFiltros.triggered.connect(self.FechaInicialAndFinal)
+
 
         self.Hilo.signal.connect(self.mensajeTrabajoTerminado)
         self.Hilo.signalDocumentosErroneos.connect(self.mensajeArchivoErroneo)
@@ -78,11 +82,11 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.Hilo.signalShowTrabajos.connect(self.Show_Data_Trabajos)
         self.Hilo.signalShowProcesados.connect(self.Show_Data_Procesado)
 
-        # self.hiloAutomaticoDB.signal.connect(self.mensajeTrabajoTerminado)
-        # self.hiloAutomaticoDB.signalDocumentosErroneos.connect(self.mensajeArchivoErroneo)
-        # self.hiloAutomaticoDB.signalNombreArchivo.connect(self.nombreArchivoTrabajando)
-        # self.hiloAutomaticoDB.signalShowTrabajos.connect(self.Show_Data_Trabajos)
-        # self.hiloAutomaticoDB.signalShowProcesados.connect(self.Show_Data_Procesado)
+        self.hiloAutomaticoDB.signal.connect(self.mensajeTrabajoTerminado)
+        self.hiloAutomaticoDB.signalDocumentosErroneos.connect(self.mensajeArchivoErroneo)
+        self.hiloAutomaticoDB.signalNombreArchivo.connect(self.nombreArchivoTrabajando)
+        self.hiloAutomaticoDB.signalShowTrabajos.connect(self.Show_Data_Trabajos)
+        self.hiloAutomaticoDB.signalShowProcesados.connect(self.Show_Data_Procesado)
 
         self.variables.actualizar_fecha_movimiento()
         self.Show_Data_Trabajos()
@@ -121,6 +125,12 @@ class Home_KWESTE(QMainWindow, QDialog):
     def FechaMovimiento(self):
         self.ventana_obj = Home_DateMovement()
         self.ventana_obj.show()
+        
+# OPCIONES GLOBALES
+    def FechaInicialAndFinal(self):
+        self.ventanaFiltros = FiltrosReportesAutonomosController()
+        self.ventanaFiltros.show()
+
 
     def abrir_ruta_errores(self):
         self.Creacion_Carpetas()
@@ -352,16 +362,17 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.Show_Data_Procesado()
 
     def ComenzarProceso(self):
-        # if self.ventKWESTE.casilla_ejecucionAutomaticaDB.isChecked():
-        #     self.conn, self.cursor = ConexionDB().conectarDB()
-        #     if self.conn is not None and self.cursor is not None:
-        #         if self.hiloAutomaticoDB.isRunning():
-        #             self.hiloAutomaticoDB.requestInterruption()
-        #         else:
-        #             self.hiloAutomaticoDB.set_connection(self.conn, self.cursor)
-        #             self.hiloAutomaticoDB.start()
-        #     else:
-        #         pass
+        if self.ventKWESTE.casilla_ejecucionAutomaticaDB.isChecked():
+            # self.conn, self.cursor = ConexionDB().conectarDB()
+            # if self.conn is not None and self.cursor is not None:
+            #     if self.hiloAutomaticoDB.isRunning():
+            #         self.hiloAutomaticoDB.requestInterruption()
+            #     else:
+            #         self.hiloAutomaticoDB.set_connection(self.conn, self.cursor)
+            #         self.hiloAutomaticoDB.start()
+            # else:
+                # pass
+            self.hiloAutomaticoDB.start()
 
         if self.Hilo.isRunning():
             self.Hilo.requestInterruption()
@@ -512,234 +523,167 @@ class trabajohilo(QThread):
             os.remove(destino_archivoOriginal)
             shutil.move(ruta_origen, self.variables.ruta_errores_kwe)
 
-# class EjecucionAutomaticaDBThread(QThread):
-#     signal = pyqtSignal()
-#     signalDocumentosErroneos = pyqtSignal(str, str)
-#     signalShowTrabajos = pyqtSignal()
-#     signalShowProcesados = pyqtSignal()
-#     signalNombreArchivo =  pyqtSignal(str)
+class EjecucionAutomaticaDBThread(QThread):
+    signal = pyqtSignal()
+    signalDocumentosErroneos = pyqtSignal(str, str)
+    signalShowTrabajos = pyqtSignal()
+    signalShowProcesados = pyqtSignal()
+    signalNombreArchivo = pyqtSignal(str)
 
-#     def __init__(self):
-#         super().__init__()
-#         self.reportesProcesados = []
-#         self.variables = Variables()
-#         self.conn = None
-#         self.cursor = None
+    def __init__(self):
+        super().__init__()
+        self.reportesProcesados = []
+        self.variables = Variables()
+        self.conn = None
+        self.cursor = None
+        self.rutaDocumentoFiltros = Variables().help_directory
+        self.nombreDocumentoFiltros = Variables().nombre_archivo_configuracion_filtros_reportes_autonomos
+        self.datasets = {} 
 
-#     def set_connection(self, conn, cursor):
-#         self.conn = conn
-#         self.cursor = cursor
-#         if self.conn is not None and self.cursor is not None:
-#             print("Conexión recibida correctamente en el hilo de EjecucionAutomaticaDB")
-#         else:
-#             print("No se recibió una conexión válida en el hilo de EjecucionAutomaticaDB")
-
-#     def run(self):
-#         import pandas as pd
-#         import concurrent.futures
-#         import os
-#         import shutil
-#         kwe = KenworthConnect()
-
-#         diccionarioProcedimientosDB = {
-#             'FacturaVentasRefacciones': {
-#                 'nombre_archivo': 'RE.xlsx',
-#                 'query': """
-#                 SET NOCOUNT ON;
-#                 EXEC [ReportesSP].[ReportesSPVentasDetallado]
-#                 @TiposDoctos = NULL,
-#                 @IncluyeCores = 1,
-#                 @AfectarUtilidad = 0,
-#                 @Departamentos = '1',
-#                 @ArticulosCat = NULL,
-#                 @Articulos = NULL,
-#                 @SeriesFacturas = NULL,
-#                 @SeriesNotasCredito = NULL,
-#                 @Sucursales = NULL,
-#                 @IdCliente = NULL,
-#                 @Vendedores = NULL,
-#                 @FechaDoctoRangoIni = '2026-04-01',
-#                 @FechaDoctoRangoFin = '2026-04-30',
-#                 @FormatoQuery = 1,
-#                 @RegresarComoQuery = 0,
-#                 @Unidades = 0,
-#                 @FormaPago = NULL,
-#                 @IdMoneda = NULL,
-#                 @IdArticuloClasTipo = NULL,
-#                 @IdTipoGrupo = NULL,
-#                 @SoloCteFlotDep = 0,
-#                 @ConverteoFiltra = 'C',
-#                 @IncluirCostosContabilidad = 0,
-#                 @ConsultaReporteInventario = 1,
-#                 @Tabla = NULL,
-#                 @Tabla2 = NULL,
-#                 @SaleForceService = 0,
-#                 @SalesI = 0,
-#                 @IndicadorETL = 0,
-#                 @IntercambiarCtePxCteS = 0,
-#                 @IdUsuarioActual = 11604,
-#                 @IdSucursalActual = 21,
-#                 @IdsGruposClientes = NULL,
-#                 @RegresarFiltrosGenerales = 0
-#             """,
-#                 'funcion': kwe.Refacciones
-#             },
-#             # 'VentaServicioDetallado': {
-#             #     'archivo': 'SDE.xlsx',
-#             #     'query': """
-#             #     SET NOCOUNT ON;
-#             #     EXEC [ReportesSP].[VentasServicioSA]
-#             #     @IdCliente='',
-#             #     @IdSucursal='',
-#             #     @FechaInicial='20260401',
-#             #     @FechaFinal='20260430',
-#             #     @Cores=0,
-#             #     @VentaInterna=1,
-#             #     @TipoConsulta=1,
-#             #     @Articulo='',
-#             #     @FormaPago=NULL,
-#             #     @IdMoneda=1,
-#             #     @IdArea='',
-#             #     @TipoServicio='',
-#             #     @IncluirNC=1,
-#             #     @TablaTemp='',
-#             #     @MonedaSeleccionada=0,
-#             #     @IncluirMovtosConta=0,
-#             #     @IncluirTrabajoTec=0,
-#             #     @IncluirTrabFact=0,
-#             #     @VIIgualDepto=1,
-#             #     @IdUsuarioActual=NULL,
-#             #     @IdSucursalActual=NULL,
-#             #     @IncluirCitas=0,
-#             #     @VIIgualDeptoDifSuc=0
-#             # """,
-#             #     'funcion': kwe.ServicioDetallado
-#             # },
-#             # 'Credito': {
-#             #     'archivo': 'CE.xlsx',
-#             #     'query': """
-#             #     SET NOCOUNT ON;
-#             #     EXEC [ReportesSP].[ClientesVencimientos]
-#             #     @Clientes = NULL,
-#             #     @Actual = 0,
-#             #     @Fecha = '20260429',
-#             #     @IdMoneda = 0,
-#             #     @IdVendedor = NULL,
-#             #     @IdSucursal = NULL,
-#             #     @Cores = NULL,
-#             #     @Col1 = 30,
-#             #     @Col2 = 60,
-#             #     @Col3 = 90,
-#             #     @DiasVencido = 0,
-#             #     @SaldoaFavor = 1,
-#             #     @TipoReporte = 0,
-#             #     @Departamento = '1, 2, 5',
-#             #     @InsertarCIC = 0,
-#             #     @SaldosFavorFContado = 0,
-#             #     @TipoDoctos = '2, 6',
-#             #     @IncluirGrupo = 0,
-#             #     @Grupos = NULL,
-#             #     @IdComprobacion = NULL,
-#             #     @EnviarReporte = 0,
-#             #     @IdSucursalResponsable = NULL,
-#             #     @IncluirRequisContado = 0,
-#             #     @RegresarFiltros = 0,
-#             #     @TablaIndidcadores = 0,
-#             #     @TablConciliacion = NULL,
-#             #     @FormaPago = '',
-#             #     @SoloDF = 0,
-#             #     @SaleForceService = 0""",
-#             #     'funcion': kwe.Credito
-#             # }
-#         }
+    def comprobarDocumentoFiltros(self):
+        documento = creacion_json(self.rutaDocumentoFiltros, self.nombreDocumentoFiltros, None).comprobar_existencia
+        if documento and isinstance(documento, list) and len(documento) > 0:
+            return documento, True
+        return None, False
         
-#         self.datasets = {} # Diccionario para guardar cada dataset
-#         errores = []
-#         detalle_errores = []
+    def set_connection(self, conn, cursor):
+        self.conn = conn
+        self.cursor = cursor
+        if self.conn is not None and self.cursor is not None:
+            print("Conexión recibida correctamente en el hilo de EjecucionAutomaticaDB")
+        else:
+            print("No se recibió una conexión válida en el hilo de EjecucionAutomaticaDB")
+
+    def run(self):
+        import pandas as pd
+        import concurrent.futures
         
-#         def ejecutar_procedimiento(nombreProc, info):
-#             nombre_archivo = info['nombre_archivo']
-#             queryProc = info['query']
-#             funcion = info['funcion']
-#             try:
-#                 self.signalNombreArchivo.emit(nombre_archivo)
-#                 # Cada hilo requiere su propia conexión para evitar bloqueos
-#                 conn, cursor = ConexionDB().conectarDB()
-#                 if conn is None:
-#                     raise Exception("No se pudo conectar a la base de datos.")
-                
-#                 df = pd.read_sql(queryProc, conn)
-#                 conn.commit()
+        lista_documentos, estado = self.comprobarDocumentoFiltros()
+        kwe = KenworthConnect()
+        if not estado:
+            print("Archivo de configuración de filtros vacío o no encontrado.")
+            return
+        
+        # 1. Estructura Base: Guardamos las plantillas de Query con marcadores de posición '{fecha_ini_sql}'
+        estructuraBaseReportes = {
+            'FacturaVentasRefacciones': {
+                'nombre_archivo': 'RE.xlsx',
+                'nombreReporte': 'FACTURAS DE VENTAS DE REFACCIONES',
+                'funcion': kwe.Refacciones,
+                'query_template': """
+                    SET NOCOUNT ON;
+                    EXEC [ReportesSP].[ReportesSPVentasDetallado]
+                    @TiposDoctos = NULL, @IncluyeCores = 1, @AfectarUtilidad = 0, @Departamentos = '1',
+                    @ArticulosCat = NULL, @Articulos = NULL, @SeriesFacturas = NULL, @SeriesNotasCredito = NULL,
+                    @Sucursales = NULL, @IdCliente = NULL, @Vendedores = NULL,
+                    @FechaDoctoRangoIni = '{fecha_ini_sql}', @FechaDoctoRangoFin = '{fecha_fin_sql}',
+                    @FormatoQuery = 1, @RegresarComoQuery = 0, @Unidades = 0, @FormaPago = NULL, @IdMoneda = NULL,
+                    @IdArticuloClasTipo = NULL, @IdTipoGrupo = NULL, @SoloCteFlotDep = 0, @ConverteoFiltra = 'C',
+                    @IncluirCostosContabilidad = 0, @ConsultaReporteInventario = 1, @Tabla = NULL, @Tabla2 = NULL,
+                    @SaleForceService = 0, @SalesI = 0, @IndicadorETL = 0, @IntercambiarCtePxCteS = 0,
+                    @IdUsuarioActual = 11604, @IdSucursalActual = 21, @IdsGruposClientes = NULL, @RegresarFiltrosGenerales = 0
+                """
+            }
+            # 💡 Aquí puedes enlistar hacia abajo tus demás reportes manteniendo el formato idéntico.
+        }
 
-#                 # Se envía el nombre del archivo y el dataset directamente a la función
-#                 funcion(nombre_archivo, df)
-
-#                 self.Comprobacion_Originales(nombre_archivo)
-#                 self.signalShowTrabajos.emit()
-#                 self.signalShowProcesados.emit()
-                
-#                 return nombre_archivo, df, None
-#             except Exception as e:
-#                 self.Comprobacion_Errores(nombre_archivo)
-#                 self.signalShowTrabajos.emit()
-#                 self.signalShowProcesados.emit()
-#                 return nombre_archivo, None, str(e)
-#             finally:
-#                 if 'cursor' in locals() and cursor:
-#                     try: cursor.close()
-#                     except: pass
-#                 if 'conn' in locals() and conn:
-#                     try: conn.close()
-#                     except: pass
-
-#         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
-#             futuros = {executor.submit(ejecutar_procedimiento, k, v): k for k, v in diccionarioProcedimientosDB.items()}
-#             for futuro in concurrent.futures.as_completed(futuros):
-#                 nombreProc, df, error = futuro.result()
-#                 if error:
-#                     errores.append(nombreProc)
-#                     detalle_errores.append(f"{nombreProc}: {error}")
-#                 else:
-#                     self.datasets[nombreProc] = df
-#                     self.reportesProcesados.append(nombreProc)
-                
-#         try:
-#             self.cursor.close()
-#             self.conn.close()
-#         except Exception:
-#             pass
+        # 2. Match de fechas dinámico contra el JSON
+        diccionarioProcedimientosDB = {}
+        for llave, info in estructuraBaseReportes.items():
+            config_json = next((item for item in lista_documentos if item.get("nombreReporte", "").upper() == info['nombreReporte'].upper()), None)
             
-#         print("Reportes Procesados DB:", self.reportesProcesados)
-#         self.signalNombreArchivo.emit("")
-#         if errores:
-#             mensaje = ""
-#             x = 1
-#             for i in errores:
-#                 mensaje += f'{x}.- {i}\n'
-#                 x += 1
-#             self.signalDocumentosErroneos.emit(mensaje, "\n".join(detalle_errores))
-#         else:
-#             self.signal.emit()
+            if config_json and config_json.get("fechaInicial") and config_json.get("fechaFinal"):
+                di, mi, ai = config_json["fechaInicial"].split("-")
+                df, mf, af = config_json["fechaFinal"].split("-")
+                
+                # Inyectamos las fechas dinámicas directo al template del query string
+                query_listo = info['query_template'].format(
+                    fecha_ini_sql=f"{ai}-{mi}-{di}", 
+                    fecha_fin_sql=f"{af}-{mf}-{df}"
+                )
+                
+                diccionarioProcedimientosDB[llave] = {
+                    'nombre_archivo': info['nombre_archivo'],
+                    'nombreReporte': info['nombreReporte'],
+                    'query': query_listo,
+                    'funcion': info['funcion']
+                }
 
-#     def Comprobacion_Originales(self, file_name):
-#         import os, shutil
-#         ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwe, file_name)
-#         destino_archivoOriginal = os.path.join(self.variables.ruta_original_kwe, file_name)
-#         if os.path.exists(ruta_origen):
-#             if not os.path.exists(destino_archivoOriginal):
-#                 shutil.move(ruta_origen, self.variables.ruta_original_kwe)
-#             else:
-#                 os.remove(destino_archivoOriginal)
-#                 shutil.move(ruta_origen, self.variables.ruta_original_kwe)
+        if not diccionarioProcedimientosDB:
+            print("No se encontraron reportes emparejados con filtros válidos.")
+            return
 
-#     def Comprobacion_Errores(self, file_name):
-#         import os, shutil
-#         ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwe, file_name)
-#         destino_archivoOriginal = os.path.join(self.variables.ruta_errores_kwe, file_name)
-#         if os.path.exists(ruta_origen):
-#             if not os.path.exists(destino_archivoOriginal):
-#                 shutil.move(ruta_origen, self.variables.ruta_errores_kwe)
-#             else:
-#                 os.remove(destino_archivoOriginal)
-#                 shutil.move(ruta_origen, self.variables.ruta_errores_kwe)
+        errores, detalle_errores = [], []
         
+        # 3. Función de procesamiento por hilo autónomo
+        def ejecutar_procedimiento(nombreProc, info):
+            nombre_archivo = info['nombre_archivo']
+            queryProc = info['query']
+            funcion = info['funcion']
+            try:
+                self.signalNombreArchivo.emit(nombre_archivo)
+                conn, cursor = ConexionDB().conectarDB()
+                if conn is None: raise Exception("No se pudo conectar a la base de datos.")
+                
+                df = pd.read_sql(queryProc, conn)
+                conn.commit()
+                
+                funcion(nombre_archivo, df)
+                self.Comprobacion_Originales(nombre_archivo)
+                
+                return nombreProc, df, None
+            except Exception as e:
+                self.Comprobacion_Errores(nombre_archivo)
+                return nombreProc, None, str(e)
+            finally:
+                self.signalShowTrabajos.emit()
+                self.signalShowProcesados.emit()
+                if 'cursor' in locals() and cursor:
+                    try: cursor.close()
+                    except: pass
+                if 'conn' in locals() and conn:
+                    try: conn.close()
+                    except: pass
+
+        # 4. Pool multi-hilos ejecutor
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+            futuros = {executor.submit(ejecutar_procedimiento, k, v): k for k, v in diccionarioProcedimientosDB.items()}
+            for futuro in concurrent.futures.as_completed(futuros):
+                nombreProc, df, error = futuro.result()
+                if error:
+                    errores.append(nombreProc)
+                    detalle_errores.append(f"{nombreProc}: {error}")
+                else:
+                    self.datasets[nombreProc] = df
+                    self.reportesProcesados.append(nombreProc)
+                
+        try:
+            self.cursor.close()
+            self.conn.close()
+        except:
+            pass
+            
+        print("Reportes Procesados DB:", self.reportesProcesados)
+        self.signalNombreArchivo.emit("")
+        
+        if errores:
+            mensaje = "".join(f"{x}.- {i}\n" for x, i in enumerate(errores, 1))
+            self.signalDocumentosErroneos.emit(mensaje, "\n".join(detalle_errores))
+        else:
+            self.signal.emit()
+
+    def Comprobacion_Originales(self, file_name):
+        import os, shutil
+        ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwe, file_name)
+        destino_archivoOriginal = os.path.join(self.variables.ruta_original_kwe, file_name)
+        if os.path.exists(ruta_origen):
+            if os.path.exists(destino_archivoOriginal): os.remove(destino_archivoOriginal)
+            shutil.move(ruta_origen, self.variables.ruta_original_kwe)
+
+    def Comprobacion_Errores(self, file_name):
+        import os, shutil
+        ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwe, file_name)
+        destino_archivoOriginal = os.path.join(self.variables.ruta_errores_kwe, file_name)
+        if os.path.exists(ruta_origen):
+            if os.path.exists(destino_archivoOriginal): os.remove(destino_archivoOriginal)
+            shutil.move(ruta_origen, self.variables.ruta_errores_kwe)
