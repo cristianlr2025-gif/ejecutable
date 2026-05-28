@@ -827,6 +827,7 @@ border-radius: 10px;
      <string>OPCIONES AUTOMATICAS</string>
     </property>
     <addaction name="actionFiltros"/>
+    <addaction name="actionProgramacinDeTiempos"/>
    </widget>
    <addaction name="menuOpciones"/>
    <addaction name="menuOPCIONESAUTOMATICAS"/>
@@ -881,9 +882,12 @@ border-radius: 10px;
     <string>Filtros Globales</string>
    </property>
    <property name="font">
-    <font>
-     <strikeout>false</strikeout>
-    </font>
+    <font/>
+   </property>
+  </action>
+  <action name="actionProgramacinDeTiempos">
+   <property name="text">
+    <string>Programación de Tiempos</string>
    </property>
   </action>
  </widget>

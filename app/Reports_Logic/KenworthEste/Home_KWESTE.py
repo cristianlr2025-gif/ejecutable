@@ -14,6 +14,8 @@ from webbrowser import *
 from ..globalModulesShare.ContenedorVariables import Variables
 from ..globalModulesShare.Inicio_FechaMovimiento import *
 from .Controller.FiltrosReportesAutonomosController import FiltrosReportesAutonomosController
+from .Controller.ProgramacionTiemposEjecucion import ProgramacionTiemposEjecucion
+from ..globalModulesShare.BuclePeriodicidad import BuclePeriodicidadController
 from .KenworthConnect import *
 from ..globalModulesShare.InicialClassObjetivos import *
 from ..ventanaspy.V_KWESTE import *
@@ -74,7 +76,7 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.ventKWESTE.actionBadeDeDatos.triggered.connect(self.conexionBaseDatos)
         
         self.ventKWESTE.actionFiltros.triggered.connect(self.FechaInicialAndFinal)
-
+        self.ventKWESTE.actionProgramacinDeTiempos.triggered.connect(self.abrir_programacion_tiempos)
 
         self.Hilo.signal.connect(self.mensajeTrabajoTerminado)
         self.Hilo.signalDocumentosErroneos.connect(self.mensajeArchivoErroneo)
@@ -130,6 +132,10 @@ class Home_KWESTE(QMainWindow, QDialog):
     def FechaInicialAndFinal(self):
         self.ventanaFiltros = FiltrosReportesAutonomosController()
         self.ventanaFiltros.show()
+    
+    def abrir_programacion_tiempos(self):
+        self.ventanaProgramacion = ProgramacionTiemposEjecucion()
+        self.ventanaProgramacion.show()
 
 
     def abrir_ruta_errores(self):
@@ -363,16 +369,24 @@ class Home_KWESTE(QMainWindow, QDialog):
 
     def ComenzarProceso(self):
         if self.ventKWESTE.casilla_ejecucionAutomaticaDB.isChecked():
-            # self.conn, self.cursor = ConexionDB().conectarDB()
-            # if self.conn is not None and self.cursor is not None:
-            #     if self.hiloAutomaticoDB.isRunning():
-            #         self.hiloAutomaticoDB.requestInterruption()
-            #     else:
-            #         self.hiloAutomaticoDB.set_connection(self.conn, self.cursor)
-            #         self.hiloAutomaticoDB.start()
-            # else:
-                # pass
-            self.hiloAutomaticoDB.start()
+            controlador_bucle = BuclePeriodicidadController(
+                concesionario = "Kenworth DAF del Este",
+                rutaArchivo = Variables().help_directory,
+                nombreArchivo = Variables().nombreDocumentoTiemposEjecucion
+            )
+            
+            concesionario_existe = controlador_bucle.comprobarDocumentoTiempos()
+            
+            if concesionario_existe:
+                print("Concesionario validado con éxito. Preparando el hilo...")
+                
+                # Le pasamos el controlador que contiene los tiempos al Hilo
+                self.hiloAutomaticoDB.set_controlador(controlador_bucle)
+                
+                # Arrancamos el hilo, gatillando el método `run()` de EjecucionAutomaticaDBThread
+                self.hiloAutomaticoDB.start()
+            else:
+                print("No se pudo iniciar el proceso: El documento no existe o el concesionario no está en el JSON.")
 
         if self.Hilo.isRunning():
             self.Hilo.requestInterruption()
@@ -538,7 +552,12 @@ class EjecucionAutomaticaDBThread(QThread):
         self.cursor = None
         self.rutaDocumentoFiltros = Variables().help_directory
         self.nombreDocumentoFiltros = Variables().nombre_archivo_configuracion_filtros_reportes_autonomos
-        self.datasets = {} 
+        self.datasets = {}
+        self.controlador = None
+        
+    def set_controlador(self, controlador_bucle):
+        """Recibe la instancia configurada del controlador"""
+        self.controlador = controlador_bucle
 
     def comprobarDocumentoFiltros(self):
         documento = creacion_json(self.rutaDocumentoFiltros, self.nombreDocumentoFiltros, None).comprobar_existencia
@@ -554,9 +573,16 @@ class EjecucionAutomaticaDBThread(QThread):
         else:
             print("No se recibió una conexión válida en el hilo de EjecucionAutomaticaDB")
 
-    def run(self):
-        import pandas as pd
-        import concurrent.futures
+    def ejecutar_procesamiento_reportes(self):
+        """
+        Toda tu lógica pesada de negocio original se ejecuta aquí.
+        Esta función será invocada por el Bucle de periodicidad cada vez que se cumpla el tiempo.
+        """
+        print("-> [HILO] Iniciando descarga y procesamiento de reportes programados...")
+        
+        # Reseteamos estados de la ejecución anterior para evitar acumulación
+        self.reportesProcesados = []
+        self.datasets = {}
         
         lista_documentos, estado = self.comprobarDocumentoFiltros()
         kwe = KenworthConnect()
@@ -564,7 +590,7 @@ class EjecucionAutomaticaDBThread(QThread):
             print("Archivo de configuración de filtros vacío o no encontrado.")
             return
         
-        # 1. Estructura Base: Guardamos las plantillas de Query con marcadores de posición '{fecha_ini_sql}'
+        # 1. Estructura Base: Guardamos las plantillas de Query
         estructuraBaseReportes = {
             'FacturaVentasRefacciones': {
                 'nombre_archivo': 'RE.xlsx',
@@ -584,10 +610,9 @@ class EjecucionAutomaticaDBThread(QThread):
                     @IdUsuarioActual = 11604, @IdSucursalActual = 21, @IdsGruposClientes = NULL, @RegresarFiltrosGenerales = 0
                 """
             }
-            # 💡 Aquí puedes enlistar hacia abajo tus demás reportes manteniendo el formato idéntico.
         }
 
-        # 2. Match de fechas dinámico contra el JSON
+        # 2. Match de fechas dinámico contra el JSON de filtros
         diccionarioProcedimientosDB = {}
         for llave, info in estructuraBaseReportes.items():
             config_json = next((item for item in lista_documentos if item.get("nombreReporte", "").upper() == info['nombreReporte'].upper()), None)
@@ -596,7 +621,6 @@ class EjecucionAutomaticaDBThread(QThread):
                 di, mi, ai = config_json["fechaInicial"].split("-")
                 df, mf, af = config_json["fechaFinal"].split("-")
                 
-                # Inyectamos las fechas dinámicas directo al template del query string
                 query_listo = info['query_template'].format(
                     fecha_ini_sql=f"{ai}-{mi}-{di}", 
                     fecha_fin_sql=f"{af}-{mf}-{df}"
@@ -615,13 +639,14 @@ class EjecucionAutomaticaDBThread(QThread):
 
         errores, detalle_errores = [], []
         
-        # 3. Función de procesamiento por hilo autónomo
+        # 3. Función de procesamiento por hilo autónomo en el Pool
         def ejecutar_procedimiento(nombreProc, info):
             nombre_archivo = info['nombre_archivo']
             queryProc = info['query']
             funcion = info['funcion']
             try:
                 self.signalNombreArchivo.emit(nombre_archivo)
+                # IMPORTANTE: Abrir conexiones dedicadas por cada hilo secundario en el Pool
                 conn, cursor = ConexionDB().conectarDB()
                 if conn is None: raise Exception("No se pudo conectar a la base de datos.")
                 
@@ -656,14 +681,8 @@ class EjecucionAutomaticaDBThread(QThread):
                 else:
                     self.datasets[nombreProc] = df
                     self.reportesProcesados.append(nombreProc)
-                
-        try:
-            self.cursor.close()
-            self.conn.close()
-        except:
-            pass
-            
-        print("Reportes Procesados DB:", self.reportesProcesados)
+                    
+        print("Reportes Procesados DB con éxito:", self.reportesProcesados)
         self.signalNombreArchivo.emit("")
         
         if errores:
@@ -672,8 +691,21 @@ class EjecucionAutomaticaDBThread(QThread):
         else:
             self.signal.emit()
 
+    def run(self):
+        """
+        Al heredar de QThread, el método run() dicta qué se ejecuta en segundo plano.
+        Aquí iniciamos el bucle del controlador pasándole una referencia de este hilo.
+        """
+        print("Iniciando infraestructura de ejecución automática en segundo plano...")
+        if self.controlador:
+            # Le inyectamos una referencia de este hilo al controlador para que pueda mandar a llamar
+            # la función 'ejecutar_procesamiento_reportes' cada vez que expire el temporizador.
+            self.controlador.hilo_trabajador = self
+            self.controlador.iniciar_bucle_periodicidad()
+        else:
+            print("Error fatal: El hilo inició sin un controlador de tiempos asignado.")
+
     def Comprobacion_Originales(self, file_name):
-        import os, shutil
         ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwe, file_name)
         destino_archivoOriginal = os.path.join(self.variables.ruta_original_kwe, file_name)
         if os.path.exists(ruta_origen):
@@ -681,7 +713,6 @@ class EjecucionAutomaticaDBThread(QThread):
             shutil.move(ruta_origen, self.variables.ruta_original_kwe)
 
     def Comprobacion_Errores(self, file_name):
-        import os, shutil
         ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwe, file_name)
         destino_archivoOriginal = os.path.join(self.variables.ruta_errores_kwe, file_name)
         if os.path.exists(ruta_origen):
