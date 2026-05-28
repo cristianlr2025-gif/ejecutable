@@ -10,6 +10,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 from PyQt6.QtWidgets import *
 from PyQt6.QtGui import QIcon, QPixmap, QBrush, QColor
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
+import concurrent.futures
 from webbrowser import *
 from ..globalModulesShare.ContenedorVariables import Variables
 from ..globalModulesShare.Inicio_FechaMovimiento import *
