@@ -87,7 +87,7 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.Hilo.signalShowTrabajos.connect(self.Show_Data_Trabajos)
         self.Hilo.signalShowProcesados.connect(self.Show_Data_Procesado)
 
-        self.hiloAutomaticoDB.signal.connect(self.mensajeTrabajoTerminado)
+        # self.hiloAutomaticoDB.signal.connect(self.mensajeTrabajoTerminado)
         self.hiloAutomaticoDB.signalDocumentosErroneos.connect(self.mensajeArchivoErroneo)
         self.hiloAutomaticoDB.signalNombreArchivo.connect(self.nombreArchivoTrabajando)
         self.hiloAutomaticoDB.signalShowTrabajos.connect(self.Show_Data_Trabajos)
@@ -749,7 +749,8 @@ class EjecucionAutomaticaDBThread(QThread):
             mensaje_interfaz = "".join(f"{x}.- {i}\n" for x, i in enumerate(errores, 1))
             self.signalDocumentosErroneos.emit(mensaje_interfaz, "\n".join(detalle_errores))
         else:
-            self.signal.emit()
+            pass
+            # self.signal.emit()
     def run(self):
         """
         Al heredar de QThread, el método run() dicta qué se ejecuta en segundo plano.
