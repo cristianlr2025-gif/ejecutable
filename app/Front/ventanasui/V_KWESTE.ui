@@ -828,6 +828,7 @@ border-radius: 10px;
     </property>
     <addaction name="actionFiltros"/>
     <addaction name="actionProgramacinDeTiempos"/>
+    <addaction name="actionContactoAlertas"/>
    </widget>
    <addaction name="menuOpciones"/>
    <addaction name="menuOPCIONESAUTOMATICAS"/>
@@ -888,6 +889,11 @@ border-radius: 10px;
   <action name="actionProgramacinDeTiempos">
    <property name="text">
     <string>Programación de Tiempos</string>
+   </property>
+  </action>
+  <action name="actionContactoAlertas">
+   <property name="text">
+    <string>Contacto Alertas</string>
    </property>
   </action>
  </widget>

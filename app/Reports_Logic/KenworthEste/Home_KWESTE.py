@@ -17,6 +17,7 @@ from ..globalModulesShare.Inicio_FechaMovimiento import *
 from .Controller.FiltrosReportesAutonomosController import FiltrosReportesAutonomosController
 from .Controller.ProgramacionTiemposEjecucion import ProgramacionTiemposEjecucion
 from ..globalModulesShare.BuclePeriodicidad import BuclePeriodicidadController
+from ..globalModulesShare.ContactosAlertasController import ContactosAlertasController, EnvioAlertaController
 from .KenworthConnect import *
 from ..globalModulesShare.InicialClassObjetivos import *
 from ..ventanaspy.V_KWESTE import *
@@ -75,6 +76,7 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.ventKWESTE.actionDepartamentos.triggered.connect(self.departamentos_vendedores)
         self.ventKWESTE.actionVendedoresVentasPerdidas.triggered.connect(self.ventanaVentasPerdidas)
         self.ventKWESTE.actionBadeDeDatos.triggered.connect(self.conexionBaseDatos)
+        self.ventKWESTE.actionContactoAlertas.triggered.connect(self.contactosAlertas)
         
         self.ventKWESTE.actionFiltros.triggered.connect(self.FechaInicialAndFinal)
         self.ventKWESTE.actionProgramacinDeTiempos.triggered.connect(self.abrir_programacion_tiempos)
@@ -138,6 +140,9 @@ class Home_KWESTE(QMainWindow, QDialog):
         self.ventanaProgramacion = ProgramacionTiemposEjecucion()
         self.ventanaProgramacion.show()
 
+    def contactosAlertas(self):
+        self.ventanaContactosAlertas = ContactosAlertasController()
+        self.ventanaContactosAlertas.show()
 
     def abrir_ruta_errores(self):
         self.Creacion_Carpetas()
@@ -589,6 +594,10 @@ class EjecucionAutomaticaDBThread(QThread):
         kwe = KenworthConnect()
         if not estado:
             print("Archivo de configuración de filtros vacío o no encontrado.")
+            # Opcional: Enviar alerta de que no se encontró la configuración
+            alerta = EnvioAlertaController(mensaje="⚠️ Alerta de Sistema: Archivo de configuración de filtros vacío o no encontrado.")
+            alerta.enviar_alerta_correo()
+            alerta.enviar_alerta_whatsapp_simple()
             return
         
         # 1. Estructura Base: Guardamos las plantillas de Query
@@ -636,6 +645,9 @@ class EjecucionAutomaticaDBThread(QThread):
 
         if not diccionarioProcedimientosDB:
             print("No se encontraron reportes emparejados con filtros válidos.")
+            alerta = EnvioAlertaController(mensaje="⚠️ No se encontraron reportes emparejados con filtros válidos en el archivo de configuración.")
+            alerta.enviar_alerta_correo()
+            alerta.enviar_alerta_whatsapp_simple()
             return
 
         errores, detalle_errores = [], []
@@ -643,24 +655,39 @@ class EjecucionAutomaticaDBThread(QThread):
         # 3. Función de procesamiento por hilo autónomo en el Pool
         def ejecutar_procedimiento(nombreProc, info):
             nombre_archivo = info['nombre_archivo']
+            nombre_reporte_legible = info['nombreReporte']
             queryProc = info['query']
             funcion = info['funcion']
             try:
                 self.signalNombreArchivo.emit(nombre_archivo)
-                # IMPORTANTE: Abrir conexiones dedicadas por cada hilo secundario en el Pool
-                conn, cursor = ConexionDB().conectarDB()
-                if conn is None: raise Exception("No se pudo conectar a la base de datos.")
                 
-                df = pd.read_sql(queryProc, conn)
-                conn.commit()
+                # Intentar conexión a Base de Datos
+                try:
+                    conn, cursor = ConexionDB().conectarDB()
+                    if conn is None: 
+                        raise Exception("Error de conexión: El método conectarDB() devolvió None.")
+                except Exception as db_err:
+                    raise Exception(f"Falla crítica de Conexión a Base de Datos -> {str(db_err)}")
                 
-                funcion(nombre_archivo, df)
-                self.Comprobacion_Originales(nombre_archivo)
+                # Intentar lectura de Query
+                try:
+                    df = pd.read_sql(queryProc, conn)
+                    conn.commit()
+                except Exception as sql_err:
+                    raise Exception(f"Falla al ejecutar Query SQL -> {str(sql_err)}")
                 
-                return nombreProc, df, None
+                # Intentar desarrollo/procesamiento del reporte (Función interna)
+                try:
+                    funcion(nombre_archivo, df)
+                    self.Comprobacion_Originales(nombre_archivo)
+                except Exception as func_err:
+                    raise Exception(f"Falla en el desarrollo/guardado del reporte -> {str(func_err)}")
+                
+                return nombreProc, nombre_reporte_legible, df, None
+                
             except Exception as e:
                 self.Comprobacion_Errores(nombre_archivo)
-                return nombreProc, None, str(e)
+                return nombreProc, nombre_reporte_legible, None, str(e)
             finally:
                 self.signalShowTrabajos.emit()
                 self.signalShowProcesados.emit()
@@ -675,23 +702,54 @@ class EjecucionAutomaticaDBThread(QThread):
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
             futuros = {executor.submit(ejecutar_procedimiento, k, v): k for k, v in diccionarioProcedimientosDB.items()}
             for futuro in concurrent.futures.as_completed(futuros):
-                nombreProc, df, error = futuro.result()
+                nombreProc, nombre_reporte_legible, df, error = futuro.result()
                 if error:
-                    errores.append(nombreProc)
-                    detalle_errores.append(f"{nombreProc}: {error}")
+                    errores.append(nombre_reporte_legible)
+                    detalle_errores.append(f"❌ {nombre_reporte_legible}: {error}")
                 else:
                     self.datasets[nombreProc] = df
-                    self.reportesProcesados.append(nombreProc)
-                    
-        print("Reportes Procesados DB con éxito:", self.reportesProcesados)
+                    self.reportesProcesados.append(nombre_reporte_legible)
+        
+        # =========================================================================
+        # 5. CONSTRUCCIÓN DEL REPORTE DETALLADO PARA EL CUERPO DEL CORREO
+        # =========================================================================
+        lineas_mensaje = []
+        lineas_mensaje.append("RESUMEN DE EJECUCIÓN AUTÓNOMA DE REPORTES\n")
+        
+        lineas_mensaje.append("✅ REPORTES PROCESADOS CON ÉXITO:")
+        if self.reportesProcesados:
+            for rep in self.reportesProcesados:
+                lineas_mensaje.append(f"  • {rep}")
+        else:
+            lineas_mensaje.append("  • Ninguno")
+            
+        lineas_mensaje.append("\n❌ REPORTES CON ERRORES / NO PROCESADOS:")
+        if detalle_errores:
+            for detr in detalle_errores:
+                lineas_mensaje.append(f"  • {detr}")
+        else:
+            lineas_mensaje.append("  • Ninguno (¡Todo se procesó correctamente!)")
+            
+        # Unimos todo el arreglo en una sola cadena de texto separada por saltos de línea
+        mensaje_completo_correo = "\n".join(lineas_mensaje)
+        
+        # Consola de debug
+        print("\n" + "="*50)
+        print(mensaje_completo_correo)
+        print("="*50 + "\n")
+        
+        # Enviar la alerta unificada por correo
+        alerta = EnvioAlertaController(mensaje=mensaje_completo_correo)
+        alerta.enviar_alerta_correo()
+        alerta.enviar_alerta_whatsapp_simple()
+        
         self.signalNombreArchivo.emit("")
         
         if errores:
-            mensaje = "".join(f"{x}.- {i}\n" for x, i in enumerate(errores, 1))
-            self.signalDocumentosErroneos.emit(mensaje, "\n".join(detalle_errores))
+            mensaje_interfaz = "".join(f"{x}.- {i}\n" for x, i in enumerate(errores, 1))
+            self.signalDocumentosErroneos.emit(mensaje_interfaz, "\n".join(detalle_errores))
         else:
             self.signal.emit()
-
     def run(self):
         """
         Al heredar de QThread, el método run() dicta qué se ejecuta en segundo plano.

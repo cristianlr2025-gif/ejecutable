@@ -12,3 +12,4 @@ xlrd
 pyinstaller
 polars[all]
 pyodbc
+pywhatkit

@@ -388,6 +388,8 @@ class Ui_Kenworth_del_Este(object):
         self.actionFiltros.setObjectName("actionFiltros")
         self.actionProgramacinDeTiempos = QtGui.QAction(parent=Kenworth_del_Este)
         self.actionProgramacinDeTiempos.setObjectName("actionProgramacinDeTiempos")
+        self.actionContactoAlertas = QtGui.QAction(parent=Kenworth_del_Este)
+        self.actionContactoAlertas.setObjectName("actionContactoAlertas")
         self.menuPagos_de_facturas_de_clientes.addAction(self.actionObjetivos_Mensuales_PagosClientes)
         self.menuPagosClientes.addAction(self.menuPagos_de_facturas_de_clientes.menuAction())
         self.menuPagosClientes.addAction(self.actionDepartamentos)
@@ -398,6 +400,7 @@ class Ui_Kenworth_del_Este(object):
         self.menuOpciones.addAction(self.actionBadeDeDatos)
         self.menuOPCIONESAUTOMATICAS.addAction(self.actionFiltros)
         self.menuOPCIONESAUTOMATICAS.addAction(self.actionProgramacinDeTiempos)
+        self.menuOPCIONESAUTOMATICAS.addAction(self.actionContactoAlertas)
         self.menuBar.addAction(self.menuOpciones.menuAction())
         self.menuBar.addAction(self.menuOPCIONESAUTOMATICAS.menuAction())
 
@@ -438,3 +441,4 @@ class Ui_Kenworth_del_Este(object):
         self.actionBadeDeDatos.setText(_translate("Kenworth_del_Este", "Bade de datos"))
         self.actionFiltros.setText(_translate("Kenworth_del_Este", "Filtros Globales"))
         self.actionProgramacinDeTiempos.setText(_translate("Kenworth_del_Este", "Programación de Tiempos"))
+        self.actionContactoAlertas.setText(_translate("Kenworth_del_Este", "Contacto Alertas"))

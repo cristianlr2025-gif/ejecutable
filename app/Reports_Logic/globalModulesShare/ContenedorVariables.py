@@ -48,6 +48,7 @@ class Variables:
         self.credenciales_db_file = "CredencialesDB.json"
         self.nombreDocumentoTiemposEjecucion = "TiemposEjecucion.json"
         self.nombre_archivo_configuracion_filtros_reportes_autonomos = "configuracion_filtros_reportes_autonomos.json"
+        self.nombreContactosAlertas = "ContactosAlertas.json"
         self.root_directory_system = os.path.expanduser(f'~{self.separador}')
         self.global_route_project = os.path.join(self.root_directory_system, self.folder_global).replace('\\','/')
         self.route_kwrb = os.path.join(self.global_route_project, self.folder_name_kwrb).replace('\\','/')
