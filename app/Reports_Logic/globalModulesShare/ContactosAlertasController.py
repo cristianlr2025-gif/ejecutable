@@ -337,7 +337,7 @@ class EnvioAlertaController:
                             <p style="color: #999; font-size: 12px;">
                                 <strong>Información del envío:</strong><br>
                                 Fecha y hora: {timestamp}<br>
-                                Sistema: ProyectoKWESTE - RMPG
+                                Sistema: CELERISRMPG
                             </p>
                         </div>
                     </body>
@@ -353,7 +353,7 @@ class EnvioAlertaController:
                 
                 Información del envío:
                 Fecha y hora: {timestamp}
-                Sistema: ProyectoKWESTE - RMPG
+                Sistema: CELERISRMPG
                 """
 
                 mensaje_correo.attach(MIMEText(body_text, "plain", "utf-8"))
@@ -443,7 +443,7 @@ class EnvioAlertaController:
                     "numero": numero_formateado,
                     "mensaje": self.mensaje,
                     "timestamp": timestamp,
-                    "sistema": "ProyectoKWESTE - RMPG",
+                    "sistema": "CELERISRMPG",
                 }
 
                 print(

@@ -619,7 +619,169 @@ class EjecucionAutomaticaDBThread(QThread):
                     @SaleForceService = 0, @SalesI = 0, @IndicadorETL = 0, @IntercambiarCtePxCteS = 0,
                     @IdUsuarioActual = 11604, @IdSucursalActual = 21, @IdsGruposClientes = NULL, @RegresarFiltrosGenerales = 0
                 """
-            }
+            },
+            'VentaServicioDetallado': {
+                'nombre_archivo': 'SDE.xlsx',
+                'nombreReporte': 'VENTA DE SERVICIO DETALLADO',
+                'funcion': kwe.ServicioDetallado,
+                'query_template': """
+                    SET NOCOUNT ON;
+                    EXEC [ReportesSP].[VentasServicioSA]
+                    @IdCliente='',
+                    @IdSucursal='',
+                    @FechaInicial='{fecha_ini_sql}', ,
+                    @FechaFinal='{fecha_fin_sql}',
+                    @Cores=0,
+                    @VentaInterna=1,
+                    @TipoConsulta=1,
+                    @Articulo='',
+                    @FormaPago=NULL,
+                    @IdMoneda=1,
+                    @IdArea='',
+                    @TipoServicio='',
+                    @IncluirNC=1,
+                    @TablaTemp='',
+                    @MonedaSeleccionada=0,
+                    @IncluirMovtosConta=0,
+                    @IncluirTrabajoTec=0,
+                    @IncluirTrabFact=0,
+                    @VIIgualDepto=1,
+                    @IdUsuarioActual=NULL,
+                    @IdSucursalActual=NULL,
+                    @IncluirCitas=0,
+                    @VIIgualDeptoDifSuc=0
+                """
+            },
+            'VencimientoClientesCredito': {
+                'nombre_archivo': 'CE.xlsx',
+                'nombreReporte': 'VENCIMIENTO CLIENTES (CREDITO)',
+                'funcion': kwe.Credito,
+                'query_template': """
+                    SET NOCOUNT ON;
+                    EXEC [ReportesSP].[ClientesVencimientos]
+                    @Clientes = NULL,
+                    @Actual = 0,
+                    @Fecha = '{fecha_fin_sql}',
+                    @IdMoneda = 0,
+                    @IdVendedor = NULL,
+                    @IdSucursal = NULL,
+                    @Cores = NULL,
+                    @Col1 = 30,
+                    @Col2 = 60,
+                    @Col3 = 90,
+                    @DiasVencido = 0,
+                    @SaldoaFavor = 1,
+                    @TipoReporte = 0,
+                    @Departamento = '1, 2, 5',
+                    @InsertarCIC = 0,
+                    @SaldosFavorFContado = 0,
+                    @TipoDoctos = '2, 6',
+                    @IncluirGrupo = 0,
+                    @Grupos = NULL,
+                    @IdComprobacion = NULL,
+                    @EnviarReporte = 0,
+                    @IdSucursalResponsable = NULL,
+                    @IncluirRequisContado = 0,
+                    @RegresarFiltros = 0,
+                    @TablaIndidcadores = 0,
+                    @TablConciliacion = NULL,
+                    @FormaPago = '',
+                    @SoloDF = 0,
+                    @SaleForceService = 0
+                """
+            },
+            'VencimientoClientesSalidasVale': {
+                'nombre_archivo': 'SVE.xlsx',
+                'nombreReporte': 'VENCIMIENTO CLIENTES (SALIDAS EN VALE)',
+                'funcion': kwe.SalidasEnVale,
+                'query_template': """
+                    SET NOCOUNT ON;
+                    EXEC [ReportesSP].[ClientesVencimientos]
+                    @Clientes = NULL,
+                    @Actual = 0,
+                    @Fecha = '{fecha_fin_sql}',
+                    @IdMoneda = 0,
+                    @IdVendedor = NULL,
+                    @IdSucursal = NULL,
+                    @Cores = NULL,
+                    @Col1 = 30,
+                    @Col2 = 60,
+                    @Col3 = 90,
+                    @DiasVencido = 0,
+                    @SaldoaFavor = 1,
+                    @TipoReporte = 0,
+                    @Departamento = '1, 2, 5',
+                    @InsertarCIC = 0,
+                    @SaldosFavorFContado = 0,
+                    @TipoDoctos = '8',
+                    @IncluirGrupo = 0,
+                    @Grupos = NULL,
+                    @IdComprobacion = NULL,
+                    @EnviarReporte = 0,
+                    @IdSucursalResponsable = NULL,
+                    @IncluirRequisContado = 0,
+                    @RegresarFiltros = 0,
+                    @TablaIndidcadores = 0,
+                    @TablConciliacion = NULL,
+                    @FormaPago = '',
+                    @SoloDF = 0,
+                    @SaleForceService = 0
+                """
+            },
+            'ReporteComprasDetallado': {
+                'nombre_archivo': 'CDE.xlsx',
+                'nombreReporte': 'REPORTE DE COMPRAS DETALLADO',
+                'funcion': kwe.Compras,
+                'query_template': """
+                    SET NOCOUNT ON;
+                    EXEC ReportesSP.ReportesSPComprasDetallado
+                    @TiposDoctos='2',
+                    @TiposInventarios=null,
+                    @IncluyeCores=1,
+                    @Departamentos='1',
+                    @ArticulosCat=null,
+                    @Articulos=null,
+                    @Sucursales=null,
+                    @Proveedores=null,
+                    @TipoFecha='0',
+                    @FechaIni='{fecha_ini_sql}',
+                    @FechaFin='{fecha_fin_sql}',
+                    @Moneda=1,
+                    @NotasCargo=0,
+                    @MonedaSeleccionada=0,
+                    @SaleForceService=0
+                """
+            },
+            'Unidades': {
+                'nombre_archivo': 'IUE.xlsx',
+                'nombreReporte': 'INVENTARIO DE UNIDADES',
+                'funcion': kwe.InventarioUnidades,
+                'query_template': """
+                    SET NOCOUNT ON;
+                    EXEC [ReportesSP].[ReporteUnidades]
+                    @TipoUnidad='1',
+                    @EstadoUnidad='',
+                    @TipoInventario='2,27',
+                    @Modelo='',
+                    @Condicion='1,2',
+                    @Costos=0, 
+                    @ParaInv=1,
+                    @IdVendedores=null,
+                    @Deptos='3, 4, 27',
+                    @EsNotificacion=0,
+                    @EsRevaluacion=0,
+                    @FechaRevaluacion=null,
+                    @RegresaQuery=Null,
+                    @IdUsuarioActual=null,
+                    @IdSucursalActual=null,
+                    @IncluirVentas=1,
+                    @FechaDoctoRangoIni='{fecha_ini_sql}',
+                    @FechaDoctoRangoFin='{fecha_fin_sql}',
+                    @IdMoneda=1,
+                    @Sucursales=null,
+                    @EsIndicadores=0
+                """
+            },
         }
 
         # 2. Match de fechas dinámico contra el JSON de filtros
