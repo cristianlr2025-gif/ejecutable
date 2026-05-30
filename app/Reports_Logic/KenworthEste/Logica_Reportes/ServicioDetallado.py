@@ -26,10 +26,11 @@ class ServicioDetallado(Variables):
                 nombreDocumento=nombreDocumento
                 )
             if os.path.exists(rutaDocumento):
-                documento = self.logicaDesarrollo(rutaDocumento=rutaDocumento, nombreDocumento=nombreDocumento, df=df)
-        else:
-            documento = self.logicaDesarrollo(rutaDocumento=None, nombreDocumento=nombre_archivo)
-        self.variables.guardar_datos_dataframe(nombreDocumento, documento, self.concesionario)
+                documento = self.logicaDesarrollo(rutaDocumento=rutaDocumento, nombreDocumento=nombreDocumento, df=None)
+        elif df is not None:
+            documento = self.logicaDesarrollo(rutaDocumento=None, nombreDocumento=nombreDocumento, df=df)
+            
+        self.variables.guardar_datos_dataframe(nombre_documento=nombreDocumento, dataframe=documento, concesionario=self.concesionario)
     
     def obtenerDocumentoServicioDetalladoTrabajosTecnicos(self, nombre_archivo = None, df = None):
         nombreDocumento = nombre_archivo

@@ -622,14 +622,14 @@ class EjecucionAutomaticaDBThread(QThread):
             },
             'VentaServicioDetallado': {
                 'nombre_archivo': 'SDE.xlsx',
-                'nombreReporte': 'VENTA DE SERVICIO DETALLADO',
+                'nombreReporte': 'VENTAS DE SERVICIO DETALLADO',
                 'funcion': kwe.ServicioDetallado,
                 'query_template': """
                     SET NOCOUNT ON;
                     EXEC [ReportesSP].[VentasServicioSA]
                     @IdCliente='',
                     @IdSucursal='',
-                    @FechaInicial='{fecha_ini_sql}', ,
+                    @FechaInicial='{fecha_ini_sql}',
                     @FechaFinal='{fecha_fin_sql}',
                     @Cores=0,
                     @VentaInterna=1,

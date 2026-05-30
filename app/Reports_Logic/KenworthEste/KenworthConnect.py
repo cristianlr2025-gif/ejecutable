@@ -99,9 +99,7 @@ class KenworthConnect():
         InventarioUnidades().inventarioKWESTE(nombre_archivo = nombre, df = data)
         
     def ServicioDetallado(self, nombre_archivo = None, df = None):
-        nombre = nombre_archivo
-        data = df
-        ServicioDetallado().obtenerDocumentoServicioDetallado(nombre_archivo = nombre, df = data)
+        ServicioDetallado().obtenerDocumentoServicioDetallado(nombre_archivo = nombre_archivo, df = df)
         
     def ServicioDetalladoTecnicos(self, nombre_archivo = None, df = None):
         nombre = nombre_archivo
