@@ -17,8 +17,9 @@ from  .ventanaspy.VPrincipal import Ui_VPrincipal
 from .globalModulesShare.documentos_json import creacion_json
 
 class PrincipalWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, usuarioInfo = None):
         super().__init__()
+        self.usuarioInfo = usuarioInfo
         self.variables = Variables()
         self.ui = Ui_VPrincipal()
         self.ui.setupUi(self)
@@ -42,13 +43,25 @@ class PrincipalWindow(QMainWindow):
         self.ui.btn_btn_ContabilidadKWESTE.clicked.connect(self.contabilidad_kweste)
         self.ui.btc_btc_cerrar.clicked.connect(self.cerrar)
         self.ui.btc_btc_minimizar.clicked.connect(self.minimizar)
+        
+        self.comprobarDepartamentoUsuario()
 
         if not os.path.exists(Variables().help_directory):
             os.makedirs(Variables().help_directory, exist_ok=True)
         else:
             pass
         
-    
+    def comprobarDepartamentoUsuario(self):
+        departamento = None
+        if self.usuarioInfo is not None:
+            departamento = self.usuarioInfo['usuario']['departamento']
+        if departamento == 'Contabilidad':
+            self.ui.btn_btn_kwRioBravo.hide()
+            self.ui.btn_btn_kwSonora.hide()
+            self.ui.btn_btn_kweste.hide()
+        else:
+            pass
+
     def cerrar(self):
         self.close()
 
