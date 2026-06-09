@@ -6,6 +6,7 @@ from ..ventanaspy.UI_CONEXIONDB import Ui_Form
 from .documentos_json import creacion_json
 from .ContenedorVariables import Variables
 from .mensajes_alertas import Mensajes_Alertas
+from .Encript import *
 
 class ConexionDB(QWidget):
     def __init__(self):
@@ -14,6 +15,7 @@ class ConexionDB(QWidget):
         self.windowCredencialesDB.setupUi(self)
         self.json = None
         self.ComprobarExistenciaJsonCredencialesDB()
+        self.controladorEncript = EncriptarPasswordController()
         self.windowCredencialesDB.btn_btn_aceptarCredencialesDB.clicked.connect(self.SaveJsonCredencialesDB)
 
     def ComprobarExistenciaJsonCredencialesDB(self):
@@ -32,7 +34,8 @@ class ConexionDB(QWidget):
     def SaveJsonCredencialesDB(self):
         self.variables = Variables()
         self.usuario = self.windowCredencialesDB.txt_usuarioDB.text().strip()
-        self.password = self.windowCredencialesDB.txt_passwordDB.text().strip()
+        self.contraNormal = self.windowCredencialesDB.txt_passwordDB.text().strip()
+        self.password = self.controladorEncript.encriptar_password(self.contraNormal)
         self.host = self.windowCredencialesDB.txt_hostDB.text().strip()
         self.puerto = self.windowCredencialesDB.txt_portDB.text().strip()
         self.nombre_db = self.windowCredencialesDB.txt_nombreDB.text().strip()
@@ -72,7 +75,7 @@ class ConexionDB(QWidget):
                         f"SERVER={server};"
                         f"DATABASE={campo['base_datos']};"
                         f"UID={campo['usuario']};"
-                        f"PWD={campo['password']};"
+                        f"PWD={self.controladorEncript.desencriptar_password(campo['password'])};"
                         "TrustServerCertificate=yes;"
                     )
                     

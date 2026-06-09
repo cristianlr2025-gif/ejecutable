@@ -13,3 +13,4 @@ pyinstaller
 polars[all]
 pyodbc
 pywhatkit
+cryptography

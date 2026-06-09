@@ -16,10 +16,10 @@ class Ui_Form(object):
         Form.setStyleSheet("#w_login{\n"
 "    border-top-right-radius: 10px;\n"
 "    border-bottom-right-radius: 10px;\n"
-"    background-color: qconicalgradient(cx:1, cy:0, angle:174.1, stop:0 rgba(0, 112, 169, 255), stop:0.585227 rgba(255, 255, 255, 255));\n"
+"    background: #000000;\n"
 "}\n"
 "#w_panelderecho_login{\n"
-"    background-color: rgb(245, 245, 245);\n"
+"    background-color: #FFFFFF;\n"
 "    border-radius:15px;\n"
 "}\n"
 "#btn_aceptar_ingreso{\n"
@@ -63,7 +63,7 @@ class Ui_Form(object):
         self.w_login.setStyleSheet("")
         self.w_login.setObjectName("w_login")
         self.label = QtWidgets.QLabel(parent=self.w_login)
-        self.label.setGeometry(QtCore.QRect(10, 15, 211, 23))
+        self.label.setGeometry(QtCore.QRect(10, 20, 211, 23))
         font = QtGui.QFont()
         font.setFamily("Arial")
         font.setPointSize(-1)
@@ -72,7 +72,7 @@ class Ui_Form(object):
         self.label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.label.setObjectName("label")
         self.txt_usuario = QtWidgets.QLineEdit(parent=self.w_login)
-        self.txt_usuario.setGeometry(QtCore.QRect(20, 50, 191, 25))
+        self.txt_usuario.setGeometry(QtCore.QRect(20, 70, 191, 25))
         font = QtGui.QFont()
         font.setFamily("Arial")
         font.setPointSize(-1)
@@ -81,7 +81,7 @@ class Ui_Form(object):
         self.txt_usuario.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.txt_usuario.setObjectName("txt_usuario")
         self.txt_usuarioPassword = QtWidgets.QLineEdit(parent=self.w_login)
-        self.txt_usuarioPassword.setGeometry(QtCore.QRect(20, 83, 191, 25))
+        self.txt_usuarioPassword.setGeometry(QtCore.QRect(20, 103, 191, 25))
         font = QtGui.QFont()
         font.setFamily("Arial")
         font.setPointSize(-1)
@@ -89,22 +89,12 @@ class Ui_Form(object):
         self.txt_usuarioPassword.setEchoMode(QtWidgets.QLineEdit.EchoMode.Password)
         self.txt_usuarioPassword.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.txt_usuarioPassword.setObjectName("txt_usuarioPassword")
-        self.btn_aceptar_ingreso = QtWidgets.QPushButton(parent=self.w_login)
-        self.btn_aceptar_ingreso.setGeometry(QtCore.QRect(46, 121, 141, 31))
-        self.btn_aceptar_ingreso.setMinimumSize(QtCore.QSize(0, 31))
-        font = QtGui.QFont()
-        font.setFamily("Albertus Medium")
-        font.setPointSize(10)
-        font.setBold(True)
-        self.btn_aceptar_ingreso.setFont(font)
-        self.btn_aceptar_ingreso.setCursor(QtGui.QCursor(QtCore.Qt.CursorShape.PointingHandCursor))
-        self.btn_aceptar_ingreso.setObjectName("btn_aceptar_ingreso")
         self.w_panelderecho_login = QtWidgets.QWidget(parent=self.contenedorGlobal)
         self.w_panelderecho_login.setGeometry(QtCore.QRect(50, 20, 241, 241))
         self.w_panelderecho_login.setStyleSheet("")
         self.w_panelderecho_login.setObjectName("w_panelderecho_login")
         self.label_2 = QtWidgets.QLabel(parent=self.w_panelderecho_login)
-        self.label_2.setGeometry(QtCore.QRect(26, 80, 191, 91))
+        self.label_2.setGeometry(QtCore.QRect(10, 60, 221, 121))
         self.label_2.setStyleSheet("QLabel{\n"
 "    border-radius: 0px;\n"
 "    border-image: url(:/imgs/LOGO_KREI.png);\n"
@@ -140,4 +130,3 @@ class Ui_Form(object):
         self.label.setText(_translate("Form", "Inicio de Sesión"))
         self.txt_usuario.setPlaceholderText(_translate("Form", "Usuario"))
         self.txt_usuarioPassword.setPlaceholderText(_translate("Form", "Contraseña"))
-        self.btn_aceptar_ingreso.setText(_translate("Form", "ingresar"))

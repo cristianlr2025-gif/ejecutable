@@ -30,8 +30,6 @@ class PrincipalWindow(QMainWindow):
         self.ui.btc_btc_cerrar.setIcon(QIcon(":Source/Icon_Close.png"))
         self.ui.btc_btc_minimizar.setIcon(QIcon(":Source/Icon_Minimize.png")) 
         self.ui.panel_encabezado.setStyleSheet("margin-top:5px;")
-        self.ui.btn_btn_kweste.setText("KENWORTH DEL ESTE")
-        self.ui.btn_btn_ContabilidadKWESTE.setText("CONTABILIDAD")
         
         shadow = QGraphicsDropShadowEffect()
         shadow.setBlurRadius(45)
