@@ -82,7 +82,7 @@ class TW3L1RRZ(QWidget):
                 if respuesta['disponible'] == False:
                     self.excepsion(respuesta['fecha_actual'], respuesta['fecha_fin_licencia'])
                 else:
-                    self.ventana = PrincipalWindow()
+                    self.ventana = PrincipalWindow(usuarioInfo=respuesta)
                     self.ventana.show()
                     self.close()
             else:
