@@ -8,32 +8,48 @@ from ...globalModulesShare.ContenedorVariables import Variables
 from ...globalModulesShare.ConcesionariosModel import Concesionarios
 
 class OrdenesDeServicio(Variables):
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         super().__init__()
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
         
-    def ordenesServicioKWESTE(self):
-        nombre_doc = 'OSE.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.logicaOrdenesServicio(ruta, nombre_doc)
-    
-    def ordenesServicioKWESTEContabilidad(self):
-        nombre_doc = 'OSC.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.logicaOrdenesServicio(ruta, nombre_doc)
-        
-    def obtener_ruta_archivo(self, nombre_doc):
-        ruta_documento = os.path.join(self.variables.ruta_Trabajos_kwe, nombre_doc)
-        if os.path.exists(ruta_documento):
-            return ruta_documento
+    def ordenesServicioKWESTE(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            ruta = self.obtener_ruta_archivo(nombre_doc = nombre_doc)
+            if ruta:
+                self.logicaOrdenesServicio(path=ruta, nombreDocumento=nombre_doc, df=None)
         else:
-            return None
+            self.logicaOrdenesServicio(path=None, nombreDocumento=nombre_doc, df=df)
+    
+    def ordenesServicioKWESTEContabilidad(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            ruta = self.obtener_ruta_archivo(nombre_doc = nombre_doc)
+            if ruta:
+                self.logicaOrdenesServicio(path = ruta, nombreDocumento = nombre_doc, df = None)
+        else:
+            self.logicaOrdenesServicio(path = None, nombreDocumento = nombre_doc, df = df)
         
-    def logicaOrdenesServicio(self, path, nombreDocumento = None):
-        df = pd.read_excel(path, sheet_name="Hoja2")
+    def obtener_ruta_archivo(self, nombre_doc = None):
+        if nombre_doc is not None :
+            ruta_documento = os.path.join(self.variables.ruta_Trabajos_kwe, nombre_doc)
+            if os.path.exists(ruta_documento):
+                return ruta_documento
+            else:
+                return None
+        else:
+            return nombre_doc
+        
+    def logicaOrdenesServicio(self, path = None, nombreDocumento = None,  df = None):
+        if df is None:
+            try:
+                df = pd.read_excel(path, sheet_name="Hoja2")
+            except:
+                df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
+        print("ejecutando conta")
         df = df.replace(to_replace=';', value='-', regex=True)
         df.columns = df.columns.str.replace(' ', '_')
         df2 = df.copy()
@@ -149,6 +165,7 @@ class OrdenesDeServicio(Variables):
                 pass
             
         if nombreDocumento == "OSC.xlsx":
+            print("ejecutando conta")
             Completo["Mes"] = self.variables.nombre_mes()
             Completo["Año"] = self.variables.date_movement_config_document().year
             columnas_float=Completo.select_dtypes(include=float).columns.tolist()
@@ -199,6 +216,7 @@ class OrdenesDeServicio(Variables):
                 return row["Clasificacion_Cliente"]
         except:
             pass
+    
     def dia_laboral(self,fila):
         fecha_orden = fila["Fecha_Orden"]
         salida = fila["Fecha_Pase_Salida"]

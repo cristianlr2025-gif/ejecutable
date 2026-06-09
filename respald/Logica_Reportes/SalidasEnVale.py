@@ -7,13 +7,19 @@ import pandas as pd
 from ...globalModulesShare.ContenedorVariables import Variables
 from ...globalModulesShare.ConcesionariosModel import Concesionarios
 class SalidasEnVale(Variables):
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
-        self.nombre_doc = 'SVE.xlsx'
+        self.nombre_doc = nombre_archivo
 
-        path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
-        df = pd.read_excel(path, sheet_name="Hoja2")
+        if df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
+            try:
+                df = pd.read_excel(path, sheet_name="Hoja2")
+            except:
+                df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
         df = df.replace(to_replace=';', value='-', regex=True)
         df_Sin_Requisiciones = df.query("Tipo != ['Requisiciones']").copy()
         df_format1 = df_Sin_Requisiciones[df_Sin_Requisiciones.columns[0:52]].copy()

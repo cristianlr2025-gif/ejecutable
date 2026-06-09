@@ -31,71 +31,82 @@ class VentasPerdidas(Variables):
         self.ruta_ventasperdidas = None
         self.ruta_base = self.variables.ruta_Trabajos_kwe
             
-    def venta_perdida_matriz(self):
+    def venta_perdida_matriz(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
                     self.comprobar_existencia_ventasperdidas()
-        documento = "VPMATRIZ.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_trebol(self):
+    def venta_perdida_trebol(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPTREBOL.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_veracruz(self):
+    def venta_perdida_veracruz(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPVERACRUZ.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_orizaba(self):
+    def venta_perdida_orizaba(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPORIZABA.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_tehuacan(self):
+    def venta_perdida_tehuacan(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPTEHUACAN.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_villahermosa(self):
+    def venta_perdida_villahermosa(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPVILLAHERMOSA.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_coatzacoalcos(self):
+    def venta_perdida_coatzacoalcos(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPCOATZACOALCOS.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_merida(self):
+    def venta_perdida_merida(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPMERIDA.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_oaxaca(self):
+    def venta_perdida_oaxaca(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPOAXACA.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_tuxtla1(self):
+    def venta_perdida_tuxtla1(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPTUXTLA1.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
-    def venta_perdida_tuxtla2(self):
+    def venta_perdida_tuxtla2(self, nombre_archivo = None, df = None):
         if self.df_final.empty:
             self.comprobar_existencia_ventasperdidas()
-        documento = "VPTUXTLA2.xls"
-        self.comprobar_documento(documento)
+        documento = nombre_archivo
+        if df is None:
+            self.comprobar_documento(documento = documento, df = df)
         self.guardar_todo()
 
     def Aceptar_callback(self):
@@ -113,16 +124,18 @@ class VentasPerdidas(Variables):
         else:
             return False, documento
             
-    def proceso(self, nombre_documento):
+    def proceso(self, nombre_documento = None, df = None):
         estadoDocumentoVendedores, documentoVendedores = self.lecturaDocumentoVendedores()
         if documentoVendedores.empty or documentoVendedores is None:
             return pd.DataFrame(), False
         
         mapeo = dict(zip(documentoVendedores["Usuario"].str.strip(), documentoVendedores["Departamento"]))
         self.nombre_doc = nombre_documento
-        path = os.path.join(self.variables.ruta_Trabajos_kwe, self.nombre_doc)
-
-        df = pd.read_excel(path, sheet_name=0)
+        if df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe, self.nombre_doc)
+            df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
         df = df.replace(to_replace=";", value="-", regex=True)
         df = df.drop(df.index[-1])
         df.drop(["Hora"], axis=1, inplace=True)
@@ -145,13 +158,13 @@ class VentasPerdidas(Variables):
 
         return df, False
 
-    def comprobar_documento(self, documento):
+    def comprobar_documento(self, documento = None, df = None):
         ruta_completa = os.path.join(self.ruta_base, documento)
         if not os.path.exists(ruta_completa):
             print(f"El documento {documento} no existe")
             return
 
-        df, es_fila_en_cero = self.proceso(documento)
+        df, es_fila_en_cero = self.proceso(nombre_documento = documento, df = df)
 
         if df is None or df.empty:
             return

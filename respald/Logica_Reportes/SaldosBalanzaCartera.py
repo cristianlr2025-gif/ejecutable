@@ -33,32 +33,51 @@ class SaldosBalanzaCarteraController:
             return
         self.mezclar_datos2001(nombre_doc)
         
-    def balanza(self):
-        nombre_doc = 'BES.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.proceso_balanza(ruta)
+    def balanza(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            ruta = self.obtener_ruta_archivo(nombre_doc)
+            if ruta:
+                self.proceso_balanza(ruta_documento=ruta, nombre_archivo = nombre_doc, df = None)
+        else:
+            self.proceso_balanza(ruta_documento=None, nombre_archivo = nombre_doc, df = df)
     
-    def balanza_mes(self):
-        nombre_doc = 'BESM.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.proceso_balanza(ruta)
+    def balanza_mes(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            ruta = self.obtener_ruta_archivo(nombre_doc)
+            if ruta:
+                self.proceso_balanza(ruta_documento=ruta, nombre_archivo = nombre_doc, df = None)
+        else:
+            self.proceso_balanza(ruta_documento=None, nombre_archivo = nombre_doc, df = df)
     
-    def cartera(self):
-        nombre_doc = 'CES.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.proceso_cartera(ruta)
+    def cartera(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            ruta = self.obtener_ruta_archivo(nombre_doc)
+            if ruta:
+                self.proceso_cartera(ruta_documento=ruta, nombre_archivo = nombre_doc, df = None)
+        else:
+            self.proceso_cartera(ruta_documento=None, nombre_archivo = nombre_doc, df = df)
             
-    def cartera_mes(self):
-        nombre_doc = 'CESM.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.proceso_cartera(ruta)
+    def cartera_mes(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            ruta = self.obtener_ruta_archivo(nombre_doc)
+            if ruta:
+                self.proceso_cartera(ruta_documento=ruta, nombre_archivo = nombre_doc, df = None)
+        else:
+            self.proceso_cartera(ruta_documento=None, nombre_archivo = nombre_doc, df = df)
     
-    def proceso_balanza(self, ruta_documento):
-        doc = pd.read_excel(ruta_documento, sheet_name='Hoja2')
+    def proceso_balanza(self, ruta_documento = None, nombre_archivo = None, df = None):
+        if df is None:
+            try:
+                doc = pd.read_excel(ruta_documento, sheet_name='Hoja2')
+            except:
+                doc = pd.read_excel(ruta_documento, sheet_name=0)
+        else:
+            doc = df
+        
         doc = doc.replace(to_replace = ";", value = "_", regex = True)
         cuenta1004_2003 = doc[doc["Cuenta"].astype(str).str.contains("1004|2003", na=False)]
         cuenta1004_2003["num_depa"] = cuenta1004_2003["Cuenta"].str.split("-").str[1]
@@ -81,11 +100,17 @@ class SaldosBalanzaCarteraController:
         columnas_bol=cuenta1004_2003.select_dtypes(include=bool).columns.tolist()
         cuenta1004_2003[columnas_bol] = cuenta1004_2003[columnas_bol].astype(str)
         self.balanza_ = cuenta1004_2003.copy()
-        self.nombre_final = os.path.basename(ruta_documento)
+        self.nombre_final = nombre_archivo
         self.comprobar_saldos1004(self.nombre_final)
         
-    def proceso_cartera(self, ruta_documento):
-        doc = pd.read_excel(ruta_documento, sheet_name='Hoja2')
+    def proceso_cartera(self, ruta_documento = None, nombre_archivo = None, df = None):
+        if df is None:
+            try:
+                doc = pd.read_excel(ruta_documento, sheet_name='Hoja2')
+            except:
+                doc = pd.read_excel(ruta_documento, sheet_name=0)
+        else:
+            doc = df
         doc = doc.replace(to_replace = ";", value = "_", regex = True)
         doc_fact_nota = doc[doc["Tipo"].isin(["Nota de cargo", "Factura", 'Anticipo'])]
         doc_fact_nota["Mes"] = self.variables.nombre_mes()
@@ -116,9 +141,8 @@ class SaldosBalanzaCarteraController:
         for column_name in doc_fact_nota.columns:
             if "fecha" in column_name.lower():
                 doc_fact_nota = self.variables.global_date_format_dmy_mexican(doc_fact_nota, column_name)
-                
-        nombre_final = os.path.basename(ruta_documento)
-        self.variables.guardar_datos_dataframe(nombre_final, doc_fact_nota, self.concesionario)
+        self.nombre_final = nombre_archivo
+        self.variables.guardar_datos_dataframe(self.nombre_final, doc_fact_nota, self.concesionario)
         self.comprobar_saldos1004(self.nombre_final)
         
     def comprobar_saldos1004(self, nombre_doc):
@@ -128,7 +152,7 @@ class SaldosBalanzaCarteraController:
         
     def mezclar_datos1004(self, nombre_documento):
         nombre = nombre_documento.split(".")[0]
-        nombre_documento_completo = f"{nombre}.xlsx"
+        nombre_documento_completo = f"Saldos1004.xlsx"
         documento_balanza = self.balanza_
         documento_saldos = self.saldos_dict
         documento_saldos_2003 = self.saldos_dic_2003
@@ -169,32 +193,50 @@ class SaldosBalanzaCarteraController:
                 documento_balanza = self.variables.global_date_format_dmy_mexican(documento_balanza, column_name)
         self.variables.guardar_datos_dataframe(nombre_documento_completo, documento_balanza, self.concesionario)
     
-    def balanza2001(self):
-        nombre_doc = 'BVSCP.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.proceso_balanza2001(ruta)
+    def balanza2001(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            ruta = self.obtener_ruta_archivo(nombre_doc)
+            if ruta:
+                self.proceso_balanza2001(ruta_documento=ruta, nombre_archivo=nombre_archivo, df = None)
+        else:
+            self.proceso_balanza2001(ruta_documento=None, nombre_archivo=nombre_doc, df = df)
     
-    def balanza_mes2001(self):
-        nombre_doc = 'BVSCPM.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.proceso_balanza2001(ruta)
+    def balanza_mes2001(self, nombre_archivo = None, df = None):
+        if nombre_archivo is None and df is None:
+            nombre_doc = 'BVSCPM.xlsx'
+            ruta = self.obtener_ruta_archivo(nombre_doc)
+            if ruta:
+                self.proceso_balanza2001(ruta_documento=ruta)
+        else:
+            self.proceso_balanza2001(nombre_archivo=nombre_archivo, df=df)
     
-    def cartera2001(self):
-        nombre_doc = 'CVSBP.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.proceso_cartera2001(ruta)
+    def cartera2001(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            ruta = self.obtener_ruta_archivo(nombre_doc)
+            if ruta:
+                self.proceso_cartera2001(ruta_documento=ruta, nombre_archivo=nombre_doc, df = None)
+        else:
+            self.proceso_cartera2001(ruta_documento=None, nombre_archivo=nombre_doc, df = df)
             
-    def cartera_mes2001(self):
-        nombre_doc = 'CVSBPM.xlsx'
-        ruta = self.obtener_ruta_archivo(nombre_doc)
-        if ruta:
-            self.proceso_cartera2001(ruta)
+    def cartera_mes2001(self, nombre_archivo = None, df = None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            ruta = self.obtener_ruta_archivo(nombre_doc)
+            if ruta:
+                self.proceso_cartera2001(ruta_documento=ruta, nombre_archivo=nombre_doc, df = None)
+        else:
+            self.proceso_cartera2001(ruta_documento=None, nombre_archivo=nombre_doc, df = df)
     
-    def proceso_cartera2001(self, ruta_documento):
-        doc = pd.read_excel(ruta_documento, sheet_name='Hoja2')
+    def proceso_cartera2001(self, ruta_documento, nombre_archivo = None, df = None):
+        if df is None:
+            try:
+                doc = pd.read_excel(ruta_documento, sheet_name='Hoja2')
+            except:
+                doc = pd.read_excel(ruta_documento, sheet_name=0)
+        else:
+            doc = df
         doc = doc.replace(to_replace = ";", value = "_", regex = True)
         doc_fact_nota = doc[doc["Tipo"].isin(["Nota de Cargo", "Factura", "Provisión de Compra"])]
         doc_fact_nota["Mes"] = self.variables.nombre_mes()
@@ -212,13 +254,18 @@ class SaldosBalanzaCarteraController:
         for column_name in doc_fact_nota.columns:
             if "fecha" in column_name.lower():
                 doc_fact_nota = self.variables.global_date_format_dmy_mexican(doc_fact_nota, column_name)
-                
-        nombre_final = os.path.basename(ruta_documento)
-        self.variables.guardar_datos_dataframe(nombre_final, doc_fact_nota, self.concesionario)
+        self.nombre_final = nombre_archivo
+        self.variables.guardar_datos_dataframe(self.nombre_final, doc_fact_nota, self.concesionario)
         self.comprobar_saldos2001(self.nombre_final)
     
-    def proceso_balanza2001(self, ruta_documento):
-        doc = pd.read_excel(ruta_documento, sheet_name='Hoja2')
+    def proceso_balanza2001(self, ruta_documento, nombre_archivo = None, df = None):
+        if df is None:
+            try:
+                doc = pd.read_excel(ruta_documento, sheet_name='Hoja2')
+            except:
+                doc = pd.read_excel(ruta_documento, sheet_name=0)
+        else:
+            doc = df
         doc = doc.replace(to_replace = ";", value = "_", regex = True)
         cuenta = doc[doc["Cuenta"].astype(str).str.contains("2001", na=False)]
         cuenta["num_depa"] = cuenta["Cuenta"].str.split("-").str[1]
@@ -232,14 +279,12 @@ class SaldosBalanzaCarteraController:
         columnas_bol=cuenta.select_dtypes(include=bool).columns.tolist()
         cuenta[columnas_bol] = cuenta[columnas_bol].astype(str)
         self.balanza_ = cuenta.copy()
-        self.nombre_final = os.path.basename(ruta_documento)
+        self.nombre_final = nombre_archivo
         self.comprobar_saldos2001(self.nombre_final)    
     
-    
-        
     def mezclar_datos2001(self, nombre_documento):
         nombre = nombre_documento.split(".")[0]
-        nombre_documento_completo = f"{nombre}.xlsx"
+        nombre_documento_completo = f"SALDOS2001.xlsx"
         documento_balanza = self.balanza_
         documento_saldos = self.saldos_dict
         df_filtrado = documento_balanza[documento_balanza["SaldoFinalAcreedor"] != 0]

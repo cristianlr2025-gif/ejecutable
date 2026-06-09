@@ -7,15 +7,21 @@ import pandas as pd
 from ...globalModulesShare.ContenedorVariables import Variables
 from ...globalModulesShare.ConcesionariosModel import Concesionarios
 class Inventario(Variables):
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         self.variables = Variables()
         self.concesionario = Concesionarios().concesionarioEste
         self.m = self.variables.marcas_refacciones_fun()
 
-        self.nombre_doc = 'ICE.xlsx'
+        self.nombre_doc = nombre_archivo
         self.nombre_doc2 = 'ICDE.xlsx'
-        path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
-        df = pd.read_excel(path, sheet_name="Hoja2")
+        if df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
+            try:
+                df = pd.read_excel(path, sheet_name="Hoja2")
+            except:
+                df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
         df = df.replace(to_replace=";", value="-", regex=True)
         df2 = df[df.columns[0:36]].copy()
 # Invetario Costeado        
@@ -160,19 +166,34 @@ class InventarioContabilidad:
             return
         rutaDocumento = os.path.join(self.variables.ruta_Trabajos_kwe,nombreDocumento)
         return rutaDocumento
-    def nomenclaturaInventarioCierre(self):
-        nombre = "ICC.xlsx"
-        rutaDocumentoObtenida = self.obtenerRutaDocumento(nombreDocumento=nombre)
-        if rutaDocumentoObtenida:
-            self.logica(rutaObtenida=rutaDocumentoObtenida)
-    def nomenclaturaInventarioMes(self):
-        nombre = "ICCM.xlsx"
-        rutaDocumentoObtenida = self.obtenerRutaDocumento(nombreDocumento=nombre)
-        if rutaDocumentoObtenida:
-            self.logica(rutaObtenida=rutaDocumentoObtenida)
-    def logica(self, rutaObtenida):
-        nombreDocuento = os.path.basename(rutaObtenida)
-        documento = pd.read_excel(rutaObtenida, sheet_name='Hoja2')
+    def nomenclaturaInventarioCierre(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        if df is None:
+            rutaDocumentoObtenida = self.obtenerRutaDocumento(nombreDocumento=nombre)
+            if rutaDocumentoObtenida:
+                self.logica(rutaObtenida=rutaDocumentoObtenida, nombre_archivo = nombre, df = None)
+        else:
+            self.logica(rutaObtenida=None, nombre_archivo = nombre, df = df)
+                
+    def nomenclaturaInventarioMes(self, nombre_archivo = None, df = None):
+        nombre = nombre_archivo
+        if df is None:
+            rutaDocumentoObtenida = self.obtenerRutaDocumento(nombreDocumento=nombre)
+            if rutaDocumentoObtenida:
+                self.logica(rutaObtenida=rutaDocumentoObtenida, nombre_archivo = nombre, df = None)
+        else:
+            self.logica(rutaObtenida=None, nombre_archivo = nombre, df = df)
+            
+    def logica(self, rutaObtenida, nombre_archivo = None, df = None):
+        nombreDocuento = nombre_archivo
+        if df is None:
+            try:
+                documento = pd.read_excel(rutaObtenida, sheet_name='Hoja2')
+            except:
+                documento = pd.read_excel(rutaObtenida, sheet_name=0)
+        else:
+            documento = df
+            
         documento = documento.replace(to_replace=";", value="-", regex=True)
         documento = documento[documento.columns[0:36]].copy()
         documento["Fecha Hoy"] = self.variables.date_movement_config_document()

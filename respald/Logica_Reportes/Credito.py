@@ -7,13 +7,19 @@ import pandas as pd
 from ...globalModulesShare.ContenedorVariables import Variables
 from ...globalModulesShare.ConcesionariosModel import Concesionarios
 class Credito(Variables):
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
-        self.nombre_doc = 'CE.xlsx'
+        self.nombre_doc = nombre_archivo
         self.nombre_doc2 = "CEG.xlsx"
-        path =  os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
-        df = pd.read_excel(path, sheet_name="Hoja2")
+        if df is None:
+            path =  os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
+            try:
+                df = pd.read_excel(path, sheet_name="Hoja2")
+            except:
+                df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
         df2 = df[df.columns[0:52]].copy()
         df2 = df2.replace(to_replace = ";", value = "_", regex = True)
         df2.columns = df2.columns.str.replace(" ", "_")
@@ -55,7 +61,10 @@ class Credito(Variables):
 
         columnas_bol=df2.select_dtypes(include=bool).columns.tolist()
         df2[columnas_bol] = df2[columnas_bol].astype(str)
-        self.variables.guardar_datos_dataframe(self.nombre_doc, df2, self.concesionario)
+        if nombre_archivo is None and df is None:
+            self.variables.guardar_datos_dataframe(self.nombre_doc, df2, self.concesionario)
+        else:
+            self.variables.guardar_datos_dataframe(nombre_archivo, df2, self.concesionario)
 
 
         

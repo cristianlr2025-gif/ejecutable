@@ -4,10 +4,10 @@ from ...globalModulesShare.ContenedorVariables import Variables
 from ...globalModulesShare.ConcesionariosModel import Concesionarios
 
 class NotaCreditoProveedor:
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
-        self.nombre_doc = "NCP.xlsx"
+        self.nombre_doc = nombre_archivo
         path = os.path.join(self.variables.ruta_Trabajos_kwe, self.nombre_doc)
         schemaEstipulado={
             'Id Nota Crédito': pl.String,
@@ -75,8 +75,14 @@ class NotaCreditoProveedor:
             'Fecha Reemplazo':pl.String
         }
         Hoy = self.variables.date_movement_config_document()
-
-        oDocumento = pl.read_excel(path, sheet_id=2, schema_overrides=schemaEstipulado)
+        if df is None:
+            try:
+                oDocumento = pl.read_excel(path, sheet_id=2, schema_overrides=schemaEstipulado)
+            except:
+                oDocumento = pl.read_excel(path, sheet_id=1, schema_overrides=schemaEstipulado)
+        else:
+            oDocumento = df
+        
         for columnaFecha in oDocumento.columns:
             if 'fecha' in columnaFecha.lower():
                 oDocumento = oDocumento.with_columns(

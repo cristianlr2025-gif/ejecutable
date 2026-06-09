@@ -24,25 +24,36 @@ class ContabilidadBalanzaComprobacionAnalisis(Variables):
         else:
             return None
         
-    def balanza_comprobacion_cierre(self):
-        nombre_doc = 'BCC.xlsx'
-        path = self.obtener_ruta_archivo(nombre_doc)
-        
-        if path:
-            self.logica(path)
+    def balanza_comprobacion_cierre(self, nombre_archivo = None, df =None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            path = self.obtener_ruta_archivo(nombre_doc)
+            if path:
+                self.logica(path=path, nombre_archivo=nombre_doc, df = None)
+        else:
+            self.logica(path=None, nombre_archivo=nombre_doc, df = df)
     
-    def balanza_comprobacion_Mensual(self):
-        nombre_doc = 'BCCM.xlsx'
-        path = self.obtener_ruta_archivo(nombre_doc)
-        
-        if path:
-            self.logica(path)
+    def balanza_comprobacion_Mensual(self, nombre_archivo = None, df =None):
+        nombre_doc = nombre_archivo
+        if df is None:
+            path = self.obtener_ruta_archivo(nombre_doc)
+            if path:
+                self.logica(path = path, nombre_archivo=nombre_doc, df = None)
+        else:
+            self.logica(path=None, nombre_archivo=nombre_doc, df = df)
             
-    def logica(self, path=None):
-        if path is None:
-            return
+    def logica(self, path=None, nombre_archivo=None, df = None):
         try:
-            df = pd.read_excel(path, sheet_name='Hoja2')
+            if df is None:
+                try:
+                    df = pd.read_excel(path, sheet_name='Hoja2')
+                except:
+                    df = pd.read_excel(path, sheet_name=0)
+                self.nombre_final = os.path.basename(path)
+            else:
+                df = df
+                self.nombre_final = nombre_archivo
+                
             df = df.replace(to_replace=';', value='-', regex=True)
             
             if (df["Tipo"] == "Resultados").any():
@@ -59,7 +70,6 @@ class ContabilidadBalanzaComprobacionAnalisis(Variables):
             df[columnas_bol] = df[columnas_bol].astype(str)
             
             df = df.drop(df.index[-2:])
-            self.nombre_final = os.path.basename(path)
             self.variables.guardar_datos_dataframe(self.nombre_final, df, self.concesionario)
             
         except Exception as e:

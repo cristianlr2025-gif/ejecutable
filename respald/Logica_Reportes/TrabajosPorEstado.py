@@ -10,18 +10,23 @@ from ...globalModulesShare.ConcesionariosModel import Concesionarios
 
 
 class TrabajosPorEstado(Variables):
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         super().__init__()
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
         array_Garantia = ["KENWORTH MEXICANA", "PACCAR PARTS MEXICO", "DISTRIBUIDORA MEGAMAK"]
         array_PLM = ["PACCAR FINANCIAL MEXICO", "PACLEASE MEXICANA"]
 
-        self.nombre_doc = 'TEE.xlsx'
+        self.nombre_doc = nombre_archivo
 
-        path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
-
-        df = pd.read_excel(path, sheet_name="Hoja2")
+        if  df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
+            try:
+                df = pd.read_excel(path, sheet_name="Hoja2")
+            except:
+                df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
         df = df.replace(to_replace=';', value='-', regex=True)
         df.columns = df.columns.str.replace(' ', '_')
 

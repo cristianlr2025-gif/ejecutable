@@ -8,7 +8,7 @@ from ...globalModulesShare.ContenedorVariables import Variables
 from ...globalModulesShare.ConcesionariosModel import Concesionarios
 
 class PagoClientes(Variables):
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         super().__init__()
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
@@ -17,10 +17,16 @@ class PagoClientes(Variables):
 
         self.columnas_objetivo = []
         self.objetivos = pd.DataFrame()
-        self.nombre_doc = 'PCE.xlsx'
+        self.nombre_doc = nombre_archivo
 
-        path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
-        df = pd.read_excel(path, sheet_name='Hoja2')
+        if  df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
+            try:
+                df = pd.read_excel(path, sheet_name='Hoja2')
+            except:
+                df = pd.read_excel(path, sheet_name=0)
+        else:
+            df = df
         df = df.replace(to_replace=';', value='-', regex=True)
         df.drop({'Hora Pago', 'Referencia', 'Días Plazo', 'DocumentoMSC', 'Observaciones Pago', 'Referencia Forma de Pago', 'Sucursal Responsable', 'Folio Interno Factura'}, axis=1, inplace=True)
         df = df.rename(columns={'Tipo Docto.':'Tipo Docto'})

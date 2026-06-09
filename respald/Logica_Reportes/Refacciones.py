@@ -7,18 +7,23 @@ import pandas as pd
 from ...globalModulesShare.ContenedorVariables import Variables
 from ...globalModulesShare.ConcesionariosModel import Concesionarios
 class Refacciones(Variables):
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
 
         self.nombre_doc = 'RE.xlsx'
 
+        if df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
+            try:
+                df = pd.read_excel(path, sheet_name='Hoja2')
+            except FileNotFoundError:
+                df = pd.read_excel(path, sheet_name=0)
+
         self.j = self.variables.clasificacion_vendedores_departamentos_refacciones()
         self.c = self.variables.clasificacion_tamaño_clientes_refacciones()
         self.m = self.variables.marcas_refacciones_fun()
 
-        path = os.path.join(self.variables.ruta_Trabajos_kwe,self.nombre_doc)
-        df = pd.read_excel(path, sheet_name='Hoja2')
         df = df.replace(to_replace=';', value='-', regex=True)
         df.drop(
             [
@@ -178,13 +183,18 @@ class Refacciones(Variables):
                 return valor_vendedor
         return ""
 class Ventas:
-    def __init__(self):
+    def __init__(self, nombre_archivo = None, df = None):
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
-        nombre_doc = "CIR.xlsx"
-        path = os.path.join(self.variables.ruta_Trabajos_kwe, nombre_doc)
-
-        doc = pd.read_excel(path, sheet_name='Hoja2', dtype={"Serie Unidad": str, "Id Docto Cargo":str, "Id Tipo Documento":str})
+        nombre_doc = nombre_archivo
+        if df is None:
+            path = os.path.join(self.variables.ruta_Trabajos_kwe, nombre_doc)
+            try:
+                doc = pd.read_excel(path, sheet_name='Hoja2', dtype={"Serie Unidad": str, "Id Docto Cargo":str, "Id Tipo Documento":str})
+            except:
+                doc = pd.read_excel(path, sheet_name = 0, dtype={"Serie Unidad": str, "Id Docto Cargo":str, "Id Tipo Documento":str})
+        else:
+            doc = df
         doc = doc.replace(to_replace=';', value='-', regex=True)
         doc = doc[["Número Artículo", "Id Docto Cargo", "Id Tipo Documento", "Tipo Documento", 
                 "Estado Venta", "Fecha", "Vendedor", "Descripción", "Tipo de Inventario", 

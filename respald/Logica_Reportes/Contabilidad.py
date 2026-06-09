@@ -9,15 +9,23 @@ from ...globalModulesShare.ConcesionariosModel import Concesionarios
 
 class FactSitic_document:
     def __init__(self) :
-        self.compras_detallado_nombredoc = 'CDEFS.xlsx'
-        self.notas_cargo_proveedor_detallado = 'NCPDFS.xlsx'
+        self.compras_detallado_nombredoc = None
+        # self.notas_cargo_proveedor_detallado = 'NCPDFS.xlsx'
+        self.notas_cargo_proveedor_detallado = None
         self.concesionario = Concesionarios().concesionarioEste
         self.variables = Variables()
         self.uso_columnas = ['Tipo Docto.','UUID','Sucursal','Subtotal','Total','Saldo']
 
-    @property
-    def compras_detallado(self):
-        self.nb_compras_detallado = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe, self.compras_detallado_nombredoc), sheet_name='Hoja2', usecols=self.uso_columnas)
+    def compras_detallado(self, nombre_archivo = None, df = None):
+        self.compras_detallado_nombredoc = nombre_archivo
+        if df is None:
+            try:
+                self.nb_compras_detallado = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe, self.compras_detallado_nombredoc), sheet_name='Hoja2', usecols=self.uso_columnas)
+            except:
+                self.nb_compras_detallado = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe, self.compras_detallado_nombredoc), sheet_name=0, usecols=self.uso_columnas)
+        else:
+            self.nb_compras_detallado = df
+            
         self.nb_compras_detallado = self.nb_compras_detallado.query(" `Tipo Docto.` == 'Factura' ")
         self.nb_compras_detallado = self.nb_compras_detallado.drop(columns=['Tipo Docto.'])
         self.nb_compras_detallado = self.nb_compras_detallado.dropna(subset=["UUID"])
@@ -28,9 +36,16 @@ class FactSitic_document:
         self.completo_compras['UUID'] = uuid_mayusculas
         self.variables.guardar_datos_dataframe(self.compras_detallado_nombredoc, self.completo_compras, self.concesionario)
 
-    @property
-    def notas_cargo_proveedor(self):
-        self.nb_nota_cargo_proveedor = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.notas_cargo_proveedor_detallado), sheet_name='Hoja2', usecols=self.uso_columnas)
+    def notas_cargo_proveedor(self, nombre_archivo = None, df = None):
+        self.notas_cargo_proveedor_detallado = nombre_archivo
+        if df is None:
+            try:
+                self.nb_nota_cargo_proveedor = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.notas_cargo_proveedor_detallado), sheet_name='Hoja2', usecols=self.uso_columnas)
+            except:
+                self.nb_nota_cargo_proveedor = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.notas_cargo_proveedor_detallado), sheet_name=0, usecols=self.uso_columnas)
+        else:
+            self.nb_nota_cargo_proveedor = df
+            
         self.nb_nota_cargo_proveedor = self.nb_nota_cargo_proveedor.dropna(subset=['UUID'])
         self.nb_nota_cargo_proveedor_pivote = self.nb_nota_cargo_proveedor.pivot_table(index=['UUID','Sucursal'],values=['Subtotal', 'Total'], aggfunc='sum').reset_index()
         self.saldo_max = self.nb_nota_cargo_proveedor.groupby('UUID')['Saldo'].max().reset_index()
@@ -47,9 +62,15 @@ class Nota_credito_retenido:
         self.nota_credito_proveedor_nombredoc = 'NCRFS.xlsx'
         self.cols_nota_credito_proveedor = ['UUID', 'Sucursal','Subtotal', 'Total','Estado']
 
-    @property
-    def Ncr(self):
-        self.nb_nota_credito_proveedor = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.nota_credito_proveedor_nombredoc), sheet_name='Hoja2', usecols=self.cols_nota_credito_proveedor)
+    def Ncr(self, nombre_archivo = None, df = None):
+        if df is None:
+            try:
+                self.nb_nota_credito_proveedor = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.nota_credito_proveedor_nombredoc), sheet_name='Hoja2', usecols=self.cols_nota_credito_proveedor)
+            except:
+                self.nb_nota_credito_proveedor = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.nota_credito_proveedor_nombredoc), sheet_name='Hoja2', usecols=self.cols_nota_credito_proveedor)
+        else:
+            self.nb_nota_credito_proveedor = df
+            
         self.nb_nota_credito_proveedor = self.nb_nota_credito_proveedor.query("`Estado` != 'Cancelado'")
         self.nb_nota_credito_proveedor = self.nb_nota_credito_proveedor.dropna(subset=['UUID'])
         self.nb_nota_credito_proveedor_pivote = self.nb_nota_credito_proveedor.pivot_table(index=['UUID','Sucursal'],values=['Subtotal', 'Total'], aggfunc='sum').reset_index()
@@ -64,9 +85,16 @@ class FactSat_document:
         self.facturas_nombredoc = 'FFS.xlsx'
         self.notas_credito_nombredoc = 'NCFS.xlsx'
         self.columnas_seleccionadas = ['ESTATUS', 'TIPO', 'FECHA DE EMISIÓN', 'SERIE', 'FOLIO', 'UUID', 'UUID RELACIONADO', 'RFC', 'RAZÓN SOCIAL', 'USO DE CFDI', 'TOTAL IVA RETENIDO FINAL', 'ISR RETENIDO FINAL', 'IMPUESTO LOCAL RETENIDO FINAL', 'TOTAL FACTURADO FINAL', 'MONEDA', 'TIPO DE CAMBIO', 'MÉTODO DE PAGO', 'DESCRIPCION']
-    @property
-    def Facturas(self):
-        self.nb_datos_completos_facturas = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.facturas_nombredoc), usecols=None)
+        
+    def Facturas(self, nombre_archivo = None, df = None):
+        if df is None:
+            try:
+                self.nb_datos_completos_facturas = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.facturas_nombredoc), usecols=None)
+            except:
+                self.nb_datos_completos_facturas = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.facturas_nombredoc), usecols=None)
+        else:
+            self.nb_datos_completos_facturas = df
+
         self.header = self.nb_datos_completos_facturas.iloc[2]
         self.nb_datos_completos_facturas.drop([0,1,2], inplace=True)
         self.nb_datos_completos_facturas.columns = self.header
@@ -96,9 +124,16 @@ class FactSat_document:
                     pass
         self.completo['FECHA DE EMISIÓN'] = fecha_emision
         self.variables.guardar_datos_dataframe(self.facturas_nombredoc, self.completo, self.concesionario)
-    @property
-    def Nota_de_credito(self):
-        self.nb_notas_credito_datos_completos = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.notas_credito_nombredoc), usecols=None)
+        
+    def Nota_de_credito(self, nombre_archivo = None, df = None):
+        if df is None:
+            try:
+                self.nb_notas_credito_datos_completos = pd.read_excel(os.path.join(self.variables.ruta_Trabajos_kwe,self.notas_credito_nombredoc), usecols=None)
+            except:
+                pass
+        else:
+            self.nb_notas_credito_datos_completos = df
+
         self.header = self.nb_notas_credito_datos_completos.iloc[2]
         self.nb_notas_credito_datos_completos.drop([0,1,2], inplace=True)
         self.nb_notas_credito_datos_completos.columns = self.header

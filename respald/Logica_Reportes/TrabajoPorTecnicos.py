@@ -17,19 +17,27 @@ class TrabajosPorTecnicosController:
         if self.servicioUnicos is None or self.trabajosPorTecnico is None:
             return
         self.fusionar()
-    def ejecutarTrabajosPorTecnico(self):
-        nombreDocumento ="TTF.xlsx"
-        rutaDocumento = self.variables.obtenerRutaDocumento(
-            rutaBase=self.variables.ruta_Trabajos_kwe,
-            nombreDocumento=nombreDocumento
-            )
-        if os.path.exists(rutaDocumento):
-            self.documentoTrabajosTecnicos(rutaDocumento)
+        
+    def ejecutarTrabajosPorTecnico(self, nombre_archivo = None, df = None):
+        nombreDocumento = nombre_archivo
+        if df is None:
+            rutaDocumento = self.variables.obtenerRutaDocumento(
+                rutaBase=self.variables.ruta_Trabajos_kwe,
+                nombreDocumento=nombreDocumento
+                )
+            if os.path.exists(rutaDocumento):
+                self.documentoTrabajosTecnicos(rutaDocumento = rutaDocumento, nombre_archivo = nombreDocumento, df = None)
+        else:
+            self.documentoTrabajosTecnicos(rutaDocumento = None, nombre_archivo = nombreDocumento, df = df)
         return
-    def documentoTrabajosTecnicos(self, rutaDocumento = None):
+    
+    def documentoTrabajosTecnicos(self, rutaDocumento = None, nombre_archivo = None, df = None):
         if rutaDocumento is None:
             return
-        documento = pd.read_excel(rutaDocumento, sheet_name="Hoja2")
+        if df is None:
+            documento = pd.read_excel(rutaDocumento, sheet_name="Hoja2")
+        else:
+            documento = df
         documento = documento.replace(to_replace = ";", value = "_", regex = True)
         documento = documento.fillna("")
         columna_os = "OS" + documento["Número Orden"].astype(str)
@@ -39,15 +47,17 @@ class TrabajosPorTecnicosController:
         for column_name in documento.columns:
             if "fecha" in column_name.lower():
                 documento = self.variables.global_date_format_america(documento, column_name)
-                documentod = self.variables.global_date_format_dmy_mexican(documento, column_name)
+                documento = self.variables.global_date_format_dmy_mexican(documento, column_name)
             else:
                 pass
         self.trabajosPorTecnico = documento
         self.comprobarExistenciaDeDataframe()
-    def ejecutarServicioDetallado(self):
-        servicio = ServicioDetallado().obtenerDocumentoServicioDetalladoTrabajosTecnicos()
+        
+    def ejecutarServicioDetallado(self, nombre_archivo = None, df = None):
+        servicio = ServicioDetallado().obtenerDocumentoServicioDetalladoTrabajosTecnicos(nombre_archivo = nombre_archivo, df = df)
         self.servicioUnicos = servicio[["Número Orden", "Depa"]].drop_duplicates("Número Orden")
         self.comprobarExistenciaDeDataframe()
+    
     def fusionar(self):
         trabajosPorTecnico = self.trabajosPorTecnico.merge(self.servicioUnicos, on="Número Orden", how="left")
         self.variables.guardar_datos_dataframe("TrabajosTecnicos.xlsx", trabajosPorTecnico, self.concesionario)

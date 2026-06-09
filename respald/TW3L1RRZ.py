@@ -42,12 +42,12 @@ class TW3L1RRZ(QWidget):
         self.ui.label.setStyleSheet("font-weight: bold;")
         # self.ui.w_login.setGraphicsEffect(QGraphicsDropShadowEffect(blurRadius=45, xOffset=0, yOffset=0))
         self.__User__ = os.getenv('USERNAME')
-        self.ui.btn_aceptar_ingreso.clicked.connect(self.ingresar)
+        self.ui.txt_usuario.returnPressed.connect(self.ingresar)
+        self.ui.txt_usuarioPassword.returnPressed.connect(self.ingresar)
         self.ui.btn_manejoventana_2.clicked.connect(self.cerrar)
         self.ui.btn_manejoventana.clicked.connect(self.minimizar)
         self.ui.txt_usuario.setStyleSheet("color:#000000;")
         self.ui.txt_usuarioPassword.setStyleSheet("color:#000000;")
-        self.ui.label.setStyleSheet("color:#000000;")
         if not os.path.exists(self.variables.help_directory):
             os.makedirs(self.variables.help_directory, exist_ok=True)
         else:
