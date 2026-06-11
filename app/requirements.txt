@@ -12,6 +12,5 @@ xlrd
 pyinstaller
 polars[all]
 pyodbc
-pywhatkit
 cryptography
 lxml

@@ -1,5 +1,4 @@
 import os
-import pywhatkit
 import smtplib
 import requests
 from email.mime.text import MIMEText
@@ -279,21 +278,21 @@ class EnvioAlertaController:
             elif isinstance(json_data, list):
                 return json_data
             else:
-                print("❌ Error: Formato de JSON no válido")
+                print("Error: Formato de JSON no válido")
                 return []
         except Exception as e:
-            print(f"❌ Error al obtener contactos: {str(e)}")
+            print(f"Error al obtener contactos: {str(e)}")
             return []
 
     def enviar_alerta_correo(self):
         """Envía una alerta por correo electrónico a todos los contactos que tengan correo registrado"""
         if not self.mensaje:
-            print("⚠️ No hay mensaje para enviar")
+            print("No hay mensaje para enviar")
             return False
 
         contactos = self.obtener_contactos()
         if not contactos:
-            print("⚠️ No hay contactos registrados para enviar alertas")
+            print("No hay contactos registrados para enviar alertas")
             return False
 
         correos_exitosos = 0
@@ -314,7 +313,7 @@ class EnvioAlertaController:
             try:
                 mensaje_correo = MIMEMultipart("alternative")
                 mensaje_correo["Subject"] = (
-                    "🚨 Alerta de Sistema - ProyectoKWESTE"
+                    "Alerta de Sistema - CelerisRMPG"
                 )
                 mensaje_correo["From"] = self.sender_email
                 mensaje_correo["To"] = correo_destino
@@ -371,23 +370,23 @@ class EnvioAlertaController:
 
             except smtplib.SMTPAuthenticationError:
                 print(
-                    "❌ Error de autenticación SMTP - Verifica las credenciales"
+                    "Error de autenticación SMTP - Verifica las credenciales"
                 )
                 errores.append("Error de autenticación en servidor SMTP")
                 break
             except Exception as e:
                 print(
-                    f"❌ Error al enviar correo a {nombre_contacto}: {str(e)}"
+                    f"Error al enviar correo a {nombre_contacto}: {str(e)}"
                 )
                 correos_fallidos += 1
                 errores.append(f"'{nombre_contacto}': {str(e)}")
 
         # Resumen del envío de correos
         print("\n" + "=" * 60)
-        print("📧 RESUMEN DEL ENVÍO DE ALERTAS POR CORREO")
+        print("RESUMEN DEL ENVÍO DE ALERTAS POR CORREO")
         print("=" * 60)
-        print(f"✅ Correos enviados exitosamente: {correos_exitosos}")
-        print(f"❌ Correos fallidos en el proceso: {correos_fallidos}")
+        print(f"Correos enviados exitosamente: {correos_exitosos}")
+        print(f"Correos fallidos en el proceso: {correos_fallidos}")
         print("=" * 60)
 
         return correos_exitosos > 0
@@ -395,12 +394,12 @@ class EnvioAlertaController:
     def enviar_alerta_whatsapp_simple(self):
         """Envía una alerta por WhatsApp a través del webhook de n8n a todos los contactos que tengan un número registrado, sin requerir parámetros."""
         if not self.mensaje:
-            print("⚠️ No hay mensaje para enviar")
+            print("No hay mensaje para enviar")
             return False
 
         contactos = self.obtener_contactos()
         if not contactos:
-            print("⚠️ No hay contactos registrados para enviar alertas")
+            print("No hay contactos registrados para enviar alertas")
             return False
 
         whatsapps_exitosos = 0
@@ -415,7 +414,7 @@ class EnvioAlertaController:
 
             if not numero_telefono:
                 print(
-                    f"⚠️ Contacto '{nombre_contacto}' saltado: No tiene número de WhatsApp registrado"
+                    f" Contacto '{nombre_contacto}' saltado: No tiene número de WhatsApp registrado"
                 )
                 whatsapps_saltados += 1
                 continue
@@ -453,27 +452,27 @@ class EnvioAlertaController:
                 response = requests.post(webhook_url, json=payload, timeout=10)
 
                 if response.status_code == 200:
-                    print(f"✅ Mensaje enviado exitosamente a {nombre_contacto}")
+                    print(f"Mensaje enviado exitosamente a {nombre_contacto}")
                     whatsapps_exitosos += 1
                 else:
                     print(
-                        f"❌ Error en el servidor n8n para {nombre_contacto}: {response.status_code}"
+                        f"Error en el servidor n8n para {nombre_contacto}: {response.status_code}"
                     )
 
             except requests.exceptions.RequestException as e:
                 print(
-                    f"❌ Error de red/conexión al enviar WhatsApp a {nombre_contacto}: {str(e)}"
+                    f"Error de red/conexión al enviar WhatsApp a {nombre_contacto}: {str(e)}"
                 )
             except Exception as e:
                 print(
-                    f"❌ Error inesperado con el contacto {nombre_contacto}: {str(e)}"
+                    f"Error inesperado con el contacto {nombre_contacto}: {str(e)}"
                 )
 
         print("\n" + "=" * 60)
-        print("📱 RESUMEN DEL ENVÍO DE ALERTAS POR WHATSAPP")
+        print("RESUMEN DEL ENVÍO DE ALERTAS POR WHATSAPP")
         print("=" * 60)
-        print(f"✅ Mensajes enviados con éxito: {whatsapps_exitosos}")
-        print(f"⚠️ Contactos sin número (saltados): {whatsapps_saltados}")
+        print(f"Mensajes enviados con éxito: {whatsapps_exitosos}")
+        print(f" Contactos sin número (saltados): {whatsapps_saltados}")
         print("=" * 60)
 
         return whatsapps_exitosos > 0
