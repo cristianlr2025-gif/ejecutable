@@ -12,6 +12,9 @@ from PyQt6.QtWidgets import QMainWindow
 from PyQt6.QtGui import QIcon, QPixmap
 from  .KenworthEste.Home_KWESTE import *
 from  .KenworthEste.HomeContabilidad import *
+from .Rio_Bravo.Home_KWRB import *
+from .KREI.Home_KREI import *
+from .Kenworth_Sonora.Home_KWSonora import *
 from  .globalModulesShare.ContenedorVariables import Variables
 from  .ventanaspy.VPrincipal import Ui_VPrincipal 
 from .globalModulesShare.documentos_json import creacion_json
@@ -41,6 +44,9 @@ class PrincipalWindow(QMainWindow):
         
         self.ui.btn_btn_kweste.clicked.connect(self.abrirkweste)
         self.ui.btn_btn_ContabilidadKWESTE.clicked.connect(self.contabilidad_kweste)
+        self.ui.btn_btn_kwRioBravo.clicked.connect(self.kenworthRioBravo)
+        self.ui.btn_btn_kwSonora.clicked.connect(self.kenworthSonora)
+        self.ui.btn_btn_kwkrei.clicked.connect(self.kenworthKREI)
         self.ui.btc_btc_cerrar.clicked.connect(self.cerrar)
         self.ui.btc_btc_minimizar.clicked.connect(self.minimizar)
         
@@ -72,6 +78,19 @@ class PrincipalWindow(QMainWindow):
     def contabilidad_kweste(self):
         self.vUiContabilidad = VContabilidadKWESTE()
         self.vUiContabilidad.show()
+        
+    def kenworthRioBravo(self):
+        self.ventana = Home_KWRB()
+        self.ventana.show()
+        
+    def kenworthSonora(self):
+        self.ventana = Home_KenworthSonora()
+        self.ventana.show()
+
+    def kenworthKREI(self):
+        self.ventana = Home_KREI()
+        self.ventana.show()
+
     def minimizar(self):
         self.showMinimized()
 

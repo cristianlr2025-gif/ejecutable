@@ -73,6 +73,7 @@ class Web_scraping:
         
     def procesar_dolares(self):
         if self.fecha_inicial_mes_anterior is None or self.fecha_final_mes_anterior is None:
+            
             ruta_dof = f'https://www.dof.gob.mx/indicadores_detalle.php?cod_tipo_indicador=158&dfecha={self.fecha_inicial}&hfecha={self.fecha_final}#gsc.tab=0'
         else:
             ruta_dof = f'https://www.dof.gob.mx/indicadores_detalle.php?cod_tipo_indicador=158&dfecha={self.fecha_inicial_mes_anterior.strftime("%d/%m/%Y")}&hfecha={self.fecha_final_mes_anterior.strftime("%d/%m/%Y")}#gsc.tab=0'

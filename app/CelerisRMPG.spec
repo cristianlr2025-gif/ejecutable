@@ -1,13 +1,11 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all
-
 datas = [
     (
         'Reports_Logic/globalModulesShare/.env', 
         'Reports_Logic/globalModulesShare'
     )
         ]
-# KENWORTH RIO BRAVO REPORTS DOCUMENTS
 binaries = [
     ('TW3L1RRZ.pyd', '.'),
     ('Reports_Logic/globalModulesShare/kuchotsa.pyd', '.'),
@@ -38,11 +36,48 @@ binaries = [
     ('Reports_Logic/KenworthEste/Logica_Reportes/VentasPerdidas.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/NotaCreditoProveedor.pyd', '.'),
     ('Reports_Logic/KenworthEste/Logica_Reportes/ReporteInventario.pyd', '.'),
-    ('Reports_Logic/globalModulesShare/R9T2FG5Y.pyd', '.')
+    ('Reports_Logic/globalModulesShare/R9T2FG5Y.pyd', '.'),
+    # SONORA
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/VentasOrdenesServicio.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/TrabajosPorEstado.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/ServicioDetallado.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/SalidasEnVale.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/ResultadosFinancieros.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/Refacciones.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/PagoClientes.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/OrdenesDeServicio.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/InventarioUnidades.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/InventarioCosteadoAndDia.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/Credito.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/Compras.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/BackOrder.pyd', '.'),
+    # KREI
+    ('Reports_Logic/KREI/Logica_Reportes/KREI_Compras.pyd', '.'),
+    ('Reports_Logic/KREI/Logica_Reportes/KREI_CreditoKW.pyd', '.'),
+    ('Reports_Logic/KREI/Logica_Reportes/KREI_InventarioKW.pyd', '.'),
+    ('Reports_Logic/KREI/Logica_Reportes/KREI_OrdenesKW.pyd', '.'),
+    ('Reports_Logic/KREI/Logica_Reportes/KREI_Refacciones.pyd', '.'),
+    ('Reports_Logic/KREI/Logica_Reportes/KREI_ResultadosFinancieros.pyd', '.'),
+    ('Reports_Logic/KREI/Logica_Reportes/KREI_ServicioDetallado.pyd', '.'),
+    # RIO BRAVO
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Back_Order.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Compras.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Contabilidad.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Credito.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Financiero.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/InventarioCosteado.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/InventarioUnidades.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Ordenes_Servicio.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/PagosClientes.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Refacciones.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Salidas_Vale.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Servicio_Detallado.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/Trabajos_Por_Estado.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/VentasPerdidas.pyd', '.')
 ]
-
 hiddenimports = [
     'Reports_Logic.globalModulesShare.R9T2FG5Y',
+    'Reports_Logic.globalModulesShare.WebScraping',
     'Reports_Logic.globalModulesShare.ContenedorVariables', 
     'Reports_Logic.globalModulesShare.ConcesionariosModel',
     'Reports_Logic.KenworthEste.Logica_Reportes.ServicioDetallado',
@@ -128,8 +163,6 @@ tmp_ret = collect_all('traceback')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('shutil')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
-
-
 a = Analysis(
     ['login.py'],
     pathex=[],
@@ -144,7 +177,6 @@ a = Analysis(
     optimize=0,
 )
 pyz = PYZ(a.pure)
-
 exe = EXE(
     pyz,
     a.scripts,
@@ -152,7 +184,7 @@ exe = EXE(
     a.datas,
     [],
     name='CelerisRMPG',
-    debug=False,
+    debug=True,
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
@@ -166,5 +198,3 @@ exe = EXE(
     entitlements_file=None,
     icon=['icono2.ico'],
 )
-
-

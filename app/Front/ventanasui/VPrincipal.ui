@@ -164,22 +164,6 @@ background:
         <property name="verticalSpacing">
          <number>10</number>
         </property>
-        <item row="4" column="0">
-         <widget class="QPushButton" name="btn_btn_ContabilidadKWESTE">
-          <property name="maximumSize">
-           <size>
-            <width>300</width>
-            <height>16777215</height>
-           </size>
-          </property>
-          <property name="cursor">
-           <cursorShape>PointingHandCursor</cursorShape>
-          </property>
-          <property name="text">
-           <string>KENWORTH DEL ESTE - CONTABILIDAD</string>
-          </property>
-         </widget>
-        </item>
         <item row="0" column="0">
          <widget class="QPushButton" name="btn_btn_kweste">
           <property name="minimumSize">
@@ -211,7 +195,39 @@ background:
           </property>
          </widget>
         </item>
-        <item row="2" column="0">
+        <item row="4" column="0">
+         <widget class="QPushButton" name="btn_btn_kwRioBravo">
+          <property name="maximumSize">
+           <size>
+            <width>300</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="text">
+           <string>KENWORTH RIO BRAVO</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="0">
+         <widget class="QPushButton" name="btn_btn_ContabilidadKWESTE">
+          <property name="maximumSize">
+           <size>
+            <width>300</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="text">
+           <string>KENWORTH DEL ESTE - CONTABILIDAD</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
          <widget class="QPushButton" name="btn_btn_kwSonora">
           <property name="maximumSize">
            <size>
@@ -227,19 +243,10 @@ background:
           </property>
          </widget>
         </item>
-        <item row="3" column="0">
-         <widget class="QPushButton" name="btn_btn_kwRioBravo">
-          <property name="maximumSize">
-           <size>
-            <width>300</width>
-            <height>16777215</height>
-           </size>
-          </property>
-          <property name="cursor">
-           <cursorShape>PointingHandCursor</cursorShape>
-          </property>
+        <item row="1" column="0">
+         <widget class="QPushButton" name="btn_btn_kwkrei">
           <property name="text">
-           <string>KENWORTH RIO BRAVO</string>
+           <string>KENWORTH KREI</string>
           </property>
          </widget>
         </item>

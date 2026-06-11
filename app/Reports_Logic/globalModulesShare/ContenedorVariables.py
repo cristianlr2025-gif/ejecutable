@@ -201,6 +201,10 @@ class Variables:
         mes_actual_nombre = calendar.month_name[mes_actual].capitalize()
         return mes_actual_nombre
     
+    def year_completo(self):
+        year_actual = self.date_movement_config_document().year
+        return year_actual
+    
     def nombre_mes_actual_abreviado(self):
         mes_actual = self.date_movement_config_document()
         mes_abreviado = mes_actual.strftime(f'%b-%y').replace(".","").lower()
@@ -294,6 +298,9 @@ class Variables:
     def clasificacion_vendedores_departamentos_refacciones(self):
         documento = pd.read_json(self.nombre_documento_clasificacion_vendedores_refacciones_kwe)
         return documento
+    def clasificacion_vendedores_departamentos_refacciones_sonora(self):
+        documento = pd.read_json(self.nombre_documento_clasificacion_vendedores_refacciones_sonora)
+        return documento
     def clasificacion_tamaño_clientes_refacciones(self):
         documento = pd.read_json(self.tamaño_clientes_refacciones_kwe)
         return documento
@@ -302,6 +309,9 @@ class Variables:
         return documento
     def vendedores_y_depas_este_servicio(self):
         documento = pd.read_json(self.nombre_documento_clasificacion_vendedores_servicio_kwe)
+        return documento
+    def vendedores_y_depas_este_servicio_sonora(self):
+        documento = pd.read_json(self.nombre_documento_clasificacion_vendedores_servicio_sonora)
         return documento
     
     def actualizar_fecha_movimiento(self):
