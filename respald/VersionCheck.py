@@ -10,8 +10,6 @@ from pathlib import Path
 from .documentos_json import creacion_json
 from .ContenedorVariables import Variables
 from .kuchotsa import Ndachotsa
-import tkinter as tk
-from tkinter import messagebox
 from PyQt6.QtWidgets import QApplication, QProgressDialog, QMessageBox, QStyle
 from PyQt6.QtCore import Qt
 
@@ -187,13 +185,20 @@ class VersionCheckController:
     def _mostrar_dialogo_progreso(self, titulo, mensaje, max_progress=100):
         app = QApplication.instance()
         
-        self.progress_dialog = QProgressDialog(mensaje, "Cancelar", 0, max_progress, None)
+        # CAMBIO: Inicialización limpia mediante setters para evitar el error de argumentos en C++
+        self.progress_dialog = QProgressDialog()
         self.progress_dialog.setWindowTitle(titulo)
-        icono = app.style().standardIcon(QStyle.StandardPixmap.SP_BrowserReload)
-        self.progress_dialog.setWindowIcon(icono)
+        self.progress_dialog.setLabelText(mensaje)
+        self.progress_dialog.setMinimum(0)
+        self.progress_dialog.setMaximum(max_progress)
+        
+        if app:
+            icono = app.style().standardIcon(QStyle.StandardPixmap.SP_BrowserReload)
+            self.progress_dialog.setWindowIcon(icono)
+            
         self.progress_dialog.setMinimumWidth(500)
         self.progress_dialog.setWindowModality(Qt.WindowModality.ApplicationModal)
-        self.progress_dialog.setCancelButton(None)
+        self.progress_dialog.setCancelButton(None)  # Oculta el botón de cancelar
         self.progress_dialog.setMinimumDuration(0)
         self.progress_dialog.show()
         
@@ -224,9 +229,16 @@ class VersionCheckController:
                 self._mostrar_mensaje("No se pudieron obtener datos", "warning")
     
     def _mostrar_mensaje(self, mensaje, tipo="info"):
+        """CAMBIO: Ahora usa QMessageBox nativo de PyQt6 en vez de tkinter"""
+        msg = QMessageBox()
+        msg.setWindowTitle("Aviso" if tipo == "info" else "Advertencia" if tipo == "warning" else "Error")
+        msg.setText(mensaje)
+        
         if tipo == "error":
-            messagebox.showerror("Error", mensaje)
+            msg.setIcon(QMessageBox.Icon.Critical)
         elif tipo == "warning":
-            messagebox.showwarning("Advertencia", mensaje)
+            msg.setIcon(QMessageBox.Icon.Warning)
         else:
-            messagebox.showinfo("Información", mensaje)
+            msg.setIcon(QMessageBox.Icon.Information)
+            
+        msg.exec()

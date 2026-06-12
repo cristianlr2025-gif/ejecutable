@@ -60,6 +60,7 @@ binaries = [
     ('Reports_Logic/KREI/Logica_Reportes/KREI_ResultadosFinancieros.pyd', '.'),
     ('Reports_Logic/KREI/Logica_Reportes/KREI_ServicioDetallado.pyd', '.'),
     # RIO BRAVO
+    ('Reports_Logic/Rio_Bravo/KenworthConnect.pyd', '.'),
     ('Reports_Logic/Rio_Bravo/Logica_Reportes/Back_Order.pyd', '.'),
     ('Reports_Logic/Rio_Bravo/Logica_Reportes/Compras.pyd', '.'),
     ('Reports_Logic/Rio_Bravo/Logica_Reportes/Contabilidad.pyd', '.'),
@@ -73,7 +74,9 @@ binaries = [
     ('Reports_Logic/Rio_Bravo/Logica_Reportes/Salidas_Vale.pyd', '.'),
     ('Reports_Logic/Rio_Bravo/Logica_Reportes/Servicio_Detallado.pyd', '.'),
     ('Reports_Logic/Rio_Bravo/Logica_Reportes/Trabajos_Por_Estado.pyd', '.'),
-    ('Reports_Logic/Rio_Bravo/Logica_Reportes/VentasPerdidas.pyd', '.')
+    ('Reports_Logic/Rio_Bravo/Logica_Reportes/VentasPerdidas.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Home_KWRB.pyd', '.'),
+    ('Reports_Logic/Rio_Bravo/Home_KREI.pyd', '.'),
 ]
 hiddenimports = [
     'Reports_Logic.globalModulesShare.R9T2FG5Y',
@@ -120,6 +123,42 @@ hiddenimports = [
     'Reports_Logic.KenworthEste.Logica_Reportes.VentasPerdidas',
     'Reports_Logic.KenworthEste.Logica_Reportes.NotaCreditoProveedor',
     'Reports_Logic.KenworthEste.Logica_Reportes.ReporteInventario',
+    # NUEVAS KWRB
+    'Reports_Logic.globalModulesShare.resources',
+    'Reports_Logic.globalModulesShare.ContenedorVariables',
+    'Reports_Logic.globalModulesShare.Inicio_FechaMovimiento',
+    'Reports_Logic.globalModulesShare.InicialClassObjetivos',
+    'Reports_Logic.globalModulesShare.Home_rutas',
+    'Reports_Logic.globalModulesShare.mensajes_alertas',
+    'Reports_Logic.ventanaspy.V_KWRB',
+    'Reports_Logic.Rio_Bravo.KenworthConnect',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Back_Order',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Compras',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Credito',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Ordenes_Servicio',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.PagosClientes',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Refacciones',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Salidas_Vale',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Servicio_Detallado',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Trabajos_Por_Estado',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.InventarioCosteado',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.InventarioUnidades',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Financiero',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Contabilidad',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.VentasPerdidas',
+    'Reports_Logic.Rio_Bravo.Logica_Reportes.Servicio_Detallado',
+    'Reports_Logic.Rio_Bravo.KenworthConnect',
+    'Reports_Logic.Rio_Bravo.Hilos_KWRB',
+    # KREI
+    'Reports_Logic.KREI.Logica_Reportes.KREI_OrdenesKW',
+    'Reports_Logic.KREI.Logica_Reportes.KREI_CreditoKW',
+    'Reports_Logic.KREI.Logica_Reportes.KREI_InventarioKW',
+    'Reports_Logic.KREI.Logica_Reportes.KREI_Refacciones',
+    'Reports_Logic.KREI.Logica_Reportes.KREI_ServicioDetallado',
+    'Reports_Logic.KREI.Logica_Reportes.KREI_ResultadosFinancieros',
+    'Reports_Logic.KREI.Logica_Reportes.KREI_Compras',
+    'Reports_Logic.KREI.KenworthConnect',
+    'Reports_Logic.KREI.Hilos_KREI',
     ]
 tmp_ret = collect_all('pandas')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]

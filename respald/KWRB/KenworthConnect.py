@@ -2,10 +2,6 @@
 DESARROLLADOR
 LUIS A. PEREZ
 """
-import traceback
-import sys
-import os
-import shutil
 from .Logica_Reportes.Back_Order import BackOrder
 from .Logica_Reportes.Compras import Compras
 from .Logica_Reportes.Credito import Credito

@@ -5,20 +5,22 @@ LUIS A. PEREZ
 import sys
 import os
 import shutil
-from PyQt6.QtCore import Qt, QThread, pyqtSignal, QPointF
+from PyQt6.QtCore import Qt, pyqtSignal, QPointF
 from ..globalModulesShare.resources import *
 from PyQt6.QtWidgets import *
 from PyQt6.QtGui import QIcon, QPixmap, QBrush, QColor
 from webbrowser import *
 from ..globalModulesShare.ContenedorVariables import Variables
 from ..globalModulesShare.Inicio_FechaMovimiento import *
-from .KenworthConnect import *
 from ..globalModulesShare.InicialClassObjetivos import *
 from ..ventanaspy.V_KWRB import *
 from ..globalModulesShare.Home_rutas import *
 from ..globalModulesShare.mensajes_alertas import Mensajes_Alertas
 import subprocess
-import traceback
+
+# IMPORTACIÓN DE LA LOGICA DESOFUSCADA DEL HILO
+from .Hilos_KWRB import trabajohilo
+
 class Home_KWRB(QMainWindow):
     closed = pyqtSignal()
     def __init__(self):
@@ -36,9 +38,9 @@ class Home_KWRB(QMainWindow):
         Icon_Upload = QIcon(":/Source/Icon_Upload.png")
         self.setWindowIcon(QIcon(":/Source/LOGO_KREI_3.ico"))
        
-        
         self.variables = Variables()
         
+        # Instancia del hilo importado desde el archivo sin ofuscar
         self.Hilo = trabajohilo()
 
         self.ventanaRioBravo.btn_btn_Eliminar.setIcon(Icon_Delete)
@@ -47,7 +49,6 @@ class Home_KWRB(QMainWindow):
         self.ventanaRioBravo.btn_btn_Comenzar.setIconSize(QtCore.QSize(24, 24))
         self.ventanaRioBravo.btn_btn_Subir.setIcon(Icon_Upload)
         self.ventanaRioBravo.btn_btn_Subir.setIconSize(QtCore.QSize(24, 24))
-
 
         self.ventanaRioBravo.btn_btn_Eliminar.clicked.connect(self.RemoveProcessed)
         self.ventanaRioBravo.btn_btn_Subir.clicked.connect(self.Cargar)
@@ -63,6 +64,7 @@ class Home_KWRB(QMainWindow):
         self.ventanaRioBravo.actionFechaMovimiento.triggered.connect(self.FechaMovimiento)
         self.ventanaRioBravo.actionDirecciones_de_envio.triggered.connect(self.direcciones_envio)
 
+        # Mapeo seguro de señales del hilo hacia los métodos de control visual de la UI
         self.Hilo.signal.connect(self.mensajeTrabajoTerminado)
         self.Hilo.signalDocumentosErroneos.connect(self.mensajeArchivoErroneo)
         self.Hilo.signalNombreArchivo.connect(self.nombreArchivoTrabajando)
@@ -96,25 +98,25 @@ class Home_KWRB(QMainWindow):
         super().closeEvent(event)
         self.closed.emit()
 
-    def ObjetivosPagoClientes(self):
+    def ObjetivosPagoClientes(self, checked=False):
         self.ventana_obj = ClassPrincipalObjPagos()
         self.ventana_obj.show()
         
-    def FechaMovimiento(self):
+    def FechaMovimiento(self, checked=False):
         self.ventana_obj = Home_DateMovement()
         self.ventana_obj.show()
 
-    def direcciones_envio(self):
+    def direcciones_envio(self, checked=False):
         self.ventana_rutas = rutas()
         self.ventana_rutas.show()
 
-    def inicialHilo(self):
+    def inicialHilo(self, checked=False):
         if self.Hilo.isRunning():
             self.Hilo.requestInterruption()
         else:
             self.Hilo.start()
 
-    def abrir_ruta_errores(self):
+    def abrir_ruta_errores(self, checked=False):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
         options |= QFileDialog.Option.ReadOnly
@@ -136,7 +138,8 @@ class Home_KWRB(QMainWindow):
                 ).mostrar
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
-    def abrir_ruta_originales(self):
+
+    def abrir_ruta_originales(self, checked=False):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
         options |= QFileDialog.Option.ReadOnly
@@ -158,7 +161,8 @@ class Home_KWRB(QMainWindow):
                 ).mostrar
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
-    def abrir_ruta_procesados(self):
+
+    def abrir_ruta_procesados(self, checked=False):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
         options |= QFileDialog.Option.ReadOnly
@@ -191,7 +195,7 @@ class Home_KWRB(QMainWindow):
                 ("Aceptar", self.Aceptar_callback)
             ]
         ).mostrar
-        textoVacio =""
+        textoVacio = ""
         self.nombreArchivoTrabajando(textoVacio)
 
     def mensajeArchivoErroneo(self, mensaje, detalle = None):
@@ -214,7 +218,7 @@ class Home_KWRB(QMainWindow):
                 botones=[
                     ("Aceptar", self.Aceptar_callback)
                 ]
-            ).mostrar
+            ).not_clean
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
 
@@ -238,11 +242,13 @@ class Home_KWRB(QMainWindow):
                 new_pos = event.globalPosition() - self.drag_start_position
                 self.move(new_pos.toPoint())
 
-    def minimizar(self):
+    def minimizar(self, checked=False):
         self.showMinimized()
-    def Cerrar(self):
+        
+    def Cerrar(self , checked=False):
         self.close()
-    def Cargar(self):
+        
+    def Cargar(self, checked=False):
         self.Creacion_Carpetas()
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
@@ -284,7 +290,7 @@ class Home_KWRB(QMainWindow):
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
 
-    def eliminar(self):
+    def eliminar(self, checked=False):
         carpeta_contenido_eliminar = os.listdir(self.variables.ruta_exitosos_kwrb)
         for archivo in carpeta_contenido_eliminar:
             if (len(carpeta_contenido_eliminar) != 0):
@@ -296,7 +302,7 @@ class Home_KWRB(QMainWindow):
             else:
                 pass
 
-    def RemoveProcessed(self):
+    def RemoveProcessed(self, checked=False):
         self.Creacion_Carpetas()
         ruta_trabajos_procesados = os.listdir(self.variables.ruta_exitosos_kwrb)
         if (len(ruta_trabajos_procesados) == 0):
@@ -306,7 +312,7 @@ class Home_KWRB(QMainWindow):
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
 
-    def Ayuda(self):
+    def Ayuda(self, checked=False):
         self.Mensaje_Ayuda = Mensajes_Alertas(
             "Información de Ayuda",
             'Si tienes problemas con la aplicación debido a que no sabes como guardar tus archivos de excel para que puedan ser transformados.\nPuedes ver el manual de usuario dando click en el boton de "Ver"',
@@ -318,9 +324,10 @@ class Home_KWRB(QMainWindow):
             ]
         ).Apartado_Ayuda
 
-    def Aceptar_callback(self):
+    def Aceptar_callback(self, checked=False):
         pass
-    def Ayuda_callback(self):
+        
+    def Ayuda_callback(self, checked=False):
         open_new(self.variables.pdf)
 
     def Show_Data_Trabajos(self):
@@ -331,7 +338,7 @@ class Home_KWRB(QMainWindow):
         self.ventanaRioBravo.Tabla_Cola.setStyleSheet("color:#000000;")
         for fila, archivo in enumerate(archivos_para_mostrar):
             elemento = QTableWidgetItem(archivo)
-            elemento.setFlags(QtCore.Qt.ItemFlag.ItemIsSelectable | QtCore.Qt.ItemFlag.ItemIsEnabled)  # Bloqueamos la edición
+            elemento.setFlags(QtCore.Qt.ItemFlag.ItemIsSelectable | QtCore.Qt.ItemFlag.ItemIsEnabled)
             elemento.setForeground(QBrush(QColor(0, 0, 0)))
             self.ventanaRioBravo.Tabla_Cola.setItem(fila, 0, elemento)
         header = self.ventanaRioBravo.Tabla_Cola.horizontalHeader()
@@ -340,128 +347,22 @@ class Home_KWRB(QMainWindow):
         verticalHeader = self.ventanaRioBravo.Tabla_Cola.verticalHeader()
         verticalHeader.setStyleSheet("background-color:#4096d8; color:#FFFFFF;")
 
-
-
     def Show_Data_Procesado(self):
-            archivos_para_mostrar = os.listdir(self.variables.ruta_exitosos_kwrb)
-            self.ventanaRioBravo.Tabla_Procesados.setRowCount(len(archivos_para_mostrar))
-            self.ventanaRioBravo.Tabla_Procesados.setColumnCount(1)
-            self.ventanaRioBravo.Tabla_Procesados.setHorizontalHeaderLabels(["Nombre del archivo"])
-            self.ventanaRioBravo.Tabla_Procesados.setStyleSheet("color:#000000;")
-            for fila, archivo in enumerate(archivos_para_mostrar):
-                elemento = QTableWidgetItem(archivo)
-                elemento.setFlags(QtCore.Qt.ItemFlag.ItemIsSelectable | QtCore.Qt.ItemFlag.ItemIsEnabled)  # Bloqueamos la edición
-                elemento.setForeground(QBrush(QColor(0, 0, 0)))
-                self.ventanaRioBravo.Tabla_Procesados.setItem(fila, 0, elemento)
-            header = self.ventanaRioBravo.Tabla_Procesados.horizontalHeader()
-            header.setSectionResizeMode(0, QtWidgets.QHeaderView.ResizeMode.Stretch)
-            header.setStyleSheet("background-color:#4096d8; color:#FFFFFF;")
-            verticalHeader = self.ventanaRioBravo.Tabla_Procesados.verticalHeader()
-            verticalHeader.setStyleSheet("background-color: #4096d8; color:#FFFFFF;")
-
-class trabajohilo(QThread):
-    signal = pyqtSignal()
-    signalDocumentosErroneos = pyqtSignal(str, str)
-    signalShowTrabajos = pyqtSignal()
-    signalShowProcesados = pyqtSignal()
-    signalNombreArchivo =  pyqtSignal(str)
-    def __init__(self):
-        super().__init__()
-        self.variables = Variables()
-        self.mensaje_del_error = None
-
-
-    def run(self):
-        array_errores = []
-        diccionario_archivos = {
-            "SVR.xlsx" : KenworthConnect().SalidasEnVale,
-            "RR.xlsx" : KenworthConnect().Refacciones,
-            "OSR.xlsx" : KenworthConnect().OrdenesDeServicio,
-            "SDR.xlsx" : KenworthConnect().ServicioDetallado,
-            "BOR.xlsx" : KenworthConnect().BackOrder,
-            "CDR.xlsx" : KenworthConnect().ComprasDetallado,
-            "CR.xlsx" : KenworthConnect().Credito,
-            "TER.xlsx" : KenworthConnect().TrabajosPorEstado,
-            "PCR.xlsx" : KenworthConnect().PagosClientes,
-            "ICR.xlsx" :KenworthConnect().InventarioCosteado,
-            "IUR.xlsx" : KenworthConnect().InventarioDeUnidades,
-            "RFR.xlsx" : KenworthConnect().ResultadosFinancieros,
-            "AMR.xlsx" : KenworthConnect().ContabilidadConector,
-            "VPNLM.xls" : KenworthConnect().VentasPerdidasNuevoLaredoMatriz,
-            "VPR.xls" : KenworthConnect().VentasPerdidasReynosa,
-            "VPM.xls" : KenworthConnect().VentasPerdidasMatamoros,
-            "VPPN.xls" : KenworthConnect().VentasPerdidasPiedrasNegras,
-            "VPNLA.xls" : KenworthConnect().VentasPerdidasNuevoLaredoAeropuerto,
-            "VPPR.xls" : KenworthConnect().VentasPerdidasPozaRica,
-            "VPVH.xls" : KenworthConnect().VentasPerdidasValleHermoso,
-            "VPTRPN.xls" : KenworthConnect().VentasPerdidasTrpNava,
-            "VPTRPR.xls" : KenworthConnect().VentasPerdidasTrpReynosa,
-            "VPTRPNL.xls" : KenworthConnect().VentasPerdidasTrpNuevoLaredo,
-            "VPTRPA.xls" : KenworthConnect().VentasPerdidasTrpAcuña,
-            "VSR.xlsx": KenworthConnect().VentasServicio
-        }
-        while True:
-            carpeta_de_trabajos = os.listdir(self.variables.ruta_Trabajos_kwrb)
-            if not carpeta_de_trabajos:
-                nombre_documento = ""
-                self.signalNombreArchivo.emit(nombre_documento)
-                return
-            else:
-                for nombre_archivo in carpeta_de_trabajos:
-                    if (nombre_archivo in diccionario_archivos):
-                        try:
-                            self.signalNombreArchivo.emit(nombre_archivo)
-                            Metodo = diccionario_archivos[nombre_archivo]
-                            Metodo()
-                            self.Comprobacion_Originales(nombre_archivo)
-                            self.signalShowTrabajos.emit()
-                            self.signalShowProcesados.emit()
-                        except Exception as e:
-                            array_errores.append(nombre_archivo)
-                            self.Comprobacion_Errores(nombre_archivo)
-                            self.mensaje_del_error = traceback.format_exc()
-                            self.signalShowTrabajos.emit()
-                            self.signalShowProcesados.emit()
-                            continue
-                    else:
-                        array_errores.append(nombre_archivo)
-                        self.Comprobacion_Errores(nombre_archivo)
-                        self.signalShowTrabajos.emit()
-                        self.signalShowProcesados.emit()
-                        continue
-                self.signalShowTrabajos.emit()
-                self.signalShowProcesados.emit()
-            if array_errores:
-                mensaje = ""
-                x = 1
-                for i in array_errores:
-                    mensaje += f'{x}.-{i}\n'
-                    x += 1
-                if self.mensaje_del_error is not None:
-                    self.signalDocumentosErroneos.emit(mensaje, self.mensaje_del_error)
-                else:
-                    self.signalDocumentosErroneos.emit(mensaje, None)
-                continue
-            self.signalShowTrabajos.emit()
-            self.signalShowProcesados.emit()
-            
-    def Comprobacion_Originales(self, file_name):
-        ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwrb, file_name)
-        destino_archivoOriginal = os.path.join(self.variables.ruta_original_kwrb, file_name)
-        if not os.path.exists(destino_archivoOriginal):
-            shutil.move(ruta_origen, self.variables.ruta_original_kwrb)
-        else:
-            os.remove(destino_archivoOriginal)
-            shutil.move(ruta_origen, self.variables.ruta_original_kwrb)
-    
-    def Comprobacion_Errores(self, file_name):
-        ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwrb, file_name)
-        destino_archivoOriginal = os.path.join(self.variables.ruta_errores_kwrb, file_name)
-        if not os.path.exists(destino_archivoOriginal):
-            shutil.move(ruta_origen, self.variables.ruta_errores_kwrb)
-        else:
-            os.remove(destino_archivoOriginal)
-            shutil.move(ruta_origen, self.variables.ruta_errores_kwrb)
+        archivos_para_mostrar = os.listdir(self.variables.ruta_exitosos_kwrb)
+        self.ventanaRioBravo.Tabla_Procesados.setRowCount(len(archivos_para_mostrar))
+        self.ventanaRioBravo.Tabla_Procesados.setColumnCount(1)
+        self.ventanaRioBravo.Tabla_Procesados.setHorizontalHeaderLabels(["Nombre del archivo"])
+        self.ventanaRioBravo.Tabla_Procesados.setStyleSheet("color:#000000;")
+        for fila, archivo in enumerate(archivos_para_mostrar):
+            elemento = QTableWidgetItem(archivo)
+            elemento.setFlags(QtCore.Qt.ItemFlag.ItemIsSelectable | QtCore.Qt.ItemFlag.ItemIsEnabled)
+            elemento.setForeground(QBrush(QColor(0, 0, 0)))
+            self.ventanaRioBravo.Tabla_Procesados.setItem(fila, 0, elemento)
+        header = self.ventanaRioBravo.Tabla_Procesados.horizontalHeader()
+        header.setSectionResizeMode(0, QtWidgets.QHeaderView.ResizeMode.Stretch)
+        header.setStyleSheet("background-color:#4096d8; color:#FFFFFF;")
+        verticalHeader = self.ventanaRioBravo.Tabla_Procesados.verticalHeader()
+        verticalHeader.setStyleSheet("background-color: #4096d8; color:#FFFFFF;")
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
