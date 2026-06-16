@@ -51,6 +51,8 @@ binaries = [
     ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/Credito.pyd', '.'),
     ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/Compras.pyd', '.'),
     ('Reports_Logic/Kenworth_Sonora/Logica_Reportes/BackOrder.pyd', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Home_KWSonora.so', '.'),
+    ('Reports_Logic/Kenworth_Sonora/Kenworth_Connect.so', '.'),
     # KREI
     ('Reports_Logic/KREI/Logica_Reportes/KREI_Compras.pyd', '.'),
     ('Reports_Logic/KREI/Logica_Reportes/KREI_CreditoKW.pyd', '.'),
@@ -77,6 +79,8 @@ binaries = [
     ('Reports_Logic/Rio_Bravo/Logica_Reportes/VentasPerdidas.pyd', '.'),
     ('Reports_Logic/Rio_Bravo/Home_KWRB.pyd', '.'),
     ('Reports_Logic/Rio_Bravo/Home_KREI.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Home_KWESTE.pyd', '.'),
+    ('Reports_Logic/KenworthEste/Home_Contabilidad.so', '.'),
 ]
 hiddenimports = [
     'Reports_Logic.globalModulesShare.R9T2FG5Y',
@@ -98,6 +102,7 @@ hiddenimports = [
     'Reports_Logic.KenworthEste.Controller.FuncionesBalanzaComprobacionContabilidad',
     'Reports_Logic.globalModulesShare.Inicio_FechaMovimiento',
     'Reports_Logic.KenworthEste.KenworthConnect',
+    'Reports_Logic.KenworthEste.Hilos_KWESTE',
     'Reports_Logic.KenworthEste.Logica_Reportes.AnexosYMovimientosContabilidad',
     'Reports_Logic.KenworthEste.Logica_Reportes.BackOrders',
     'Reports_Logic.KenworthEste.Logica_Reportes.BalanzaComprobacionCompleta',
@@ -159,6 +164,25 @@ hiddenimports = [
     'Reports_Logic.KREI.Logica_Reportes.KREI_Compras',
     'Reports_Logic.KREI.KenworthConnect',
     'Reports_Logic.KREI.Hilos_KREI',
+    #SONORA
+    'Reports_Logic.ventanaspy.V_KWSonora',
+    'Reports_Logic.Kenworth_Sonora.VendedoresSonora',
+    'Reports_Logic.Kenworth_Sonora.Kenworth_Connect',
+    'Reports_Logic.Kenworth_Sonora.Hilos_Sonora',  # <--- Crucial para el hilo separado
+    'Reports_Logic.Kenworth_Sonora.Home_KenworthSonora',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.SalidasEnVale',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.Credito',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.BackOrder',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.Compras',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.ResultadosFinancieros',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.InventarioUnidades',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.TrabajosPorEstado',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.OrdenesDeServicio',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.InventarioCosteadoAndDia',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.PagoClientes',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.Refacciones',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.ServicioDetallado',
+    'Reports_Logic.Kenworth_Sonora.Logica_Reportes.VentasOrdenesServicio',
     ]
 tmp_ret = collect_all('pandas')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]

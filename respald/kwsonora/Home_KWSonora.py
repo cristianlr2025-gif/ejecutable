@@ -6,7 +6,7 @@ import sys
 import os
 import shutil
 from ..globalModulesShare.resources import *
-from PyQt6.QtCore import Qt, QThread, pyqtSignal, pyqtSlot
+from PyQt6.QtCore import Qt, pyqtSignal, QPointF
 from PyQt6.QtWidgets import *
 from PyQt6.QtGui import QIcon, QPixmap, QBrush, QColor
 from ..ventanaspy.V_KWSonora import *
@@ -15,11 +15,12 @@ from ..globalModulesShare.Inicio_FechaMovimiento import *
 from webbrowser import *
 import subprocess
 from ..globalModulesShare.ContenedorVariables import Variables
-from .Kenworth_Connect import *
 from ..globalModulesShare.Home_rutas import *
 from ..globalModulesShare.mensajes_alertas import Mensajes_Alertas
 from .VendedoresSonora import *
-import traceback
+
+# Importación del nuevo módulo del hilo
+from .Hilo_Sonora import Hilo_sonora
 
 class Home_KenworthSonora(QMainWindow):
     closed = pyqtSignal()
@@ -52,7 +53,10 @@ class Home_KenworthSonora(QMainWindow):
         self.ui.btn_btn_Comenzar.setIconSize(QtCore.QSize(24, 24))
         self.ui.btn_btn_Subir.setIcon(Icon_Upload)
         self.ui.btn_btn_Subir.setIconSize(QtCore.QSize(24, 24))
-        self.Hilo = trabajohilo()
+        
+        # Instancia al nuevo nombre de clase e hilo externo
+        self.Hilo = Hilo_sonora()
+        
         self.ui.btn_btn_Subir.clicked.connect(self.Cargar)
         self.ui.btn_btn_Comenzar.clicked.connect(self.ComenzarProceso)
         self.ui.btn_btn_Eliminar.clicked.connect(self.RemoveProcessed)
@@ -82,24 +86,24 @@ class Home_KenworthSonora(QMainWindow):
         super().closeEvent(event)
         self.closed.emit()
 
-    def direcciones_envio(self):
+    def direcciones_envio(self, clicked = False):
         self.ventana_rutas = rutas()
         self.ventana_rutas.show()
 
-    def clasificacionVendedores(self):
+    def clasificacionVendedores(self, clicked = False):
         self.ventana_vendedores = VendedoresSonora()
         self.ventana_vendedores.show()
         
 
-    def ObjetivosPagoClientes(self):
+    def ObjetivosPagoClientes(self, clicked = False):
         self.ventana_obj = ClassPrincipalObjPagos()
         self.ventana_obj.show()
 
-    def FechaMovimiento(self):
+    def FechaMovimiento(self, clicked = False):
         self.ventana_obj = Home_DateMovement()
         self.ventana_obj.show()
 
-    def abrir_ruta_errores(self):
+    def abrir_ruta_errores(self, clicked = False):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
         options |= QFileDialog.Option.ReadOnly
@@ -121,7 +125,7 @@ class Home_KenworthSonora(QMainWindow):
                 ).mostrar
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
-    def abrir_ruta_originales(self):
+    def abrir_ruta_originales(self, clicked = False):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
         options |= QFileDialog.Option.ReadOnly
@@ -143,7 +147,7 @@ class Home_KenworthSonora(QMainWindow):
                 ).mostrar
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
-    def abrir_ruta_procesados(self):
+    def abrir_ruta_procesados(self, clicked = False):
         self.Creacion_Carpetas()
         options = QFileDialog().options()
         options |= QFileDialog.Option.ReadOnly
@@ -242,7 +246,6 @@ class Home_KenworthSonora(QMainWindow):
         verticalHeader = self.ui.Tabla_Cola.verticalHeader()
         verticalHeader.setStyleSheet("background-color:#4096d8; color:#FFFFFF;")
 
-    # mostrar el contenido de la carpeta en la tabla de trabajos.
     def Show_Data_Procesado(self):
         archivos_para_mostrar = os.listdir(self.variables.ruta_exitosos_kwsonora)
         self.ui.Tabla_Procesado.setRowCount(len(archivos_para_mostrar))
@@ -278,11 +281,11 @@ class Home_KenworthSonora(QMainWindow):
                 if not os.path.exists(ruta):
                     os.makedirs(ruta, exist_ok=True)
             
-    def Cerrar(self):
+    def Cerrar(self, clicked = False):
         self.close()
-    def Minimizar(self):
+    def Minimizar(self, clicked = False):
         self.showMinimized()
-    def Cargar(self):
+    def Cargar(self, clicked = False):
         self.Creacion_Carpetas()
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
@@ -324,13 +327,13 @@ class Home_KenworthSonora(QMainWindow):
         self.Show_Data_Trabajos()
         self.Show_Data_Procesado()
 
-    def ComenzarProceso(self):
+    def ComenzarProceso(self, clicked = False):
         if self.Hilo.isRunning():
             self.Hilo.requestInterruption()
         else:
             self.Hilo.start()
 
-    def eliminar(self):
+    def eliminar(self, clicked = False):
         carpeta_contenido_eliminar = os.listdir(self.variables.ruta_exitosos_kwsonora)
         for archivo in carpeta_contenido_eliminar:
             if (len(carpeta_contenido_eliminar) != 0):
@@ -341,7 +344,7 @@ class Home_KenworthSonora(QMainWindow):
                     pass
             else:
                 pass
-    def RemoveProcessed(self):
+    def RemoveProcessed(self, clicked = False):
         self.Creacion_Carpetas()
         ruta_trabajos_procesados = os.listdir(self.variables.ruta_exitosos_kwsonora)
         if (len(ruta_trabajos_procesados) == 0):
@@ -354,7 +357,7 @@ class Home_KenworthSonora(QMainWindow):
         self.Mensaje_Ayuda = Mensajes_Alertas(
             "Información de Ayuda",
             'Si tienes problemas con la aplicación debido a que no sabes como guardar tus archivos de excel para que puedan ser transformados.\nPuedes ver el manual de usuario dando click en el boton de "Ver"',
-            QMessageBox.Icon.Information,  # Aquí se pasa el tipo de ícono
+            QMessageBox.Icon.Information,  
             None,
             botones = [
                 ("Aceptar", self.Aceptar_callback),
@@ -362,105 +365,11 @@ class Home_KenworthSonora(QMainWindow):
             ]
         ).Apartado_Ayuda
 
-    def Aceptar_callback(self):
+    def Aceptar_callback(self, clicked = False):
         pass
 
-    def Ayuda_callback(self):
+    def Ayuda_callback(selfa, clicked = False):
         open_new(self.variables.pdf)
-
-class trabajohilo(QThread):
-    signal = pyqtSignal()
-    signalDocumentosErroneos = pyqtSignal(str, str)
-    signalShowTrabajos = pyqtSignal()
-    signalShowProcesados = pyqtSignal()
-    signalNombreArchivo =  pyqtSignal(str)
-
-    def __init__(self):
-        super().__init__()
-        self.variables = Variables()
-        self.mensaje_del_error = None
-
-
-    def run(self):
-        array_errores = []
-        diccionario_archivos = {
-            "CS.xlsx" : KenworthConnect().Credito,
-            "SVS.xlsx" : KenworthConnect().SalidaEnVale,
-            "RS.xlsx" : KenworthConnect().Refacciones,
-            "PCS.xlsx" : KenworthConnect().PagoDeClientes,
-            "ICS.xlsx" : KenworthConnect().InventarioCosteadoAndInventarioPorDia,
-            "OSS.xlsx" : KenworthConnect().OrdenesDeServicio,
-            "TES.xlsx" : KenworthConnect().TrabajosPorEstado,
-            "IUS.xlsx" : KenworthConnect().InventarioDeUnidades,
-            "RFS.xlsx" : KenworthConnect().ResultadosFinancieros,
-            "CDS.xlsx" : KenworthConnect().Compras,
-            "BOS.xlsx" : KenworthConnect().BackOrder,
-            "SDS.xlsx" : KenworthConnect().ServicioDetallado,
-            "VSS.xlsx" : KenworthConnect().VentasServicio
-        }
-        while True:
-            carpeta_de_trabajos = os.listdir(self.variables.ruta_Trabajos_kwsonora)
-            if not carpeta_de_trabajos:
-                nombre_documento = ""
-                self.signalNombreArchivo.emit(nombre_documento)
-                return
-            else:
-                for nombre_archivo in carpeta_de_trabajos:
-                    if (nombre_archivo in diccionario_archivos):
-                        try:
-                            self.signalNombreArchivo.emit(nombre_archivo)
-                            Metodo = diccionario_archivos[nombre_archivo]
-                            Metodo()
-                            self.Comprobacion_Originales(nombre_archivo)
-                            self.signalShowTrabajos.emit()
-                            self.signalShowProcesados.emit()
-                        except Exception as e:
-                            array_errores.append(nombre_archivo)
-                            self.Comprobacion_Errores(nombre_archivo)
-                            self.mensaje_del_error = traceback.format_exc()
-                            self.signalShowTrabajos.emit()
-                            self.signalShowProcesados.emit()
-                            continue
-                    else:
-                        nombre_archivo_error = nombre_archivo
-                        array_errores.append(nombre_archivo_error)
-                        self.Comprobacion_Errores(nombre_archivo)
-                        self.signalShowTrabajos.emit()
-                        self.signalShowProcesados.emit()
-                        continue
-                self.signalShowTrabajos.emit()
-                self.signalShowProcesados.emit()
-            if array_errores:
-                mensaje = ""
-                x = 1
-                for i in array_errores:
-                    mensaje += f'{x}.-{i}\n'
-                    x += 1
-                if self.mensaje_del_error is not None:
-                    self.signalDocumentosErroneos.emit(mensaje, self.mensaje_del_error)
-                else:
-                    self.signalDocumentosErroneos.emit(mensaje, None)
-                continue
-            self.signalShowTrabajos.emit()
-            self.signalShowProcesados.emit()
-
-    def Comprobacion_Originales(self, file_name):
-        ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwsonora, file_name)
-        destino_archivoOriginal = os.path.join(self.variables.ruta_original_kwsonora, file_name)
-        if not os.path.exists(destino_archivoOriginal):
-            shutil.move(ruta_origen, self.variables.ruta_original_kwsonora)
-        else:
-            os.remove(destino_archivoOriginal)
-            shutil.move(ruta_origen, self.variables.ruta_original_kwsonora)
-
-    def Comprobacion_Errores(self, file_name):
-        ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwsonora, file_name)
-        destino_archivoOriginal = os.path.join(self.variables.ruta_errores_kwsonora, file_name)
-        if not os.path.exists(destino_archivoOriginal):
-            shutil.move(ruta_origen, self.variables.ruta_errores_kwsonora)
-        else:
-            os.remove(destino_archivoOriginal)
-            shutil.move(ruta_origen, self.variables.ruta_errores_kwsonora)
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ from ..globalModulesShare.resources import *
 from PyQt6 import QtCore, QtGui, QtWidgets
 from PyQt6.QtWidgets import *
 from PyQt6.QtGui import QIcon, QPixmap, QBrush, QColor
-from PyQt6.QtCore import Qt, QThread, pyqtSignal
+from PyQt6.QtCore import Qt, pyqtSignal, QPointF
 from ..globalModulesShare.ContenedorVariables import Variables
 from ..globalModulesShare.Inicio_FechaMovimiento import *
 from .KenworthConnect import *
@@ -22,7 +22,9 @@ from ..globalModulesShare.mensajes_alertas import Mensajes_Alertas
 from ..globalModulesShare.icono import *
 from ..globalModulesShare.documentos_json import *
 import subprocess
-import traceback
+
+# Importación de la nueva clase del hilo
+from .Hilos_KWESTE import Hilo_Contabilidad
 
 class VContabilidadKWESTE(QMainWindow):
     closed = pyqtSignal()
@@ -58,7 +60,10 @@ class VContabilidadKWESTE(QMainWindow):
         self.ui.btn_btn_Comenzar.setIconSize(QtCore.QSize(24, 24))
         self.ui.btn_btn_Subir.setIcon(Icon_Upload)
         self.ui.btn_btn_Subir.setIconSize(QtCore.QSize(24, 24))
-        self.Hilo = trabajohilo()
+        
+        # Instancia modificada con el nuevo nombre de la clase
+        self.Hilo = Hilo_Contabilidad()
+        
         self.ui.btn_btn_Subir.clicked.connect(self.Cargar)
         self.ui.btn_btn_Comenzar.clicked.connect(self.ComenzarProceso)
         self.ui.btn_btn_Eliminar.clicked.connect(self.RemoveProcessed)
@@ -100,7 +105,7 @@ class VContabilidadKWESTE(QMainWindow):
     def Ayuda_callback(self, clicked=False):
         open_new(self.variables.pdf_contabilidad)
         
-    def CodigosCuentas(self):
+    def CodigosCuentas(self, clicked=False):
         self.v_CodigosCuentas = FuncionesBComprobacionContabilidad()
         self.CREAR_JSON_CODIGOS_BCC.emit()
         self.v_CodigosCuentas.MOSTRAR_DATOS_EXISTENTES.connect(self.v_CodigosCuentas.mostrar_datos_cuentas)
@@ -110,11 +115,11 @@ class VContabilidadKWESTE(QMainWindow):
     def comprobar_existencia_archivos_configuracion(self):
         creacion_json(self.variables.help_directory,self.variables.codigos_cuentas_balanza_comprobacion_contabilidad_kweste, None).comprobar_existencia
         
-    def direcciones_envio(self):
+    def direcciones_envio(self, clicked=False):
         self.ventana_rutas = rutas()
         self.ventana_rutas.show()
 
-    def FechaMovimiento(self):
+    def FechaMovimiento(self, clicked=False):
         self.ventana_obj = Home_DateMovement()
         self.ventana_obj.show()
 
@@ -379,127 +384,3 @@ class VContabilidadKWESTE(QMainWindow):
                 ("Ver", self.Ayuda_callback)
             ]
         ).Apartado_Ayuda
-        
-        
-
-class trabajohilo(QThread):
-    signal = pyqtSignal()
-    signalDocumentosErroneos = pyqtSignal(str, str)
-    signalShowTrabajos = pyqtSignal()
-    signalShowProcesados = pyqtSignal()
-    signalNombreArchivo =  pyqtSignal(str)
-
-    def __init__(self):
-        super().__init__()
-        self.variables = Variables()
-
-    def run(self):
-        kwe = KenworthConnect()
-        mensaje_detalle_error = None
-        array_errores = []
-        diccionario_archivos = {
-            "BCC.xlsx" : kwe.BalanzaComprobacionCierre,
-            "BCCM.xlsx" : kwe.BalanzaComprobacionMensual,
-            "FFC.xlsx" : kwe.FondoFijoCajaCierre,
-            "FFCM.xlsx" : kwe.FondoFijoCajaMensual,
-            "DGC.xlsx": kwe.DepositosGarantiaCierre,
-            "DGCM.xlsx": kwe.DepositosGarantiaMensual,
-            "APC.xlsx": kwe.AnticipoProveedorCierre,
-            "APCM.xlsx": kwe.AnticipoProveedorMensual,
-            "CCC.xlsx" : kwe.CarteraClientesCierre,
-            "CCCM.xlsx" : kwe.CarteraClientesMensual,
-            "BES.xlsx" : kwe.balanza_saldos_kweste1004,
-            "BVSCP.xlsx" : kwe.balanza_saldos_kweste2001,
-            "CES.xlsx" : kwe.cartera_saldos_kweste1004,
-            "CVSBP.xlsx" : kwe.cartera_saldos_kweste2001,
-            "BESM.xlsx" : kwe.balanza_saldos_kweste_mes1004,
-            "BVSCPM.xlsx" : kwe.balanza_saldos_kweste_mes2001,
-            "CESM.xlsx" : kwe.cartera_saldos_kweste_mes1004,
-            "CVSBPM.xlsx" : kwe.cartera_saldos_kweste_mes2001,
-            "FPC.xlsx" : kwe.FacturaProveedorContabilidad,
-            "CYFC.xlsx" : kwe.CYFcierre_mensual,
-            "CYFCM.xlsx" : kwe.CYFinter_mensual,
-            "BCCC.xlsx" : kwe.BalanzaCompletaCierre,
-            "BCCCM.xlsx" : kwe.BalanzaCompletaMensual,
-            "AMCS.xlsx" : kwe.AnexoMovimientoComparativoServicio,
-            "AMCSM.xlsx" : kwe.AnexoMovimientoComparativoServicioMensual,
-            "SMK.xlsx" : kwe.ServicioMensualKenmex,
-            "SMKM.xlsx" : kwe.ServicioMensualKenmexMensual,
-            "CIR.xlsx": kwe.Ventas,
-            "IUC.xlsx": kwe.InventarioUnidadesContabilidadCierre,
-            "IUCM.xlsx" : kwe.InventarioUnidadesContabilidadMensual,
-            "ICC.xlsx" : kwe.InventarioCosteadoContabilidadCierre,
-            "ICCM.xlsx" : kwe.InventarioCosteadoContabilidadMenusal,
-            "OSC.xlsx": kwe.OrdenesDeServicioContabilidad,
-            "VSCM.xlsx": kwe.VentaDeServicioContabilidadMensual,
-            "VSC.xlsx": kwe.VentaDeServicioContabilidadCierre,
-            "CFDIS.xls": kwe.CFDIsContabilidadCierre,
-            "CFDISM.xls": kwe.CFDIsContabilidadMensual,
-            "CDEFS.xlsx" : kwe.ComprasDetalladoFactSitic,
-            "NCPDFS.xlsx" : kwe.NotasCargoProveedor,
-            "NCRFS.xlsx" : kwe.NcrFactSitic,
-            "FFS.xlsx" : kwe.FacturasFactSat,
-            "NCFS.xlsx" : kwe.NotaCreditoFactSat,
-        }
-        while True:
-            carpeta_de_trabajos = os.listdir(self.variables.ruta_Trabajos_kwe)
-            if not carpeta_de_trabajos:
-                nombre_documento = ""
-                self.signalNombreArchivo.emit(nombre_documento)
-                return
-            else:
-                for nombre_archivo in carpeta_de_trabajos:
-                    if (nombre_archivo in diccionario_archivos):
-                        try:
-                            self.signalNombreArchivo.emit(nombre_archivo)
-                            Metodo = diccionario_archivos[nombre_archivo]
-                            Metodo(nombre_archivo = nombre_archivo, df=None)
-                            self.Comprobacion_Originales(nombre_archivo)
-                            self.signalShowTrabajos.emit()
-                            self.signalShowProcesados.emit()
-                        except Exception as e:
-                            array_errores.append(nombre_archivo)
-                            mensaje_detalle_error = traceback.format_exc()
-                            self.Comprobacion_Errores(nombre_archivo)
-                            self.signalShowTrabajos.emit()
-                            self.signalShowProcesados.emit()
-                            continue
-                    else:
-                        nombre_archivo_error = nombre_archivo
-                        array_errores.append(nombre_archivo_error)
-                        self.Comprobacion_Errores(nombre_archivo)
-                        self.signalShowTrabajos.emit()
-                        self.signalShowProcesados.emit()
-                        continue
-                self.signalShowTrabajos.emit()
-                self.signalShowProcesados.emit()
-            if array_errores:
-                mensaje = ""
-                x = 1
-                for i in array_errores:
-                    mensaje += f'{x}.-{i}\n'
-                    x += 1
-                if mensaje_detalle_error is not None:
-                    self.signalDocumentosErroneos.emit(mensaje, mensaje_detalle_error)
-                else:
-                    self.signalDocumentosErroneos.emit(mensaje, None)
-                continue
-            self.signalShowTrabajos.emit()
-            self.signalShowProcesados.emit()
-
-    def Comprobacion_Originales(self, file_name):
-        ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwe, file_name)
-        destino_archivoOriginal = os.path.join(self.variables.ruta_original_kwe, file_name)
-        if not os.path.exists(destino_archivoOriginal):
-            shutil.move(ruta_origen, self.variables.ruta_original_kwe)
-        else:
-            os.remove(destino_archivoOriginal)
-            shutil.move(ruta_origen, self.variables.ruta_original_kwe)
-    def Comprobacion_Errores(self, file_name):
-        ruta_origen = os.path.join(self.variables.ruta_Trabajos_kwe, file_name)
-        destino_archivoOriginal = os.path.join(self.variables.ruta_errores_kwe, file_name)
-        if not os.path.exists(destino_archivoOriginal):
-            shutil.move(ruta_origen, self.variables.ruta_errores_kwe)
-        else:
-            os.remove(destino_archivoOriginal)
-            shutil.move(ruta_origen, self.variables.ruta_errores_kwe)
