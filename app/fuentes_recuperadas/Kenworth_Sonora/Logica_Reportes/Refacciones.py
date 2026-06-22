@@ -1,0 +1,138 @@
+# Source Generated with Decompyle++
+# File: Reports_Logic/Kenworth_Sonora/Logica_Reportes/__pycache__/Refacciones.cpython-310.pyc (Python 3.10)
+
+import os
+import pandas as pd
+from datetime import *
+from Variables.ContenedorVariables import Variables
+
+class Refacciones(Variables):
+    
+    def __init__(self = None):
+        super().__init__()
+        self.nombre_doc = 'RS.xlsx'
+        path = os.path.join(Variables().ruta_Trabajo, self.nombre_doc)
+        df = pd.read_excel(path, 'Hoja2', **('sheet_name',))
+        df = df.replace(';', '-', True, **('to_replace', 'value', 'regex'))
+        df.drop([
+            '% Margen',
+            'Meta Ventas Por Vendedor',
+            'Meta Margen Por Vendedor',
+            'Meta Cantidad Por Vendedor',
+            'Meta Ventas Por Sucursal',
+            'Meta Margen Por Sucursal',
+            'Meta Cantidad Por Sucursal',
+            '% Comisión Por Margen',
+            '% Comisión Por Ventas',
+            'Comisión Por Margen',
+            'Comisión Por Ventas',
+            'EsBonificacion',
+            'IdUsuario',
+            'IdPaquete',
+            'Paquete',
+            'Descripción Paquete',
+            'Cantidad Paquete',
+            'Subtotal Paquete',
+            'Potencial Total',
+            'Tipo de Cambio del día',
+            'OCCliente',
+            '% Margen Sin Descuento'], 1, True, **('axis', 'inplace'))
+        df = df[df.columns[0:93]].copy()
+        df['Departamento Venta'] = ''
+        df['Depa'] = ''
+        df.loc[((df['Vendedor'] == 'BELTRAN ALVIDREZ LOURDES LIZETH') & (df['Sucursal'] == 'Cananea'), 'Departamento Venta')] = 'Mostrador Cananea'
+        df.loc[((df['Vendedor'] == 'OMAR DELGADO ZARCO') & (df['Sucursal'] == 'Cananea'), 'Departamento Venta')] = 'Mostrador Cananea'
+        df.loc[((df['Vendedor'] == 'LOPEZ HERNANDEZ OSCAR') & (df['Sucursal'] == 'Cananea'), 'Departamento Venta')] = 'Mostrador Cananea'
+        df.loc[((df['Vendedor'] == 'TALLER HERMOSILLO') & (df['Sucursal'] == 'Cananea'), 'Departamento Venta')] = 'Mostrador Cananea'
+        df.loc[((df['Vendedor'] == 'BELTRAN ALVIDREZ LOURDES LIZETH') & (df['Sucursal'] == 'Cananea'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'OMAR DELGADO ZARCO') & (df['Sucursal'] == 'Cananea'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'LOPEZ HERNANDEZ OSCAR') & (df['Sucursal'] == 'Cananea'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'TALLER HERMOSILLO') & (df['Sucursal'] == 'Cananea'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'BALDENEGRO ARVAYO MIGUEL BAUDELIO') & (df['Sucursal'] == 'Hermosillo'), 'Departamento Venta')] = 'Mostrador Hermosillo'
+        df.loc[((df['Vendedor'] == 'GOMEZ CHINCHILLAS ANGEL ALFONSO') & (df['Sucursal'] == 'Hermosillo'), 'Departamento Venta')] = 'Mostrador Hermosillo'
+        df.loc[((df['Vendedor'] == 'BELEM CECILIA MARCIAL LARES') & (df['Sucursal'] == 'Hermosillo'), 'Departamento Venta')] = 'Mostrador Hermosillo'
+        df.loc[((df['Vendedor'] == 'LOPEZ HERNANDEZ OSCAR') & (df['Sucursal'] == 'Hermosillo'), 'Departamento Venta')] = 'Mostrador Hermosillo'
+        df.loc[((df['Vendedor'] == 'HECTOR DUARTE RENDÓN') & (df['Sucursal'] == 'Hermosillo'), 'Departamento Venta')] = 'Mostrador Hermosillo'
+        df.loc[((df['Vendedor'] == 'LOPEZ SANCHEZ JORGE RENNE') & (df['Sucursal'] == 'Hermosillo'), 'Departamento Venta')] = 'Mostrador Hermosillo'
+        df.loc[((df['Vendedor'] == 'SERGIO MEDINA GOMEZ') & (df['Sucursal'] == 'Hermosillo'), 'Departamento Venta')] = 'Mostrador Hermosillo'
+        df.loc[((df['Vendedor'] == 'BALDENEGRO ARVAYO MIGUEL BAUDELIO') & (df['Sucursal'] == 'Hermosillo'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'GOMEZ CHINCHILLAS ANGEL ALFONSO') & (df['Sucursal'] == 'Hermosillo'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'BELEM CECILIA MARCIAL LARES') & (df['Sucursal'] == 'Hermosillo'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'LOPEZ HERNANDEZ OSCAR') & (df['Sucursal'] == 'Hermosillo'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'HECTOR DUARTE RENDÓN') & (df['Sucursal'] == 'Hermosillo'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'LOPEZ SANCHEZ JORGE RENNE') & (df['Sucursal'] == 'Hermosillo'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'SERGIO MEDINA GOMEZ') & (df['Sucursal'] == 'Hermosillo'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'JOSE LUIS RUELAS CHAVEZ') & (df['Sucursal'] == 'Navojoa'), 'Departamento Venta')] = 'Mostrador Navojoa'
+        df.loc[((df['Vendedor'] == 'URIEL PORTILLO ESQUER') & (df['Sucursal'] == 'Navojoa'), 'Departamento Venta')] = 'Mostrador Navojoa'
+        df.loc[((df['Vendedor'] == 'JORGE EDUARDO MONTOYA CAMPILLO') & (df['Sucursal'] == 'Navojoa'), 'Departamento Venta')] = 'Mostrador Navojoa'
+        df.loc[((df['Vendedor'] == 'JOEL GUTIERREZ BAJECA') & (df['Sucursal'] == 'Navojoa'), 'Departamento Venta')] = 'Mostrador Navojoa'
+        df.loc[((df['Vendedor'] == 'JOSE LUIS RUELAS CHAVEZ') & (df['Sucursal'] == 'Navojoa'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'URIEL PORTILLO ESQUER') & (df['Sucursal'] == 'Navojoa'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'JORGE EDUARDO MONTOYA CAMPILLO') & (df['Sucursal'] == 'Navojoa'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'JOEL GUTIERREZ BAJECA') & (df['Sucursal'] == 'Navojoa'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'RENE ALEJANDRO ACOSTA VALENZUELA') & (df['Sucursal'] == 'Nogales'), 'Departamento Venta')] = 'Mostrador Nogales'
+        df.loc[((df['Vendedor'] == 'JUAB CARLOS JARAMILLO ARMENTA') & (df['Sucursal'] == 'Nogales'), 'Departamento Venta')] = 'Mostrador Nogales'
+        df.loc[((df['Vendedor'] == 'EDGAR GERALDO GUTIERREZ BACASEGUA') & (df['Sucursal'] == 'Nogales'), 'Departamento Venta')] = 'Mostrador Nogales'
+        df.loc[((df['Vendedor'] == 'TALLER HERMOSILLO') & (df['Sucursal'] == 'Nogales'), 'Departamento Venta')] = 'Mostrador Nogales'
+        df.loc[((df['Vendedor'] == 'RENE ALEJANDRO ACOSTA VALENZUELA') & (df['Sucursal'] == 'Nogales'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'JUAB CARLOS JARAMILLO ARMENTA') & (df['Sucursal'] == 'Nogales'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'EDGAR GERALDO GUTIERREZ BACASEGUA') & (df['Sucursal'] == 'Nogales'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'TALLER HERMOSILLO') & (df['Sucursal'] == 'Nogales'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'RODRIGO ANTONIO QUIÑONES NUÑEZ') & (df['Sucursal'] == 'Nogales Centro'), 'Departamento Venta')] = 'Mostrador Nogales Centro'
+        df.loc[((df['Vendedor'] == 'LILIANA HAYDEE FONTES BARRON') & (df['Sucursal'] == 'Nogales Centro'), 'Departamento Venta')] = 'Mostrador Nogales Centro'
+        df.loc[((df['Vendedor'] == 'IVAN IBARRA NAVARRO') & (df['Sucursal'] == 'Nogales Centro'), 'Departamento Venta')] = 'Mostrador Nogales Centro'
+        df.loc[((df['Vendedor'] == 'RODRIGO ANTONIO QUIÑONES NUÑEZ') & (df['Sucursal'] == 'Nogales Centro'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'LILIANA HAYDEE FONTES BARRON') & (df['Sucursal'] == 'Nogales Centro'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'IVAN IBARRA NAVARRO') & (df['Sucursal'] == 'Nogales Centro'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'MANUEL BELTRAN') & (df['Sucursal'] == 'Obregon'), 'Departamento Venta')] = 'Mostrador Obregon'
+        df.loc[((df['Vendedor'] == 'VICENTE TREJO ORDORICA') & (df['Sucursal'] == 'Obregon'), 'Departamento Venta')] = 'Mostrador Obregon'
+        df.loc[((df['Vendedor'] == 'MEDINA OCHOA FRANCISCO JAVIER') & (df['Sucursal'] == 'Obregon'), 'Departamento Venta')] = 'Mostrador Obregon'
+        df.loc[((df['Vendedor'] == 'ELISEO MAZO JAQUES') & (df['Sucursal'] == 'Obregon'), 'Departamento Venta')] = 'Mostrador Obregon'
+        df.loc[((df['Vendedor'] == 'ACOSTA AVILA JORGE ANTONIO') & (df['Sucursal'] == 'Obregon'), 'Departamento Venta')] = 'Mostrador Obregon'
+        df.loc[((df['Vendedor'] == 'JORGE EDUARDO MONTOYA CAMPILLO') & (df['Sucursal'] == 'Obregon'), 'Departamento Venta')] = 'Mostrador Obregon'
+        df.loc[((df['Vendedor'] == 'MANUEL BELTRAN') & (df['Sucursal'] == 'Obregon'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'VICENTE TREJO ORDORICA') & (df['Sucursal'] == 'Obregon'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'MEDINA OCHOA FRANCISCO JAVIER') & (df['Sucursal'] == 'Obregon'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'ELISEO MAZO JAQUES') & (df['Sucursal'] == 'Obregon'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'ACOSTA AVILA JORGE ANTONIO') & (df['Sucursal'] == 'Obregon'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'JORGE EDUARDO MONTOYA CAMPILLO') & (df['Sucursal'] == 'Obregon'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'LOPEZ SANCHEZ JORGE RENNE') & (df['Sucursal'] == 'Perisur'), 'Departamento Venta')] = 'Mostrador Perisur'
+        df.loc[((df['Vendedor'] == 'HECTOR DUARTE RENDÓN') & (df['Sucursal'] == 'Perisur'), 'Departamento Venta')] = 'Mostrador Perisur'
+        df.loc[((df['Vendedor'] == 'JORGE VALENCIA [PERISUR]]') & (df['Sucursal'] == 'Perisur'), 'Departamento Venta')] = 'Mostrador Perisur'
+        df.loc[((df['Vendedor'] == 'PIRI OQUITA RAMON') & (df['Sucursal'] == 'Perisur'), 'Departamento Venta')] = 'Mostrador Perisur'
+        df.loc[((df['Vendedor'] == 'TALLER HERMOSILLO') & (df['Sucursal'] == 'Perisur'), 'Departamento Venta')] = 'Mostrador Perisur'
+        df.loc[((df['Vendedor'] == 'TOMAS CORONADO') & (df['Sucursal'] == 'Perisur'), 'Departamento Venta')] = 'Mostrador Perisur'
+        df.loc[((df['Vendedor'] == 'LOPEZ SANCHEZ JORGE RENNE') & (df['Sucursal'] == 'Perisur'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'HECTOR DUARTE RENDÓN') & (df['Sucursal'] == 'Perisur'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'JORGE VALENCIA [PERISUR]]') & (df['Sucursal'] == 'Perisur'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'PIRI OQUITA RAMON') & (df['Sucursal'] == 'Perisur'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'TALLER HERMOSILLO') & (df['Sucursal'] == 'Perisur'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'TOMAS CORONADO') & (df['Sucursal'] == 'Perisur'), 'Depa')] = 'Mostrador'
+        df.loc[((df['Vendedor'] == 'TALLER OBREGON') & (df['Sucursal'] == 'Obregon'), 'Departamento Venta')] = 'Taller Obregon'
+        df.loc[((df['Vendedor'] == 'TALLER OBREGON') & (df['Sucursal'] == 'Obregon'), 'Depa')] = 'Taller'
+        df.loc[((df['Vendedor'] == 'TALLER NOGALES') & (df['Sucursal'] == 'Nogales'), 'Departamento Venta')] = 'Taller Nogales'
+        df.loc[((df['Vendedor'] == 'TALLER NOGALES') & (df['Sucursal'] == 'Nogales'), 'Depa')] = 'Taller'
+        df.loc[((df['Vendedor'] == 'TALLER HERMOSILLO') & (df['Sucursal'] == 'Hermosillo'), 'Departamento Venta')] = 'Taller Hermosillo'
+        df.loc[((df['Vendedor'] == 'TALLER HERMOSILLO') & (df['Sucursal'] == 'Hermosillo'), 'Depa')] = 'Taller'
+        df.loc[((df['Vendedor'] == 'CARROCERIA HERMOSILLO') & (df['Sucursal'] == 'Hermosillo'), 'Departamento Venta')] = 'Carroceria Hermosillo'
+        df.loc[((df['Vendedor'] == 'CARROCERIA HERMOSILLO') & (df['Sucursal'] == 'Hermosillo'), 'Depa')] = 'Carroceria'
+        for i in df:
+            if 'fecha' in i.lower():
+                
+                try:
+                    df[i] = df[i].dt.strftime('%d/%m/%Y')
+                finally:
+                    continue
+                    continue
+                    continue
+                    columnas_bol = df.select_dtypes(bool, **('include',)).columns.tolist()
+                    df[columnas_bol] = df[columnas_bol].astype(str)
+                    if os.path.basename(Variables().comprobar_reporte_documento_rutas(self.nombre_doc)).split('.')[1] == self.nombre_doc.split('.')[1]:
+                        df.to_excel(Variables().comprobar_reporte_documento_rutas(self.nombre_doc), False, **('index',))
+                        return None
+                    None.to_csv(Variables().comprobar_reporte_documento_rutas(self.nombre_doc), 'utf-8', False, **('encoding', 'index'))
+                    return None
+
+
+    __classcell__ = None
+

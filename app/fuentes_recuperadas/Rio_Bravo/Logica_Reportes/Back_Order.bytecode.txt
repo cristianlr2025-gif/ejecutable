@@ -1,0 +1,587 @@
+Reports_Logic/Rio_Bravo/Logica_Reportes/__pycache__/Back_Order.cpython-311.pyc (Python 3.11)
+[Code]
+    File Name: c:\Users\Angel Rodriguez\Microsoft\ProyectoKWESTE\app\Reports_Logic\Rio_Bravo\Logica_Reportes\Back_Order.py
+    Object Name: <module>
+    Qualified Name: <module>
+    Arg Count: 0
+    Pos Only Arg Count: 0
+    KW Only Arg Count: 0
+    Stack Size: 5
+    Flags: 0x00000000
+    [Names]
+        '__doc__'
+        'os'
+        'pandas'
+        'pd'
+        'numpy'
+        'np'
+        'globalModulesShare.ContenedorVariables'
+        'Variables'
+        'globalModulesShare.ConcesionariosModel'
+        'Concesionarios'
+        'BackOrder'
+    [Locals+Names]
+    [Constants]
+        '\nDESARROLLADOR\nLUIS A. PEREZ\n'
+        0
+        None
+        3
+        (
+            'Variables'
+        )
+        (
+            'Concesionarios'
+        )
+        [Code]
+            File Name: c:\Users\Angel Rodriguez\Microsoft\ProyectoKWESTE\app\Reports_Logic\Rio_Bravo\Logica_Reportes\Back_Order.py
+            Object Name: BackOrder
+            Qualified Name: BackOrder
+            Arg Count: 0
+            Pos Only Arg Count: 0
+            KW Only Arg Count: 0
+            Stack Size: 1
+            Flags: 0x00000000
+            [Names]
+                '__name__'
+                '__module__'
+                '__qualname__'
+                '__init__'
+                'convertir_a_cero'
+            [Locals+Names]
+            [Constants]
+                'BackOrder'
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProyectoKWESTE\app\Reports_Logic\Rio_Bravo\Logica_Reportes\Back_Order.py
+                    Object Name: __init__
+                    Qualified Name: BackOrder.__init__
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 8
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'Concesionarios'
+                        'concesionarioRioBravo'
+                        'concesionario'
+                        'Variables'
+                        'variables'
+                        'nombre_doc'
+                        'os'
+                        'path'
+                        'join'
+                        'ruta_Trabajos_kwrb'
+                        'pd'
+                        'read_excel'
+                        'FileNotFoundError'
+                        'replace'
+                        'copy'
+                        'rename'
+                        'insert'
+                        'map'
+                        'str'
+                        'date_movement_config_document'
+                        'columns'
+                        'global_date_format_america'
+                        'notna'
+                        'isna'
+                        'concat'
+                        'drop'
+                        'global_date_format_dmy_mexican'
+                        'to_timedelta'
+                        'dt'
+                        'days'
+                        'apply'
+                        'convertir_a_cero'
+                        'select_dtypes'
+                        'bool'
+                        'tolist'
+                        'astype'
+                        'guardar_datos_dataframe'
+                    [Locals+Names]
+                        'self'
+                        'path'
+                        'df'
+                        'df2'
+                        'COLUMNS_DATE'
+                        'column_name'
+                        'df_no_nat'
+                        'df_nat'
+                        'df_resta_fechas'
+                        'columnas_bol'
+                        'column'
+                        'EXCLUDE_COLUMN_DATE'
+                    [Constants]
+                        None
+                        'BOR.xlsx'
+                        'Hoja2'
+                        (
+                            'sheet_name'
+                        )
+                        ';'
+                        '-'
+                        True
+                        (
+                            'to_replace'
+                            'value'
+                            'regex'
+                        )
+                        'Número BO'
+                        'num'
+                        (
+                            'columns'
+                        )
+                        2
+                        'BO'
+                        (
+                            'loc'
+                            'column'
+                            'value'
+                            'allow_duplicates'
+                        )
+                        'Fecha_Hoy'
+                        'días bo sin facturar fecha alta'
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProyectoKWESTE\app\Reports_Logic\Rio_Bravo\Logica_Reportes\Back_Order.py
+                            Object Name: <listcomp>
+                            Qualified Name: BackOrder.__init__.<locals>.<listcomp>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 5
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'lower'
+                                'strip'
+                            [Locals+Names]
+                                '.0'
+                                'col'
+                                'EXCLUDE_COLUMN_DATE'
+                            [Constants]
+                                'fecha'
+                            [Disassembly]
+                                0       COPY_FREE_VARS                  1
+                                2       RESUME                          0
+                                4       BUILD_LIST                      0
+                                6       LOAD_FAST                       0: .0
+                                8       FOR_ITER                        66 (to 142)
+                                10      STORE_FAST                      1: col
+                                12      LOAD_CONST                      0: 'fecha'
+                                14      LOAD_FAST                       1: col
+                                16      LOAD_METHOD                     0: lower
+                                38      PRECALL                         0
+                                42      CALL                            0
+                                52      CONTAINS_OP                     0 (in)
+                                54      POP_JUMP_BACKWARD_IF_FALSE      24 (to 8)
+                                56      LOAD_FAST                       1: col
+                                58      LOAD_METHOD                     0: lower
+                                80      PRECALL                         0
+                                84      CALL                            0
+                                94      LOAD_METHOD                     1: strip
+                                116     PRECALL                         0
+                                120     CALL                            0
+                                130     LOAD_DEREF                      2: EXCLUDE_COLUMN_DATE
+                                132     CONTAINS_OP                     1 (not in)
+                                134     POP_JUMP_BACKWARD_IF_FALSE      64 (to 8)
+                                136     LOAD_FAST                       1: col
+                                138     LIST_APPEND                     2
+                                140     JUMP_BACKWARD                   67 (to 8)
+                                142     RETURN_VALUE                    
+                            [Exception Table]
+                        'Fecha Alta FC'
+                        'Antigüedad'
+                        'Fecha Alta'
+                        'inner'
+                        (
+                            'join'
+                        )
+                        (
+                            'Folio'
+                            'Fecha_Hoy'
+                            'Unidad Relacionada'
+                            'num'
+                        )
+                        1
+                        (
+                            'axis'
+                            'inplace'
+                        )
+                        (
+                            'include'
+                        )
+                        0
+                    [Disassembly]
+                        0       MAKE_CELL                       11: EXCLUDE_COLUMN_DATE
+                        2       RESUME                          0
+                        4       LOAD_GLOBAL                     1: NULL + Concesionarios
+                        16      PRECALL                         0
+                        20      CALL                            0
+                        30      LOAD_ATTR                       1: concesionarioRioBravo
+                        40      LOAD_FAST                       0: self
+                        42      STORE_ATTR                      2: concesionario
+                        52      LOAD_GLOBAL                     7: NULL + Variables
+                        64      PRECALL                         0
+                        68      CALL                            0
+                        78      LOAD_FAST                       0: self
+                        80      STORE_ATTR                      4: variables
+                        90      LOAD_CONST                      1: 'BOR.xlsx'
+                        92      LOAD_FAST                       0: self
+                        94      STORE_ATTR                      5: nombre_doc
+                        104     LOAD_GLOBAL                     12: os
+                        116     LOAD_ATTR                       7: path
+                        126     LOAD_METHOD                     8: join
+                        148     LOAD_FAST                       0: self
+                        150     LOAD_ATTR                       4: variables
+                        160     LOAD_ATTR                       9: ruta_Trabajos_kwrb
+                        170     LOAD_FAST                       0: self
+                        172     LOAD_ATTR                       5: nombre_doc
+                        182     PRECALL                         2
+                        186     CALL                            2
+                        196     STORE_FAST                      1: path
+                        198     NOP                             
+                        200     LOAD_GLOBAL                     21: NULL + pd
+                        212     LOAD_ATTR                       11: read_excel
+                        222     LOAD_FAST                       1: path
+                        224     LOAD_CONST                      2: 'Hoja2'
+                        226     KW_NAMES                        3: ('sheet_name',)
+                        228     PRECALL                         2
+                        232     CALL                            2
+                        242     STORE_FAST                      2: df
+                        244     JUMP_FORWARD                    16 (to 278)
+                        246     PUSH_EXC_INFO                   
+                        248     LOAD_GLOBAL                     24: FileNotFoundError
+                        260     CHECK_EXC_MATCH                 
+                        262     POP_JUMP_FORWARD_IF_FALSE       3 (to 270)
+                        264     POP_TOP                         
+                        266     POP_EXCEPT                      
+                        268     JUMP_FORWARD                    4 (to 278)
+                        270     RERAISE                         0
+                        272     COPY                            3
+                        274     POP_EXCEPT                      
+                        276     RERAISE                         1
+                        278     LOAD_FAST                       2: df
+                        280     LOAD_METHOD                     13: replace
+                        302     LOAD_CONST                      4: ';'
+                        304     LOAD_CONST                      5: '-'
+                        306     LOAD_CONST                      6: True
+                        308     KW_NAMES                        7: ('to_replace', 'value', 'regex')
+                        310     PRECALL                         3
+                        314     CALL                            3
+                        324     STORE_FAST                      2: df
+                        326     LOAD_FAST                       2: df
+                        328     LOAD_METHOD                     14: copy
+                        350     PRECALL                         0
+                        354     CALL                            0
+                        364     STORE_FAST                      3: df2
+                        366     LOAD_FAST                       3: df2
+                        368     LOAD_METHOD                     15: rename
+                        390     LOAD_CONST                      8: 'Número BO'
+                        392     LOAD_CONST                      9: 'num'
+                        394     BUILD_MAP                       1
+                        396     KW_NAMES                        10: ('columns',)
+                        398     PRECALL                         1
+                        402     CALL                            1
+                        412     STORE_FAST                      3: df2
+                        414     LOAD_FAST                       3: df2
+                        416     LOAD_METHOD                     16: insert
+                        438     LOAD_CONST                      11: 2
+                        440     LOAD_CONST                      8: 'Número BO'
+                        442     LOAD_CONST                      12: 'BO'
+                        444     LOAD_FAST                       3: df2
+                        446     LOAD_CONST                      9: 'num'
+                        448     BINARY_SUBSCR                   
+                        458     LOAD_METHOD                     17: map
+                        480     LOAD_GLOBAL                     36: str
+                        492     PRECALL                         1
+                        496     CALL                            1
+                        506     BINARY_OP                       0 (+)
+                        510     LOAD_CONST                      6: True
+                        512     KW_NAMES                        13: ('loc', 'column', 'value', 'allow_duplicates')
+                        514     PRECALL                         4
+                        518     CALL                            4
+                        528     POP_TOP                         
+                        530     LOAD_FAST                       0: self
+                        532     LOAD_ATTR                       4: variables
+                        542     LOAD_METHOD                     19: date_movement_config_document
+                        564     PRECALL                         0
+                        568     CALL                            0
+                        578     LOAD_FAST                       3: df2
+                        580     LOAD_CONST                      14: 'Fecha_Hoy'
+                        582     STORE_SUBSCR                    
+                        586     LOAD_CONST                      15: 'días bo sin facturar fecha alta'
+                        588     BUILD_LIST                      1
+                        590     STORE_DEREF                     11: EXCLUDE_COLUMN_DATE
+                        592     LOAD_CLOSURE                    11: EXCLUDE_COLUMN_DATE
+                        594     BUILD_TUPLE                     1
+                        596     LOAD_CONST                      16: <CODE> <listcomp>
+                        598     MAKE_FUNCTION                   8
+                        600     LOAD_FAST                       3: df2
+                        602     LOAD_ATTR                       20: columns
+                        612     GET_ITER                        
+                        614     PRECALL                         0
+                        618     CALL                            0
+                        628     STORE_FAST                      4: COLUMNS_DATE
+                        630     LOAD_FAST                       4: COLUMNS_DATE
+                        632     GET_ITER                        
+                        634     FOR_ITER                        29 (to 694)
+                        636     STORE_FAST                      5: column_name
+                        638     LOAD_FAST                       0: self
+                        640     LOAD_ATTR                       4: variables
+                        650     LOAD_METHOD                     21: global_date_format_america
+                        672     LOAD_FAST                       3: df2
+                        674     LOAD_FAST                       5: column_name
+                        676     PRECALL                         2
+                        680     CALL                            2
+                        690     STORE_FAST                      3: df2
+                        692     JUMP_BACKWARD                   30 (to 634)
+                        694     LOAD_FAST                       3: df2
+                        696     LOAD_FAST                       3: df2
+                        698     LOAD_CONST                      17: 'Fecha Alta FC'
+                        700     BINARY_SUBSCR                   
+                        710     LOAD_METHOD                     22: notna
+                        732     PRECALL                         0
+                        736     CALL                            0
+                        746     BINARY_SUBSCR                   
+                        756     LOAD_METHOD                     14: copy
+                        778     PRECALL                         0
+                        782     CALL                            0
+                        792     STORE_FAST                      6: df_no_nat
+                        794     LOAD_FAST                       6: df_no_nat
+                        796     LOAD_CONST                      14: 'Fecha_Hoy'
+                        798     BINARY_SUBSCR                   
+                        808     LOAD_FAST                       6: df_no_nat
+                        810     LOAD_CONST                      17: 'Fecha Alta FC'
+                        812     BINARY_SUBSCR                   
+                        822     BINARY_OP                       10 (-)
+                        826     LOAD_FAST                       6: df_no_nat
+                        828     LOAD_CONST                      18: 'Antigüedad'
+                        830     STORE_SUBSCR                    
+                        834     LOAD_FAST                       3: df2
+                        836     LOAD_FAST                       3: df2
+                        838     LOAD_CONST                      17: 'Fecha Alta FC'
+                        840     BINARY_SUBSCR                   
+                        850     LOAD_METHOD                     23: isna
+                        872     PRECALL                         0
+                        876     CALL                            0
+                        886     BINARY_SUBSCR                   
+                        896     LOAD_METHOD                     14: copy
+                        918     PRECALL                         0
+                        922     CALL                            0
+                        932     STORE_FAST                      7: df_nat
+                        934     LOAD_FAST                       7: df_nat
+                        936     LOAD_CONST                      14: 'Fecha_Hoy'
+                        938     BINARY_SUBSCR                   
+                        948     LOAD_FAST                       7: df_nat
+                        950     LOAD_CONST                      19: 'Fecha Alta'
+                        952     BINARY_SUBSCR                   
+                        962     BINARY_OP                       10 (-)
+                        966     LOAD_FAST                       7: df_nat
+                        968     LOAD_CONST                      18: 'Antigüedad'
+                        970     STORE_SUBSCR                    
+                        974     LOAD_GLOBAL                     21: NULL + pd
+                        986     LOAD_ATTR                       24: concat
+                        996     LOAD_FAST                       6: df_no_nat
+                        998     LOAD_FAST                       7: df_nat
+                        1000    BUILD_LIST                      2
+                        1002    LOAD_CONST                      20: 'inner'
+                        1004    KW_NAMES                        21: ('join',)
+                        1006    PRECALL                         2
+                        1010    CALL                            2
+                        1020    STORE_FAST                      8: df_resta_fechas
+                        1022    LOAD_FAST                       8: df_resta_fechas
+                        1024    LOAD_METHOD                     25: drop
+                        1046    BUILD_LIST                      0
+                        1048    LOAD_CONST                      22: ('Folio', 'Fecha_Hoy', 'Unidad Relacionada', 'num')
+                        1050    LIST_EXTEND                     1
+                        1052    LOAD_CONST                      23: 1
+                        1054    LOAD_CONST                      6: True
+                        1056    KW_NAMES                        24: ('axis', 'inplace')
+                        1058    PRECALL                         3
+                        1062    CALL                            3
+                        1072    POP_TOP                         
+                        1074    LOAD_FAST                       4: COLUMNS_DATE
+                        1076    GET_ITER                        
+                        1078    FOR_ITER                        29 (to 1138)
+                        1080    STORE_FAST                      5: column_name
+                        1082    LOAD_FAST                       0: self
+                        1084    LOAD_ATTR                       4: variables
+                        1094    LOAD_METHOD                     26: global_date_format_dmy_mexican
+                        1116    LOAD_FAST                       8: df_resta_fechas
+                        1118    LOAD_FAST                       5: column_name
+                        1120    PRECALL                         2
+                        1124    CALL                            2
+                        1134    STORE_FAST                      8: df_resta_fechas
+                        1136    JUMP_BACKWARD                   30 (to 1078)
+                        1138    LOAD_GLOBAL                     21: NULL + pd
+                        1150    LOAD_ATTR                       27: to_timedelta
+                        1160    LOAD_FAST                       8: df_resta_fechas
+                        1162    LOAD_CONST                      18: 'Antigüedad'
+                        1164    BINARY_SUBSCR                   
+                        1174    PRECALL                         1
+                        1178    CALL                            1
+                        1188    LOAD_FAST                       8: df_resta_fechas
+                        1190    LOAD_CONST                      18: 'Antigüedad'
+                        1192    STORE_SUBSCR                    
+                        1196    LOAD_FAST                       8: df_resta_fechas
+                        1198    LOAD_CONST                      18: 'Antigüedad'
+                        1200    BINARY_SUBSCR                   
+                        1210    LOAD_ATTR                       28: dt
+                        1220    LOAD_ATTR                       29: days
+                        1230    LOAD_FAST                       8: df_resta_fechas
+                        1232    LOAD_CONST                      18: 'Antigüedad'
+                        1234    STORE_SUBSCR                    
+                        1238    LOAD_FAST                       8: df_resta_fechas
+                        1240    LOAD_CONST                      18: 'Antigüedad'
+                        1242    BINARY_SUBSCR                   
+                        1252    LOAD_METHOD                     30: apply
+                        1274    LOAD_FAST                       0: self
+                        1276    LOAD_ATTR                       31: convertir_a_cero
+                        1286    PRECALL                         1
+                        1290    CALL                            1
+                        1300    LOAD_FAST                       8: df_resta_fechas
+                        1302    LOAD_CONST                      18: 'Antigüedad'
+                        1304    STORE_SUBSCR                    
+                        1308    LOAD_FAST                       8: df_resta_fechas
+                        1310    LOAD_METHOD                     32: select_dtypes
+                        1332    LOAD_GLOBAL                     66: bool
+                        1344    KW_NAMES                        25: ('include',)
+                        1346    PRECALL                         1
+                        1350    CALL                            1
+                        1360    LOAD_ATTR                       20: columns
+                        1370    LOAD_METHOD                     34: tolist
+                        1392    PRECALL                         0
+                        1396    CALL                            0
+                        1406    STORE_FAST                      9: columnas_bol
+                        1408    LOAD_FAST                       8: df_resta_fechas
+                        1410    LOAD_FAST                       9: columnas_bol
+                        1412    BINARY_SUBSCR                   
+                        1422    LOAD_METHOD                     35: astype
+                        1444    LOAD_GLOBAL                     36: str
+                        1456    PRECALL                         1
+                        1460    CALL                            1
+                        1470    LOAD_FAST                       8: df_resta_fechas
+                        1472    LOAD_FAST                       9: columnas_bol
+                        1474    STORE_SUBSCR                    
+                        1478    LOAD_FAST                       8: df_resta_fechas
+                        1480    LOAD_CONST                      18: 'Antigüedad'
+                        1482    BINARY_SUBSCR                   
+                        1492    GET_ITER                        
+                        1494    FOR_ITER                        40 (to 1576)
+                        1496    STORE_FAST                      10: column
+                        1498    LOAD_FAST                       10: column
+                        1500    LOAD_CONST                      26: 0
+                        1502    COMPARE_OP                      0 (<)
+                        1508    POP_JUMP_FORWARD_IF_FALSE       32 (to 1574)
+                        1510    LOAD_FAST                       8: df_resta_fechas
+                        1512    LOAD_CONST                      18: 'Antigüedad'
+                        1514    BINARY_SUBSCR                   
+                        1524    LOAD_METHOD                     13: replace
+                        1546    LOAD_FAST                       10: column
+                        1548    LOAD_CONST                      26: 0
+                        1550    PRECALL                         2
+                        1554    CALL                            2
+                        1564    LOAD_FAST                       8: df_resta_fechas
+                        1566    LOAD_CONST                      18: 'Antigüedad'
+                        1568    STORE_SUBSCR                    
+                        1572    JUMP_BACKWARD                   40 (to 1494)
+                        1574    JUMP_BACKWARD                   41 (to 1494)
+                        1576    LOAD_FAST                       0: self
+                        1578    LOAD_ATTR                       4: variables
+                        1588    LOAD_METHOD                     36: guardar_datos_dataframe
+                        1610    LOAD_FAST                       0: self
+                        1612    LOAD_ATTR                       5: nombre_doc
+                        1622    LOAD_FAST                       8: df_resta_fechas
+                        1624    LOAD_FAST                       0: self
+                        1626    LOAD_ATTR                       2: concesionario
+                        1636    PRECALL                         3
+                        1640    CALL                            3
+                        1650    POP_TOP                         
+                        1652    LOAD_CONST                      0: None
+                        1654    RETURN_VALUE                    
+                    [Exception Table]
+                        200 to 244 -> 246 [0] 
+                        246 to 266 -> 272 [1] lasti
+                        270 to 272 -> 272 [1] lasti
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProyectoKWESTE\app\Reports_Logic\Rio_Bravo\Logica_Reportes\Back_Order.py
+                    Object Name: convertir_a_cero
+                    Qualified Name: BackOrder.convertir_a_cero
+                    Arg Count: 2
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 2
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                    [Locals+Names]
+                        'self'
+                        'valor'
+                    [Constants]
+                        None
+                        0
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       1: valor
+                        4       LOAD_CONST                      1: 0
+                        6       COMPARE_OP                      0 (<)
+                        12      POP_JUMP_FORWARD_IF_FALSE       2 (to 18)
+                        14      LOAD_CONST                      1: 0
+                        16      RETURN_VALUE                    
+                        18      LOAD_FAST                       1: valor
+                        20      RETURN_VALUE                    
+                    [Exception Table]
+                None
+            [Disassembly]
+                0       RESUME                          0
+                2       LOAD_NAME                       0: __name__
+                4       STORE_NAME                      1: __module__
+                6       LOAD_CONST                      0: 'BackOrder'
+                8       STORE_NAME                      2: __qualname__
+                10      LOAD_CONST                      1: <CODE> __init__
+                12      MAKE_FUNCTION                   0
+                14      STORE_NAME                      3: __init__
+                16      LOAD_CONST                      2: <CODE> convertir_a_cero
+                18      MAKE_FUNCTION                   0
+                20      STORE_NAME                      4: convertir_a_cero
+                22      LOAD_CONST                      3: None
+                24      RETURN_VALUE                    
+            [Exception Table]
+        'BackOrder'
+    [Disassembly]
+        0       RESUME                          0
+        2       LOAD_CONST                      0: '\nDESARROLLADOR\nLUIS A. PEREZ\n'
+        4       STORE_NAME                      0: __doc__
+        6       LOAD_CONST                      1: 0
+        8       LOAD_CONST                      2: None
+        10      IMPORT_NAME                     1: os
+        12      STORE_NAME                      1: os
+        14      LOAD_CONST                      1: 0
+        16      LOAD_CONST                      2: None
+        18      IMPORT_NAME                     2: pandas
+        20      STORE_NAME                      3: pd
+        22      LOAD_CONST                      1: 0
+        24      LOAD_CONST                      2: None
+        26      IMPORT_NAME                     4: numpy
+        28      STORE_NAME                      5: np
+        30      LOAD_CONST                      3: 3
+        32      LOAD_CONST                      4: ('Variables',)
+        34      IMPORT_NAME                     6: globalModulesShare.ContenedorVariables
+        36      IMPORT_FROM                     7: Variables
+        38      STORE_NAME                      7: Variables
+        40      POP_TOP                         
+        42      LOAD_CONST                      3: 3
+        44      LOAD_CONST                      5: ('Concesionarios',)
+        46      IMPORT_NAME                     8: globalModulesShare.ConcesionariosModel
+        48      IMPORT_FROM                     9: Concesionarios
+        50      STORE_NAME                      9: Concesionarios
+        52      POP_TOP                         
+        54      PUSH_NULL                       
+        56      LOAD_BUILD_CLASS                
+        58      LOAD_CONST                      6: <CODE> BackOrder
+        60      MAKE_FUNCTION                   0
+        62      LOAD_CONST                      7: 'BackOrder'
+        64      LOAD_NAME                       7: Variables
+        66      PRECALL                         3
+        70      CALL                            3
+        80      STORE_NAME                      10: BackOrder
+        82      LOAD_CONST                      2: None
+        84      RETURN_VALUE                    
+    [Exception Table]

@@ -1,0 +1,243 @@
+Reports_Logic/Kenworth_Sonora/Logica_Reportes/__pycache__/Rotacion.cpython-312.pyc (Python 3.12)
+[Code]
+    File Name: c:\Users\Angel Rodriguez\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Kenworth_Sonora\Logica_Reportes\Rotacion.py
+    Object Name: <module>
+    Qualified Name: <module>
+    Arg Count: 0
+    Pos Only Arg Count: 0
+    KW Only Arg Count: 0
+    Stack Size: 4
+    Flags: 0x00000000
+    [Names]
+        'os'
+        'pandas'
+        'pd'
+        'datetime'
+        'globalModulesShare.ContenedorVariables'
+        'Variables'
+        'globalModulesShare.ConcesionariosModel'
+        'Concesionarios'
+        'Rotacion'
+    [Locals+Names]
+    [Constants]
+        0
+        None
+        (
+            '*'
+        )
+        3
+        (
+            'Variables'
+        )
+        (
+            'Concesionarios'
+        )
+        [Code]
+            File Name: c:\Users\Angel Rodriguez\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Kenworth_Sonora\Logica_Reportes\Rotacion.py
+            Object Name: Rotacion
+            Qualified Name: Rotacion
+            Arg Count: 0
+            Pos Only Arg Count: 0
+            KW Only Arg Count: 0
+            Stack Size: 2
+            Flags: 0x00000000
+            [Names]
+                '__name__'
+                '__module__'
+                '__qualname__'
+                '__init__'
+                'add_document'
+                'documents_combine'
+            [Locals+Names]
+            [Constants]
+                'Rotacion'
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Kenworth_Sonora\Logica_Reportes\Rotacion.py
+                    Object Name: __init__
+                    Qualified Name: Rotacion.__init__
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 2
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'contenedor'
+                        'nombredoc'
+                        'Concesionarios'
+                        'concesionarioSonora'
+                        'concesionario'
+                        'Variables'
+                        'variables'
+                    [Locals+Names]
+                        'self'
+                    [Constants]
+                        None
+                        'RTS.xlsx'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       BUILD_LIST                      0
+                        4       LOAD_FAST                       0: self
+                        6       STORE_ATTR                      0: contenedor
+                        16      LOAD_CONST                      1: 'RTS.xlsx'
+                        18      LOAD_FAST                       0: self
+                        20      STORE_ATTR                      1: nombredoc
+                        30      LOAD_GLOBAL                     5: NULL + Concesionarios
+                        40      CALL                            0
+                        48      LOAD_ATTR                       6: concesionarioSonora
+                        68      LOAD_FAST                       0: self
+                        70      STORE_ATTR                      4: concesionario
+                        80      LOAD_GLOBAL                     11: NULL + Variables
+                        90      CALL                            0
+                        98      LOAD_FAST                       0: self
+                        100     STORE_ATTR                      6: variables
+                        110     RETURN_CONST                    0: None
+                    [Exception Table]
+                None
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Kenworth_Sonora\Logica_Reportes\Rotacion.py
+                    Object Name: add_document
+                    Qualified Name: Rotacion.add_document
+                    Arg Count: 2
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'contenedor'
+                        'append'
+                        'len'
+                        'documents_combine'
+                    [Locals+Names]
+                        'self'
+                        'document'
+                    [Constants]
+                        None
+                        3
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: contenedor
+                        24      LOAD_ATTR                       3: append
+                        44      LOAD_FAST                       1: document
+                        46      CALL                            1
+                        54      POP_TOP                         
+                        56      LOAD_GLOBAL                     5: NULL + len
+                        66      LOAD_FAST                       0: self
+                        68      LOAD_ATTR                       0: contenedor
+                        88      CALL                            1
+                        96      LOAD_CONST                      1: 3
+                        98      COMPARE_OP                      40 (==)
+                        102     POP_JUMP_IF_FALSE               17 (to 138)
+                        104     LOAD_FAST                       0: self
+                        106     LOAD_ATTR                       7: documents_combine
+                        126     CALL                            0
+                        134     POP_TOP                         
+                        136     RETURN_CONST                    0: None
+                        138     RETURN_CONST                    0: None
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Kenworth_Sonora\Logica_Reportes\Rotacion.py
+                    Object Name: documents_combine
+                    Qualified Name: Rotacion.documents_combine
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 5
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'pd'
+                        'concat'
+                        'contenedor'
+                        'variables'
+                        'guardar_datos_dataframe'
+                        'nombredoc'
+                        'concesionario'
+                    [Locals+Names]
+                        'self'
+                        'df_combinado'
+                    [Constants]
+                        None
+                        True
+                        (
+                            'ignore_index'
+                        )
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_GLOBAL                     1: NULL + pd
+                        12      LOAD_ATTR                       2: concat
+                        32      LOAD_FAST                       0: self
+                        34      LOAD_ATTR                       4: contenedor
+                        54      LOAD_CONST                      1: True
+                        56      KW_NAMES                        2: ('ignore_index',)
+                        58      CALL                            2
+                        66      STORE_FAST                      1: df_combinado
+                        68      LOAD_FAST                       0: self
+                        70      LOAD_ATTR                       6: variables
+                        90      LOAD_ATTR                       9: guardar_datos_dataframe
+                        110     LOAD_FAST                       0: self
+                        112     LOAD_ATTR                       10: nombredoc
+                        132     LOAD_FAST                       1: df_combinado
+                        134     LOAD_FAST                       0: self
+                        136     LOAD_ATTR                       12: concesionario
+                        156     CALL                            3
+                        164     POP_TOP                         
+                        166     RETURN_CONST                    0: None
+                    [Exception Table]
+                (
+                    None
+                )
+            [Disassembly]
+                0       RESUME                          0
+                2       LOAD_NAME                       0: __name__
+                4       STORE_NAME                      1: __module__
+                6       LOAD_CONST                      0: 'Rotacion'
+                8       STORE_NAME                      2: __qualname__
+                10      LOAD_CONST                      1: <CODE> __init__
+                12      MAKE_FUNCTION                   0
+                14      STORE_NAME                      3: __init__
+                16      LOAD_CONST                      5: (None,)
+                18      LOAD_CONST                      3: <CODE> add_document
+                20      MAKE_FUNCTION                   1
+                22      STORE_NAME                      4: add_document
+                24      LOAD_CONST                      4: <CODE> documents_combine
+                26      MAKE_FUNCTION                   0
+                28      STORE_NAME                      5: documents_combine
+                30      RETURN_CONST                    2: None
+            [Exception Table]
+        'Rotacion'
+    [Disassembly]
+        0       RESUME                          0
+        2       LOAD_CONST                      0: 0
+        4       LOAD_CONST                      1: None
+        6       IMPORT_NAME                     0: os
+        8       STORE_NAME                      0: os
+        10      LOAD_CONST                      0: 0
+        12      LOAD_CONST                      1: None
+        14      IMPORT_NAME                     1: pandas
+        16      STORE_NAME                      2: pd
+        18      LOAD_CONST                      0: 0
+        20      LOAD_CONST                      2: ('*',)
+        22      IMPORT_NAME                     3: datetime
+        24      CALL_INTRINSIC_1                2 (INTRINSIC_IMPORT_STAR)
+        26      POP_TOP                         
+        28      LOAD_CONST                      3: 3
+        30      LOAD_CONST                      4: ('Variables',)
+        32      IMPORT_NAME                     4: globalModulesShare.ContenedorVariables
+        34      IMPORT_FROM                     5: Variables
+        36      STORE_NAME                      5: Variables
+        38      POP_TOP                         
+        40      LOAD_CONST                      3: 3
+        42      LOAD_CONST                      5: ('Concesionarios',)
+        44      IMPORT_NAME                     6: globalModulesShare.ConcesionariosModel
+        46      IMPORT_FROM                     7: Concesionarios
+        48      STORE_NAME                      7: Concesionarios
+        50      POP_TOP                         
+        52      PUSH_NULL                       
+        54      LOAD_BUILD_CLASS                
+        56      LOAD_CONST                      6: <CODE> Rotacion
+        58      MAKE_FUNCTION                   0
+        60      LOAD_CONST                      7: 'Rotacion'
+        62      CALL                            2
+        70      STORE_NAME                      8: Rotacion
+        72      RETURN_CONST                    1: None
+    [Exception Table]

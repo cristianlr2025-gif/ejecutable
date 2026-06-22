@@ -1,0 +1,1986 @@
+Reports_Logic/Rio_Bravo/Logica_Reportes/__pycache__/VentasPerdidas.cpython-311.pyc (Python 3.11)
+[Code]
+    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+    Object Name: <module>
+    Qualified Name: <module>
+    Arg Count: 0
+    Pos Only Arg Count: 0
+    KW Only Arg Count: 0
+    Stack Size: 5
+    Flags: 0x00000000
+    [Names]
+        '__doc__'
+        'traceback'
+        'os'
+        'pandas'
+        'pd'
+        'globalModulesShare.ContenedorVariables'
+        'Variables'
+        'globalModulesShare.ConcesionariosModel'
+        'Concesionarios'
+        'xlrd'
+        'locale'
+        'time'
+        'sleep'
+        'VentasPerdidas'
+    [Locals+Names]
+    [Constants]
+        '\nDESARROLLADOR\nLUIS A. PEREZ\n'
+        0
+        None
+        3
+        (
+            'Variables'
+        )
+        (
+            'Concesionarios'
+        )
+        (
+            'sleep'
+        )
+        [Code]
+            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+            Object Name: VentasPerdidas
+            Qualified Name: VentasPerdidas
+            Arg Count: 0
+            Pos Only Arg Count: 0
+            KW Only Arg Count: 0
+            Stack Size: 2
+            Flags: 0x00000000
+            [Names]
+                '__name__'
+                '__module__'
+                '__qualname__'
+                '__init__'
+                'venta_perdida_nuevo_laredo_matriz'
+                'venta_perdida_reynosa'
+                'venta_perdida_matamoros'
+                'venta_perdida_piedras_negras'
+                'venta_perdida_nuevo_laredo_aeropuerto'
+                'venta_perdida_poza_rica'
+                'venta_perdida_valle_hermoso'
+                'venta_perdida_trp_nava'
+                'venta_perdida_trp_reynosa'
+                'venta_perdida_trp_nuevo_laredo'
+                'venta_perdida_trp_acu\xc3\xb1a'
+                'proceso'
+                'comprobar_documento'
+                'comprobar_existencia_ventasperdidas'
+                'creacion_filas_en_cero'
+                'guardar_todo'
+            [Locals+Names]
+            [Constants]
+                'VentasPerdidas'
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: __init__
+                    Qualified Name: VentasPerdidas.__init__
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 13
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'Concesionarios'
+                        'concesionarioRioBravo'
+                        'concesionario'
+                        'Variables'
+                        'variables'
+                        'pd'
+                        'DataFrame'
+                        'df_final'
+                        'documentos_ventasperdidas_sucursal'
+                        'ruta_ventasperdidas'
+                        'ruta_Trabajos_kwrb'
+                        'ruta_base'
+                    [Locals+Names]
+                        'self'
+                    [Constants]
+                        None
+                        'VPNLM.xls'
+                        'NUEVO LAREDO (MATRIZ)'
+                        (
+                            'archivo'
+                            'sucursal'
+                        )
+                        'VPR.xls'
+                        'REYNOSA'
+                        'VPM.xls'
+                        'MATAMOROS'
+                        'VPPN.xls'
+                        'PIEDRAS NEGRAS'
+                        'VPNLA.xls'
+                        'NUEVO LAREDO (AEROPUERTO)'
+                        'VPPR.xls'
+                        'POZA RICA'
+                        'VPVH.xls'
+                        'VALLE HERMOSO'
+                        'VPTRPN.xls'
+                        'TRP NAVA'
+                        'VPTRPR.xls'
+                        'TRP REYNOSA'
+                        'VPTRPNL.xls'
+                        'TRP NUEVO LAREDO'
+                        'VPTRPA.xls'
+                        'TRP ACUÑA'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_GLOBAL                     1: NULL + Concesionarios
+                        14      PRECALL                         0
+                        18      CALL                            0
+                        28      LOAD_ATTR                       1: concesionarioRioBravo
+                        38      LOAD_FAST                       0: self
+                        40      STORE_ATTR                      2: concesionario
+                        50      LOAD_GLOBAL                     7: NULL + Variables
+                        62      PRECALL                         0
+                        66      CALL                            0
+                        76      LOAD_FAST                       0: self
+                        78      STORE_ATTR                      4: variables
+                        88      LOAD_GLOBAL                     11: NULL + pd
+                        100     LOAD_ATTR                       6: DataFrame
+                        110     PRECALL                         0
+                        114     CALL                            0
+                        124     LOAD_FAST                       0: self
+                        126     STORE_ATTR                      7: df_final
+                        136     LOAD_CONST                      1: 'VPNLM.xls'
+                        138     LOAD_CONST                      2: 'NUEVO LAREDO (MATRIZ)'
+                        140     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        142     BUILD_CONST_KEY_MAP             2
+                        144     LOAD_CONST                      4: 'VPR.xls'
+                        146     LOAD_CONST                      5: 'REYNOSA'
+                        148     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        150     BUILD_CONST_KEY_MAP             2
+                        152     LOAD_CONST                      6: 'VPM.xls'
+                        154     LOAD_CONST                      7: 'MATAMOROS'
+                        156     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        158     BUILD_CONST_KEY_MAP             2
+                        160     LOAD_CONST                      8: 'VPPN.xls'
+                        162     LOAD_CONST                      9: 'PIEDRAS NEGRAS'
+                        164     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        166     BUILD_CONST_KEY_MAP             2
+                        168     LOAD_CONST                      10: 'VPNLA.xls'
+                        170     LOAD_CONST                      11: 'NUEVO LAREDO (AEROPUERTO)'
+                        172     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        174     BUILD_CONST_KEY_MAP             2
+                        176     LOAD_CONST                      12: 'VPPR.xls'
+                        178     LOAD_CONST                      13: 'POZA RICA'
+                        180     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        182     BUILD_CONST_KEY_MAP             2
+                        184     LOAD_CONST                      14: 'VPVH.xls'
+                        186     LOAD_CONST                      15: 'VALLE HERMOSO'
+                        188     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        190     BUILD_CONST_KEY_MAP             2
+                        192     LOAD_CONST                      16: 'VPTRPN.xls'
+                        194     LOAD_CONST                      17: 'TRP NAVA'
+                        196     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        198     BUILD_CONST_KEY_MAP             2
+                        200     LOAD_CONST                      18: 'VPTRPR.xls'
+                        202     LOAD_CONST                      19: 'TRP REYNOSA'
+                        204     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        206     BUILD_CONST_KEY_MAP             2
+                        208     LOAD_CONST                      20: 'VPTRPNL.xls'
+                        210     LOAD_CONST                      21: 'TRP NUEVO LAREDO'
+                        212     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        214     BUILD_CONST_KEY_MAP             2
+                        216     LOAD_CONST                      22: 'VPTRPA.xls'
+                        218     LOAD_CONST                      23: 'TRP ACUÑA'
+                        220     LOAD_CONST                      3: ('archivo', 'sucursal')
+                        222     BUILD_CONST_KEY_MAP             2
+                        224     BUILD_LIST                      11
+                        226     LOAD_FAST                       0: self
+                        228     STORE_ATTR                      8: documentos_ventasperdidas_sucursal
+                        238     LOAD_CONST                      0: None
+                        240     LOAD_FAST                       0: self
+                        242     STORE_ATTR                      9: ruta_ventasperdidas
+                        252     LOAD_FAST                       0: self
+                        254     LOAD_ATTR                       4: variables
+                        264     LOAD_ATTR                       10: ruta_Trabajos_kwrb
+                        274     LOAD_FAST                       0: self
+                        276     STORE_ATTR                      11: ruta_base
+                        286     LOAD_CONST                      0: None
+                        288     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_nuevo_laredo_matriz
+                    Qualified Name: VentasPerdidas.venta_perdida_nuevo_laredo_matriz
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPNLM.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPNLM.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_reynosa
+                    Qualified Name: VentasPerdidas.venta_perdida_reynosa
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPR.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPR.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_matamoros
+                    Qualified Name: VentasPerdidas.venta_perdida_matamoros
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPM.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPM.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_piedras_negras
+                    Qualified Name: VentasPerdidas.venta_perdida_piedras_negras
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPPN.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPPN.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_nuevo_laredo_aeropuerto
+                    Qualified Name: VentasPerdidas.venta_perdida_nuevo_laredo_aeropuerto
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPNLA.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPNLA.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_poza_rica
+                    Qualified Name: VentasPerdidas.venta_perdida_poza_rica
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPPR.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPPR.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_valle_hermoso
+                    Qualified Name: VentasPerdidas.venta_perdida_valle_hermoso
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPVH.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPVH.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_trp_nava
+                    Qualified Name: VentasPerdidas.venta_perdida_trp_nava
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPTRPN.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPTRPN.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_trp_reynosa
+                    Qualified Name: VentasPerdidas.venta_perdida_trp_reynosa
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPTRPR.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPTRPR.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_trp_nuevo_laredo
+                    Qualified Name: VentasPerdidas.venta_perdida_trp_nuevo_laredo
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPTRPNL.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPTRPNL.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: venta_perdida_trp_acuña
+                    Qualified Name: VentasPerdidas.venta_perdida_trp_acuña
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 3
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'comprobar_existencia_ventasperdidas'
+                        'comprobar_documento'
+                        'guardar_todo'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                    [Constants]
+                        None
+                        'VPTRPA.xls'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_FALSE       20 (to 66)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_METHOD                     2: comprobar_existencia_ventasperdidas
+                        50      PRECALL                         0
+                        54      CALL                            0
+                        64      POP_TOP                         
+                        66      LOAD_CONST                      1: 'VPTRPA.xls'
+                        68      STORE_FAST                      1: documento
+                        70      LOAD_FAST                       0: self
+                        72      LOAD_METHOD                     3: comprobar_documento
+                        94      LOAD_FAST                       1: documento
+                        96      PRECALL                         1
+                        100     CALL                            1
+                        110     POP_TOP                         
+                        112     LOAD_FAST                       0: self
+                        114     LOAD_METHOD                     4: guardar_todo
+                        136     PRECALL                         0
+                        140     CALL                            0
+                        150     POP_TOP                         
+                        152     LOAD_CONST                      0: None
+                        154     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: proceso
+                    Qualified Name: VentasPerdidas.proceso
+                    Arg Count: 2
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 6
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'nombre_doc'
+                        'os'
+                        'path'
+                        'join'
+                        'variables'
+                        'ruta_Trabajos_kwrb'
+                        'pd'
+                        'read_excel'
+                        'empty'
+                        'next'
+                        'documentos_ventasperdidas_sucursal'
+                        'print'
+                        'creacion_filas_en_cero'
+                        'replace'
+                        'drop'
+                        'index'
+                        'columns'
+                        'lower'
+                        'global_date_format_america'
+                        'apply'
+                        'insert'
+                        'astype'
+                        'int'
+                        'str'
+                        'global_date_format_dmy_mexican'
+                        'select_dtypes'
+                        'bool'
+                        'tolist'
+                    [Locals+Names]
+                        'self'
+                        'nombre_documento'
+                        'path'
+                        'df'
+                        'sucursal'
+                        'fila_en_cero'
+                        'column_name'
+                        'col_venta_perdida_concat'
+                        'columnas_bol'
+                    [Constants]
+                        None
+                        0
+                        (
+                            'sheet_name'
+                        )
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                            Object Name: <genexpr>
+                            Qualified Name: VentasPerdidas.proceso.<locals>.<genexpr>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 3
+                            Flags: 0x00000033 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED | CO_GENERATOR)
+                            [Names]
+                            [Locals+Names]
+                                '.0'
+                                'item'
+                                'nombre_documento'
+                            [Constants]
+                                'archivo'
+                                'sucursal'
+                                None
+                            [Disassembly]
+                                0       COPY_FREE_VARS                  1
+                                2       RETURN_GENERATOR                
+                                4       POP_TOP                         
+                                6       RESUME                          0
+                                8       LOAD_FAST                       0: .0
+                                10      FOR_ITER                        24 (to 60)
+                                12      STORE_FAST                      1: item
+                                14      LOAD_FAST                       1: item
+                                16      LOAD_CONST                      0: 'archivo'
+                                18      BINARY_SUBSCR                   
+                                28      LOAD_DEREF                      2: nombre_documento
+                                30      COMPARE_OP                      2 (==)
+                                36      POP_JUMP_BACKWARD_IF_FALSE      14 (to 10)
+                                38      LOAD_FAST                       1: item
+                                40      LOAD_CONST                      1: 'sucursal'
+                                42      BINARY_SUBSCR                   
+                                52      YIELD_VALUE                     
+                                54      RESUME                          1
+                                56      POP_TOP                         
+                                58      JUMP_BACKWARD                   25 (to 10)
+                                60      LOAD_CONST                      2: None
+                                62      RETURN_VALUE                    
+                            [Exception Table]
+                        'El archivo '
+                        ' está vacío. Se generará fila en cero para la sucursal: '
+                        False
+                        'Refacciones'
+                        (
+                            'documento_con_contenido'
+                            'sucursal'
+                            'refacciones'
+                        )
+                        True
+                        ';'
+                        '-'
+                        (
+                            'to_replace'
+                            'value'
+                            'regex'
+                        )
+                        -1
+                        'Hora'
+                        1
+                        (
+                            'axis'
+                            'inplace'
+                        )
+                        'fecha'
+                        'Fecha'
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                            Object Name: <lambda>
+                            Qualified Name: VentasPerdidas.proceso.<locals>.<lambda>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 3
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'variables'
+                                'nombre_mes_completo_base_columna'
+                            [Locals+Names]
+                                'x'
+                                'self'
+                            [Constants]
+                                None
+                            [Disassembly]
+                                0       COPY_FREE_VARS                  1
+                                2       RESUME                          0
+                                4       LOAD_DEREF                      1: self
+                                6       LOAD_ATTR                       0: variables
+                                16      LOAD_METHOD                     1: nombre_mes_completo_base_columna
+                                38      LOAD_FAST                       0: x
+                                40      PRECALL                         1
+                                44      CALL                            1
+                                54      RETURN_VALUE                    
+                            [Exception Table]
+                        'Mes'
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                            Object Name: <lambda>
+                            Qualified Name: VentasPerdidas.proceso.<locals>.<lambda>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 3
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'variables'
+                                'nombre_a\xc3\xb1o_completo_base_columna'
+                            [Locals+Names]
+                                'x'
+                                'self'
+                            [Constants]
+                                None
+                            [Disassembly]
+                                0       COPY_FREE_VARS                  1
+                                2       RESUME                          0
+                                4       LOAD_DEREF                      1: self
+                                6       LOAD_ATTR                       0: variables
+                                16      LOAD_METHOD                     1: nombre_año_completo_base_columna
+                                38      LOAD_FAST                       0: x
+                                40      PRECALL                         1
+                                44      CALL                            1
+                                54      RETURN_VALUE                    
+                            [Exception Table]
+                        'Año'
+                        'VP'
+                        (
+                            'allow_duplicates'
+                        )
+                        'VP-'
+                        'Venta Perdida'
+                        11
+                        'Departamento'
+                        (
+                            'loc'
+                            'column'
+                            'value'
+                            'allow_duplicates'
+                        )
+                        (
+                            'include'
+                        )
+                    [Disassembly]
+                        0       MAKE_CELL                       0: self
+                        2       MAKE_CELL                       1: nombre_documento
+                        4       RESUME                          0
+                        6       LOAD_DEREF                      1: nombre_documento
+                        8       LOAD_DEREF                      0: self
+                        10      STORE_ATTR                      0: nombre_doc
+                        20      LOAD_GLOBAL                     2: os
+                        32      LOAD_ATTR                       2: path
+                        42      LOAD_METHOD                     3: join
+                        64      LOAD_DEREF                      0: self
+                        66      LOAD_ATTR                       4: variables
+                        76      LOAD_ATTR                       5: ruta_Trabajos_kwrb
+                        86      LOAD_DEREF                      0: self
+                        88      LOAD_ATTR                       0: nombre_doc
+                        98      PRECALL                         2
+                        102     CALL                            2
+                        112     STORE_FAST                      2: path
+                        114     LOAD_GLOBAL                     13: NULL + pd
+                        126     LOAD_ATTR                       7: read_excel
+                        136     LOAD_FAST                       2: path
+                        138     LOAD_CONST                      1: 0
+                        140     KW_NAMES                        2: ('sheet_name',)
+                        142     PRECALL                         2
+                        146     CALL                            2
+                        156     STORE_FAST                      3: df
+                        158     LOAD_FAST                       3: df
+                        160     LOAD_ATTR                       8: empty
+                        170     POP_JUMP_FORWARD_IF_FALSE       84 (to 340)
+                        172     LOAD_GLOBAL                     19: NULL + next
+                        184     LOAD_CLOSURE                    1: nombre_documento
+                        186     BUILD_TUPLE                     1
+                        188     LOAD_CONST                      3: <CODE> <genexpr>
+                        190     MAKE_FUNCTION                   8
+                        192     LOAD_DEREF                      0: self
+                        194     LOAD_ATTR                       10: documentos_ventasperdidas_sucursal
+                        204     GET_ITER                        
+                        206     PRECALL                         0
+                        210     CALL                            0
+                        220     LOAD_CONST                      0: None
+                        222     PRECALL                         2
+                        226     CALL                            2
+                        236     STORE_FAST                      4: sucursal
+                        238     LOAD_FAST                       4: sucursal
+                        240     POP_JUMP_FORWARD_IF_FALSE       49 (to 340)
+                        242     LOAD_GLOBAL                     23: NULL + print
+                        254     LOAD_CONST                      4: 'El archivo '
+                        256     LOAD_DEREF                      1: nombre_documento
+                        258     FORMAT_VALUE                    0 (FVC_NONE)
+                        260     LOAD_CONST                      5: ' está vacío. Se generará fila en cero para la sucursal: '
+                        262     LOAD_FAST                       4: sucursal
+                        264     FORMAT_VALUE                    0 (FVC_NONE)
+                        266     BUILD_STRING                    4
+                        268     PRECALL                         1
+                        272     CALL                            1
+                        282     POP_TOP                         
+                        284     LOAD_DEREF                      0: self
+                        286     LOAD_METHOD                     12: creacion_filas_en_cero
+                        308     LOAD_CONST                      6: False
+                        310     LOAD_FAST                       4: sucursal
+                        312     LOAD_CONST                      7: 'Refacciones'
+                        314     KW_NAMES                        8: ('documento_con_contenido', 'sucursal', 'refacciones')
+                        316     PRECALL                         3
+                        320     CALL                            3
+                        330     STORE_FAST                      5: fila_en_cero
+                        332     LOAD_FAST                       5: fila_en_cero
+                        334     LOAD_CONST                      9: True
+                        336     BUILD_TUPLE                     2
+                        338     RETURN_VALUE                    
+                        340     LOAD_FAST                       3: df
+                        342     LOAD_METHOD                     13: replace
+                        364     LOAD_CONST                      10: ';'
+                        366     LOAD_CONST                      11: '-'
+                        368     LOAD_CONST                      9: True
+                        370     KW_NAMES                        12: ('to_replace', 'value', 'regex')
+                        372     PRECALL                         3
+                        376     CALL                            3
+                        386     STORE_FAST                      3: df
+                        388     LOAD_FAST                       3: df
+                        390     LOAD_METHOD                     14: drop
+                        412     LOAD_FAST                       3: df
+                        414     LOAD_ATTR                       15: index
+                        424     LOAD_CONST                      13: -1
+                        426     BINARY_SUBSCR                   
+                        436     PRECALL                         1
+                        440     CALL                            1
+                        450     STORE_FAST                      3: df
+                        452     LOAD_FAST                       3: df
+                        454     LOAD_METHOD                     14: drop
+                        476     LOAD_CONST                      14: 'Hora'
+                        478     BUILD_LIST                      1
+                        480     LOAD_CONST                      15: 1
+                        482     LOAD_CONST                      9: True
+                        484     KW_NAMES                        16: ('axis', 'inplace')
+                        486     PRECALL                         3
+                        490     CALL                            3
+                        500     POP_TOP                         
+                        502     LOAD_FAST                       3: df
+                        504     LOAD_ATTR                       16: columns
+                        514     GET_ITER                        
+                        516     FOR_ITER                        51 (to 620)
+                        518     STORE_FAST                      6: column_name
+                        520     LOAD_CONST                      17: 'fecha'
+                        522     LOAD_FAST                       6: column_name
+                        524     LOAD_METHOD                     17: lower
+                        546     PRECALL                         0
+                        550     CALL                            0
+                        560     CONTAINS_OP                     0 (in)
+                        562     POP_JUMP_FORWARD_IF_FALSE       27 (to 618)
+                        564     LOAD_DEREF                      0: self
+                        566     LOAD_ATTR                       4: variables
+                        576     LOAD_METHOD                     18: global_date_format_america
+                        598     LOAD_FAST                       3: df
+                        600     LOAD_FAST                       6: column_name
+                        602     PRECALL                         2
+                        606     CALL                            2
+                        616     STORE_FAST                      3: df
+                        618     JUMP_BACKWARD                   52 (to 516)
+                        620     LOAD_FAST                       3: df
+                        622     LOAD_CONST                      18: 'Fecha'
+                        624     BINARY_SUBSCR                   
+                        634     LOAD_METHOD                     19: apply
+                        656     LOAD_CLOSURE                    0: self
+                        658     BUILD_TUPLE                     1
+                        660     LOAD_CONST                      19: <CODE> <lambda>
+                        662     MAKE_FUNCTION                   8
+                        664     PRECALL                         1
+                        668     CALL                            1
+                        678     LOAD_FAST                       3: df
+                        680     LOAD_CONST                      20: 'Mes'
+                        682     STORE_SUBSCR                    
+                        686     LOAD_FAST                       3: df
+                        688     LOAD_CONST                      18: 'Fecha'
+                        690     BINARY_SUBSCR                   
+                        700     LOAD_METHOD                     19: apply
+                        722     LOAD_CLOSURE                    0: self
+                        724     BUILD_TUPLE                     1
+                        726     LOAD_CONST                      21: <CODE> <lambda>
+                        728     MAKE_FUNCTION                   8
+                        730     PRECALL                         1
+                        734     CALL                            1
+                        744     LOAD_FAST                       3: df
+                        746     LOAD_CONST                      22: 'Año'
+                        748     STORE_SUBSCR                    
+                        752     LOAD_FAST                       3: df
+                        754     LOAD_METHOD                     20: insert
+                        776     LOAD_CONST                      1: 0
+                        778     LOAD_CONST                      23: 'VP'
+                        780     LOAD_CONST                      15: 1
+                        782     LOAD_CONST                      6: False
+                        784     KW_NAMES                        24: ('allow_duplicates',)
+                        786     PRECALL                         4
+                        790     CALL                            4
+                        800     POP_TOP                         
+                        802     LOAD_CONST                      25: 'VP-'
+                        804     LOAD_FAST                       3: df
+                        806     LOAD_CONST                      26: 'Venta Perdida'
+                        808     BINARY_SUBSCR                   
+                        818     LOAD_METHOD                     21: astype
+                        840     LOAD_GLOBAL                     44: int
+                        852     PRECALL                         1
+                        856     CALL                            1
+                        866     LOAD_METHOD                     21: astype
+                        888     LOAD_GLOBAL                     46: str
+                        900     PRECALL                         1
+                        904     CALL                            1
+                        914     BINARY_OP                       0 (+)
+                        918     STORE_FAST                      7: col_venta_perdida_concat
+                        920     LOAD_FAST                       7: col_venta_perdida_concat
+                        922     LOAD_FAST                       3: df
+                        924     LOAD_CONST                      26: 'Venta Perdida'
+                        926     STORE_SUBSCR                    
+                        930     LOAD_FAST                       3: df
+                        932     LOAD_METHOD                     20: insert
+                        954     LOAD_CONST                      27: 11
+                        956     LOAD_CONST                      28: 'Departamento'
+                        958     LOAD_CONST                      7: 'Refacciones'
+                        960     LOAD_CONST                      6: False
+                        962     KW_NAMES                        29: ('loc', 'column', 'value', 'allow_duplicates')
+                        964     PRECALL                         4
+                        968     CALL                            4
+                        978     POP_TOP                         
+                        980     LOAD_FAST                       3: df
+                        982     LOAD_ATTR                       16: columns
+                        992     GET_ITER                        
+                        994     FOR_ITER                        51 (to 1098)
+                        996     STORE_FAST                      6: column_name
+                        998     LOAD_CONST                      17: 'fecha'
+                        1000    LOAD_FAST                       6: column_name
+                        1002    LOAD_METHOD                     17: lower
+                        1024    PRECALL                         0
+                        1028    CALL                            0
+                        1038    CONTAINS_OP                     0 (in)
+                        1040    POP_JUMP_FORWARD_IF_FALSE       27 (to 1096)
+                        1042    LOAD_DEREF                      0: self
+                        1044    LOAD_ATTR                       4: variables
+                        1054    LOAD_METHOD                     24: global_date_format_dmy_mexican
+                        1076    LOAD_FAST                       3: df
+                        1078    LOAD_FAST                       6: column_name
+                        1080    PRECALL                         2
+                        1084    CALL                            2
+                        1094    STORE_FAST                      3: df
+                        1096    JUMP_BACKWARD                   52 (to 994)
+                        1098    LOAD_FAST                       3: df
+                        1100    LOAD_METHOD                     25: select_dtypes
+                        1122    LOAD_GLOBAL                     52: bool
+                        1134    KW_NAMES                        30: ('include',)
+                        1136    PRECALL                         1
+                        1140    CALL                            1
+                        1150    LOAD_ATTR                       16: columns
+                        1160    LOAD_METHOD                     27: tolist
+                        1182    PRECALL                         0
+                        1186    CALL                            0
+                        1196    STORE_FAST                      8: columnas_bol
+                        1198    LOAD_FAST                       3: df
+                        1200    LOAD_FAST                       8: columnas_bol
+                        1202    BINARY_SUBSCR                   
+                        1212    LOAD_METHOD                     21: astype
+                        1234    LOAD_GLOBAL                     46: str
+                        1246    PRECALL                         1
+                        1250    CALL                            1
+                        1260    LOAD_FAST                       3: df
+                        1262    LOAD_FAST                       8: columnas_bol
+                        1264    STORE_SUBSCR                    
+                        1268    LOAD_FAST                       3: df
+                        1270    LOAD_CONST                      6: False
+                        1272    BUILD_TUPLE                     2
+                        1274    RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: comprobar_documento
+                    Qualified Name: VentasPerdidas.comprobar_documento
+                    Arg Count: 2
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 5
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'os'
+                        'path'
+                        'join'
+                        'ruta_base'
+                        'exists'
+                        'print'
+                        'proceso'
+                        'empty'
+                        'iloc'
+                        'df_final'
+                        'pd'
+                        'concat'
+                    [Locals+Names]
+                        'self'
+                        'documento'
+                        'ruta_completa'
+                        'df'
+                        'es_fila_en_cero'
+                        'sucursal'
+                    [Constants]
+                        None
+                        'El documento '
+                        ' no existe'
+                        'Sucursal'
+                        0
+                        'VP'
+                        True
+                        (
+                            'ignore_index'
+                        )
+                        'Documento procesado y agregado: '
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_GLOBAL                     0: os
+                        14      LOAD_ATTR                       1: path
+                        24      LOAD_METHOD                     2: join
+                        46      LOAD_FAST                       0: self
+                        48      LOAD_ATTR                       3: ruta_base
+                        58      LOAD_FAST                       1: documento
+                        60      PRECALL                         2
+                        64      CALL                            2
+                        74      STORE_FAST                      2: ruta_completa
+                        76      LOAD_GLOBAL                     0: os
+                        88      LOAD_ATTR                       1: path
+                        98      LOAD_METHOD                     4: exists
+                        120     LOAD_FAST                       2: ruta_completa
+                        122     PRECALL                         1
+                        126     CALL                            1
+                        136     POP_JUMP_FORWARD_IF_TRUE        21 (to 180)
+                        138     LOAD_GLOBAL                     11: NULL + print
+                        150     LOAD_CONST                      1: 'El documento '
+                        152     LOAD_FAST                       1: documento
+                        154     FORMAT_VALUE                    0 (FVC_NONE)
+                        156     LOAD_CONST                      2: ' no existe'
+                        158     BUILD_STRING                    3
+                        160     PRECALL                         1
+                        164     CALL                            1
+                        174     POP_TOP                         
+                        176     LOAD_CONST                      0: None
+                        178     RETURN_VALUE                    
+                        180     LOAD_FAST                       0: self
+                        182     LOAD_METHOD                     6: proceso
+                        204     LOAD_FAST                       1: documento
+                        206     PRECALL                         1
+                        210     CALL                            1
+                        220     UNPACK_SEQUENCE                 2
+                        224     STORE_FAST                      3: df
+                        226     STORE_FAST                      4: es_fila_en_cero
+                        228     LOAD_FAST                       3: df
+                        230     POP_JUMP_FORWARD_IF_NONE        7 (to 246)
+                        232     LOAD_FAST                       3: df
+                        234     LOAD_ATTR                       7: empty
+                        244     POP_JUMP_FORWARD_IF_FALSE       2 (to 250)
+                        246     LOAD_CONST                      0: None
+                        248     RETURN_VALUE                    
+                        250     LOAD_FAST                       3: df
+                        252     LOAD_CONST                      3: 'Sucursal'
+                        254     BINARY_SUBSCR                   
+                        264     LOAD_ATTR                       8: iloc
+                        274     LOAD_CONST                      4: 0
+                        276     BINARY_SUBSCR                   
+                        286     STORE_FAST                      5: sucursal
+                        288     LOAD_FAST                       0: self
+                        290     LOAD_ATTR                       9: df_final
+                        300     POP_JUMP_FORWARD_IF_NONE        52 (to 406)
+                        302     LOAD_FAST                       0: self
+                        304     LOAD_ATTR                       9: df_final
+                        314     LOAD_FAST                       0: self
+                        316     LOAD_ATTR                       9: df_final
+                        326     LOAD_CONST                      3: 'Sucursal'
+                        328     BINARY_SUBSCR                   
+                        338     LOAD_FAST                       5: sucursal
+                        340     COMPARE_OP                      2 (==)
+                        346     LOAD_FAST                       0: self
+                        348     LOAD_ATTR                       9: df_final
+                        358     LOAD_CONST                      5: 'VP'
+                        360     BINARY_SUBSCR                   
+                        370     LOAD_CONST                      4: 0
+                        372     COMPARE_OP                      2 (==)
+                        378     BINARY_OP                       1 (&)
+                        382     UNARY_INVERT                    
+                        384     BINARY_SUBSCR                   
+                        394     LOAD_FAST                       0: self
+                        396     STORE_ATTR                      9: df_final
+                        406     LOAD_GLOBAL                     21: NULL + pd
+                        418     LOAD_ATTR                       11: concat
+                        428     LOAD_FAST                       0: self
+                        430     LOAD_ATTR                       9: df_final
+                        440     LOAD_FAST                       3: df
+                        442     BUILD_LIST                      2
+                        444     LOAD_CONST                      6: True
+                        446     KW_NAMES                        7: ('ignore_index',)
+                        448     PRECALL                         2
+                        452     CALL                            2
+                        462     LOAD_FAST                       0: self
+                        464     STORE_ATTR                      9: df_final
+                        474     LOAD_GLOBAL                     11: NULL + print
+                        486     LOAD_CONST                      8: 'Documento procesado y agregado: '
+                        488     LOAD_FAST                       1: documento
+                        490     FORMAT_VALUE                    0 (FVC_NONE)
+                        492     BUILD_STRING                    2
+                        494     PRECALL                         1
+                        498     CALL                            1
+                        508     POP_TOP                         
+                        510     LOAD_CONST                      0: None
+                        512     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: comprobar_existencia_ventasperdidas
+                    Qualified Name: VentasPerdidas.comprobar_existencia_ventasperdidas
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 5
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'os'
+                        'listdir'
+                        'variables'
+                        'ruta_exitosos_kwrb'
+                        'path'
+                        'join'
+                        'ruta_ventasperdidas'
+                        'exists'
+                        'pd'
+                        'read_excel'
+                        'print'
+                        'documentos_ventasperdidas_sucursal'
+                        'creacion_filas_en_cero'
+                        'append'
+                        'concat'
+                    [Locals+Names]
+                        'self'
+                        'archivo'
+                        'df_filas_cero'
+                        'item'
+                        'sucursal'
+                        'fila'
+                    [Constants]
+                        None
+                        'ventasperdidas'
+                        'Archivo encontrado y abierto'
+                        'sucursal'
+                        False
+                        (
+                            'documento_con_contenido'
+                            'sucursal'
+                        )
+                        True
+                        (
+                            'ignore_index'
+                        )
+                        'Se crearon filas en cero para todas las sucursales'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_CONST                      0: None
+                        4       LOAD_FAST                       0: self
+                        6       STORE_ATTR                      0: df_final
+                        16      LOAD_GLOBAL                     3: NULL + os
+                        28      LOAD_ATTR                       2: listdir
+                        38      LOAD_FAST                       0: self
+                        40      LOAD_ATTR                       3: variables
+                        50      LOAD_ATTR                       4: ruta_exitosos_kwrb
+                        60      PRECALL                         1
+                        64      CALL                            1
+                        74      GET_ITER                        
+                        76      FOR_ITER                        53 (to 184)
+                        78      STORE_FAST                      1: archivo
+                        80      LOAD_CONST                      1: 'ventasperdidas'
+                        82      LOAD_FAST                       1: archivo
+                        84      CONTAINS_OP                     0 (in)
+                        86      POP_JUMP_FORWARD_IF_FALSE       47 (to 182)
+                        88      LOAD_GLOBAL                     2: os
+                        100     LOAD_ATTR                       5: path
+                        110     LOAD_METHOD                     6: join
+                        132     LOAD_FAST                       0: self
+                        134     LOAD_ATTR                       3: variables
+                        144     LOAD_ATTR                       4: ruta_exitosos_kwrb
+                        154     LOAD_FAST                       1: archivo
+                        156     PRECALL                         2
+                        160     CALL                            2
+                        170     LOAD_FAST                       0: self
+                        172     STORE_ATTR                      7: ruta_ventasperdidas
+                        182     JUMP_BACKWARD                   54 (to 76)
+                        184     LOAD_FAST                       0: self
+                        186     LOAD_ATTR                       7: ruta_ventasperdidas
+                        196     POP_JUMP_FORWARD_IF_FALSE       82 (to 362)
+                        198     LOAD_GLOBAL                     2: os
+                        210     LOAD_ATTR                       5: path
+                        220     LOAD_METHOD                     8: exists
+                        242     LOAD_FAST                       0: self
+                        244     LOAD_ATTR                       7: ruta_ventasperdidas
+                        254     PRECALL                         1
+                        258     CALL                            1
+                        268     POP_JUMP_FORWARD_IF_FALSE       46 (to 362)
+                        270     LOAD_GLOBAL                     19: NULL + pd
+                        282     LOAD_ATTR                       10: read_excel
+                        292     LOAD_FAST                       0: self
+                        294     LOAD_ATTR                       7: ruta_ventasperdidas
+                        304     PRECALL                         1
+                        308     CALL                            1
+                        318     LOAD_FAST                       0: self
+                        320     STORE_ATTR                      0: df_final
+                        330     LOAD_GLOBAL                     23: NULL + print
+                        342     LOAD_CONST                      2: 'Archivo encontrado y abierto'
+                        344     PRECALL                         1
+                        348     CALL                            1
+                        358     POP_TOP                         
+                        360     JUMP_FORWARD                    91 (to 544)
+                        362     BUILD_LIST                      0
+                        364     STORE_FAST                      2: df_filas_cero
+                        366     LOAD_FAST                       0: self
+                        368     LOAD_ATTR                       12: documentos_ventasperdidas_sucursal
+                        378     GET_ITER                        
+                        380     FOR_ITER                        54 (to 490)
+                        382     STORE_FAST                      3: item
+                        384     LOAD_FAST                       3: item
+                        386     LOAD_CONST                      3: 'sucursal'
+                        388     BINARY_SUBSCR                   
+                        398     STORE_FAST                      4: sucursal
+                        400     LOAD_FAST                       0: self
+                        402     LOAD_METHOD                     13: creacion_filas_en_cero
+                        424     LOAD_CONST                      4: False
+                        426     LOAD_FAST                       4: sucursal
+                        428     KW_NAMES                        5: ('documento_con_contenido', 'sucursal')
+                        430     PRECALL                         2
+                        434     CALL                            2
+                        444     STORE_FAST                      5: fila
+                        446     LOAD_FAST                       2: df_filas_cero
+                        448     LOAD_METHOD                     14: append
+                        470     LOAD_FAST                       5: fila
+                        472     PRECALL                         1
+                        476     CALL                            1
+                        486     POP_TOP                         
+                        488     JUMP_BACKWARD                   55 (to 380)
+                        490     LOAD_GLOBAL                     19: NULL + pd
+                        502     LOAD_ATTR                       15: concat
+                        512     LOAD_FAST                       2: df_filas_cero
+                        514     LOAD_CONST                      6: True
+                        516     KW_NAMES                        7: ('ignore_index',)
+                        518     PRECALL                         2
+                        522     CALL                            2
+                        532     LOAD_FAST                       0: self
+                        534     STORE_ATTR                      0: df_final
+                        544     LOAD_GLOBAL                     23: NULL + print
+                        556     LOAD_CONST                      8: 'Se crearon filas en cero para todas las sucursales'
+                        558     PRECALL                         1
+                        562     CALL                            1
+                        572     POP_TOP                         
+                        574     LOAD_CONST                      0: None
+                        576     RETURN_VALUE                    
+                    [Exception Table]
+                None
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: creacion_filas_en_cero
+                    Qualified Name: VentasPerdidas.creacion_filas_en_cero
+                    Arg Count: 4
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 5
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'append'
+                        'pd'
+                        'concat'
+                        'apply'
+                        'to_datetime'
+                        'dt'
+                        'strftime'
+                        'astype'
+                        'str'
+                        'columns'
+                        'lower'
+                        'variables'
+                        'global_date_format_dmy_mexican'
+                        'DataFrame'
+                    [Locals+Names]
+                        'self'
+                        'documento_con_contenido'
+                        'sucursal'
+                        'refacciones'
+                        'crear_fila'
+                        'dfs'
+                        'fila_refacciones'
+                        'fila_dataframe'
+                        'hora'
+                        'column_name'
+                    [Constants]
+                        None
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                            Object Name: crear_fila
+                            Qualified Name: VentasPerdidas.creacion_filas_en_cero.<locals>.crear_fila
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 12
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'Variables'
+                                'date_movement_config_document'
+                                'pd'
+                                'DataFrame'
+                            [Locals+Names]
+                                'departamento'
+                                'fecha'
+                                'sucursal'
+                            [Constants]
+                                None
+                                'VP'
+                                0
+                                'Venta Perdida'
+                                '-'
+                                'Id. Cliente'
+                                'Nombre Cliente'
+                                'Núm. Artículo'
+                                'Artículo'
+                                'Motivo'
+                                'NO EXIST EN SUCURSAL (MOVTO)'
+                                'Cantidad'
+                                'Fecha'
+                                'Hora'
+                                'Comentario'
+                                'Usuario'
+                                'Departamento'
+                                'Sucursal'
+                                'Programa'
+                                'Ventas Perdidas'
+                                'Tipo de Inventario'
+                                'Refacciones'
+                                'Precio'
+                                'E'
+                                'Sin Eventos'
+                                (
+                                    'Clasificación'
+                                    'Desc. Clasificación'
+                                    'Costo'
+                                    'Total'
+                                    'Id. Competidor'
+                                    'Competidor'
+                                    'Precio Competidor'
+                                    'Moneda Competidor'
+                                )
+                            [Disassembly]
+                                0       COPY_FREE_VARS                  1
+                                2       RESUME                          0
+                                4       LOAD_GLOBAL                     1: NULL + Variables
+                                16      PRECALL                         0
+                                20      CALL                            0
+                                30      LOAD_METHOD                     1: date_movement_config_document
+                                52      PRECALL                         0
+                                56      CALL                            0
+                                66      STORE_FAST                      1: fecha
+                                68      LOAD_GLOBAL                     5: NULL + pd
+                                80      LOAD_ATTR                       3: DataFrame
+                                90      BUILD_MAP                       0
+                                92      LOAD_CONST                      1: 'VP'
+                                94      LOAD_CONST                      2: 0
+                                96      BUILD_LIST                      1
+                                98      MAP_ADD                         1
+                                100     LOAD_CONST                      3: 'Venta Perdida'
+                                102     LOAD_CONST                      4: '-'
+                                104     BUILD_LIST                      1
+                                106     MAP_ADD                         1
+                                108     LOAD_CONST                      5: 'Id. Cliente'
+                                110     LOAD_CONST                      2: 0
+                                112     BUILD_LIST                      1
+                                114     MAP_ADD                         1
+                                116     LOAD_CONST                      6: 'Nombre Cliente'
+                                118     LOAD_CONST                      4: '-'
+                                120     BUILD_LIST                      1
+                                122     MAP_ADD                         1
+                                124     LOAD_CONST                      7: 'Núm. Artículo'
+                                126     LOAD_CONST                      4: '-'
+                                128     BUILD_LIST                      1
+                                130     MAP_ADD                         1
+                                132     LOAD_CONST                      8: 'Artículo'
+                                134     LOAD_CONST                      4: '-'
+                                136     BUILD_LIST                      1
+                                138     MAP_ADD                         1
+                                140     LOAD_CONST                      9: 'Motivo'
+                                142     LOAD_CONST                      10: 'NO EXIST EN SUCURSAL (MOVTO)'
+                                144     BUILD_LIST                      1
+                                146     MAP_ADD                         1
+                                148     LOAD_CONST                      11: 'Cantidad'
+                                150     LOAD_CONST                      2: 0
+                                152     BUILD_LIST                      1
+                                154     MAP_ADD                         1
+                                156     LOAD_CONST                      12: 'Fecha'
+                                158     LOAD_FAST                       1: fecha
+                                160     BUILD_LIST                      1
+                                162     MAP_ADD                         1
+                                164     LOAD_CONST                      13: 'Hora'
+                                166     LOAD_FAST                       1: fecha
+                                168     BUILD_LIST                      1
+                                170     MAP_ADD                         1
+                                172     LOAD_CONST                      14: 'Comentario'
+                                174     LOAD_CONST                      4: '-'
+                                176     BUILD_LIST                      1
+                                178     MAP_ADD                         1
+                                180     LOAD_CONST                      15: 'Usuario'
+                                182     LOAD_CONST                      4: '-'
+                                184     BUILD_LIST                      1
+                                186     MAP_ADD                         1
+                                188     LOAD_CONST                      16: 'Departamento'
+                                190     LOAD_FAST                       0: departamento
+                                192     BUILD_LIST                      1
+                                194     MAP_ADD                         1
+                                196     LOAD_CONST                      17: 'Sucursal'
+                                198     LOAD_DEREF                      2: sucursal
+                                200     BUILD_LIST                      1
+                                202     MAP_ADD                         1
+                                204     LOAD_CONST                      18: 'Programa'
+                                206     LOAD_CONST                      19: 'Ventas Perdidas'
+                                208     BUILD_LIST                      1
+                                210     MAP_ADD                         1
+                                212     LOAD_CONST                      20: 'Tipo de Inventario'
+                                214     LOAD_CONST                      21: 'Refacciones'
+                                216     BUILD_LIST                      1
+                                218     MAP_ADD                         1
+                                220     LOAD_CONST                      22: 'Precio'
+                                222     LOAD_CONST                      2: 0
+                                224     BUILD_LIST                      1
+                                226     MAP_ADD                         1
+                                228     LOAD_CONST                      23: 'E'
+                                230     BUILD_LIST                      1
+                                232     LOAD_CONST                      24: 'Sin Eventos'
+                                234     BUILD_LIST                      1
+                                236     LOAD_CONST                      2: 0
+                                238     BUILD_LIST                      1
+                                240     LOAD_CONST                      2: 0
+                                242     BUILD_LIST                      1
+                                244     LOAD_CONST                      2: 0
+                                246     BUILD_LIST                      1
+                                248     LOAD_CONST                      4: '-'
+                                250     BUILD_LIST                      1
+                                252     LOAD_CONST                      2: 0
+                                254     BUILD_LIST                      1
+                                256     LOAD_CONST                      4: '-'
+                                258     BUILD_LIST                      1
+                                260     LOAD_CONST                      25: ('Clasificación', 'Desc. Clasificación', 'Costo', 'Total', 'Id. Competidor', 'Competidor', 'Precio Competidor', 'Moneda Competidor')
+                                262     BUILD_CONST_KEY_MAP             8
+                                264     DICT_UPDATE                     1
+                                266     PRECALL                         1
+                                270     CALL                            1
+                                280     RETURN_VALUE                    
+                            [Exception Table]
+                        'Refacciones'
+                        True
+                        (
+                            'ignore_index'
+                        )
+                        'Fecha'
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                            Object Name: <lambda>
+                            Qualified Name: VentasPerdidas.creacion_filas_en_cero.<locals>.<lambda>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 3
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'variables'
+                                'nombre_mes_completo_base_columna'
+                            [Locals+Names]
+                                'x'
+                                'self'
+                            [Constants]
+                                None
+                            [Disassembly]
+                                0       COPY_FREE_VARS                  1
+                                2       RESUME                          0
+                                4       LOAD_DEREF                      1: self
+                                6       LOAD_ATTR                       0: variables
+                                16      LOAD_METHOD                     1: nombre_mes_completo_base_columna
+                                38      LOAD_FAST                       0: x
+                                40      PRECALL                         1
+                                44      CALL                            1
+                                54      RETURN_VALUE                    
+                            [Exception Table]
+                        'Mes'
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                            Object Name: <lambda>
+                            Qualified Name: VentasPerdidas.creacion_filas_en_cero.<locals>.<lambda>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 3
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'variables'
+                                'nombre_a\xc3\xb1o_completo_base_columna'
+                            [Locals+Names]
+                                'x'
+                                'self'
+                            [Constants]
+                                None
+                            [Disassembly]
+                                0       COPY_FREE_VARS                  1
+                                2       RESUME                          0
+                                4       LOAD_DEREF                      1: self
+                                6       LOAD_ATTR                       0: variables
+                                16      LOAD_METHOD                     1: nombre_año_completo_base_columna
+                                38      LOAD_FAST                       0: x
+                                40      PRECALL                         1
+                                44      CALL                            1
+                                54      RETURN_VALUE                    
+                            [Exception Table]
+                        'Año'
+                        'Hora'
+                        '%I:%M:%S %p'
+                        'fecha'
+                    [Disassembly]
+                        0       MAKE_CELL                       0: self
+                        2       MAKE_CELL                       2: sucursal
+                        4       RESUME                          0
+                        6       LOAD_CLOSURE                    2: sucursal
+                        8       BUILD_TUPLE                     1
+                        10      LOAD_CONST                      1: <CODE> crear_fila
+                        12      MAKE_FUNCTION                   8
+                        14      STORE_FAST                      4: crear_fila
+                        16      BUILD_LIST                      0
+                        18      STORE_FAST                      5: dfs
+                        20      PUSH_NULL                       
+                        22      LOAD_FAST                       4: crear_fila
+                        24      LOAD_CONST                      2: 'Refacciones'
+                        26      PRECALL                         1
+                        30      CALL                            1
+                        40      STORE_FAST                      6: fila_refacciones
+                        42      LOAD_FAST                       5: dfs
+                        44      LOAD_METHOD                     0: append
+                        66      LOAD_FAST                       6: fila_refacciones
+                        68      PRECALL                         1
+                        72      CALL                            1
+                        82      POP_TOP                         
+                        84      LOAD_FAST                       5: dfs
+                        86      POP_JUMP_FORWARD_IF_FALSE       228 (to 544)
+                        88      LOAD_GLOBAL                     3: NULL + pd
+                        100     LOAD_ATTR                       2: concat
+                        110     LOAD_FAST                       5: dfs
+                        112     LOAD_CONST                      3: True
+                        114     KW_NAMES                        4: ('ignore_index',)
+                        116     PRECALL                         2
+                        120     CALL                            2
+                        130     STORE_FAST                      7: fila_dataframe
+                        132     LOAD_FAST                       7: fila_dataframe
+                        134     LOAD_CONST                      5: 'Fecha'
+                        136     BINARY_SUBSCR                   
+                        146     LOAD_METHOD                     3: apply
+                        168     LOAD_CLOSURE                    0: self
+                        170     BUILD_TUPLE                     1
+                        172     LOAD_CONST                      6: <CODE> <lambda>
+                        174     MAKE_FUNCTION                   8
+                        176     PRECALL                         1
+                        180     CALL                            1
+                        190     LOAD_FAST                       7: fila_dataframe
+                        192     LOAD_CONST                      7: 'Mes'
+                        194     STORE_SUBSCR                    
+                        198     LOAD_FAST                       7: fila_dataframe
+                        200     LOAD_CONST                      5: 'Fecha'
+                        202     BINARY_SUBSCR                   
+                        212     LOAD_METHOD                     3: apply
+                        234     LOAD_CLOSURE                    0: self
+                        236     BUILD_TUPLE                     1
+                        238     LOAD_CONST                      8: <CODE> <lambda>
+                        240     MAKE_FUNCTION                   8
+                        242     PRECALL                         1
+                        246     CALL                            1
+                        256     LOAD_FAST                       7: fila_dataframe
+                        258     LOAD_CONST                      9: 'Año'
+                        260     STORE_SUBSCR                    
+                        264     LOAD_GLOBAL                     3: NULL + pd
+                        276     LOAD_ATTR                       4: to_datetime
+                        286     LOAD_FAST                       7: fila_dataframe
+                        288     LOAD_CONST                      10: 'Hora'
+                        290     BINARY_SUBSCR                   
+                        300     PRECALL                         1
+                        304     CALL                            1
+                        314     STORE_FAST                      8: hora
+                        316     LOAD_FAST                       8: hora
+                        318     LOAD_ATTR                       5: dt
+                        328     LOAD_METHOD                     6: strftime
+                        350     LOAD_CONST                      11: '%I:%M:%S %p'
+                        352     PRECALL                         1
+                        356     CALL                            1
+                        366     LOAD_METHOD                     7: astype
+                        388     LOAD_GLOBAL                     16: str
+                        400     PRECALL                         1
+                        404     CALL                            1
+                        414     LOAD_FAST                       7: fila_dataframe
+                        416     LOAD_CONST                      10: 'Hora'
+                        418     STORE_SUBSCR                    
+                        422     LOAD_FAST                       7: fila_dataframe
+                        424     LOAD_ATTR                       9: columns
+                        434     GET_ITER                        
+                        436     FOR_ITER                        51 (to 540)
+                        438     STORE_FAST                      9: column_name
+                        440     LOAD_CONST                      12: 'fecha'
+                        442     LOAD_FAST                       9: column_name
+                        444     LOAD_METHOD                     10: lower
+                        466     PRECALL                         0
+                        470     CALL                            0
+                        480     CONTAINS_OP                     0 (in)
+                        482     POP_JUMP_FORWARD_IF_FALSE       27 (to 538)
+                        484     LOAD_DEREF                      0: self
+                        486     LOAD_ATTR                       11: variables
+                        496     LOAD_METHOD                     12: global_date_format_dmy_mexican
+                        518     LOAD_FAST                       7: fila_dataframe
+                        520     LOAD_FAST                       9: column_name
+                        522     PRECALL                         2
+                        526     CALL                            2
+                        536     STORE_FAST                      7: fila_dataframe
+                        538     JUMP_BACKWARD                   52 (to 436)
+                        540     LOAD_FAST                       7: fila_dataframe
+                        542     RETURN_VALUE                    
+                        544     LOAD_GLOBAL                     3: NULL + pd
+                        556     LOAD_ATTR                       13: DataFrame
+                        566     PRECALL                         0
+                        570     CALL                            0
+                        580     RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\VentasPerdidas.py
+                    Object Name: guardar_todo
+                    Qualified Name: VentasPerdidas.guardar_todo
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 5
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'df_final'
+                        'empty'
+                        'variables'
+                        'guardar_xls'
+                        'concesionario'
+                        'print'
+                    [Locals+Names]
+                        'self'
+                    [Constants]
+                        None
+                        'ventasperdidas'
+                        'Archivo final de ventas perdidas guardado correctamente.'
+                        'No hay datos para guardar.'
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_FAST                       0: self
+                        4       LOAD_ATTR                       0: df_final
+                        14      LOAD_ATTR                       1: empty
+                        24      POP_JUMP_FORWARD_IF_TRUE        55 (to 136)
+                        26      LOAD_FAST                       0: self
+                        28      LOAD_ATTR                       2: variables
+                        38      LOAD_METHOD                     3: guardar_xls
+                        60      LOAD_CONST                      1: 'ventasperdidas'
+                        62      LOAD_FAST                       0: self
+                        64      LOAD_ATTR                       0: df_final
+                        74      LOAD_FAST                       0: self
+                        76      LOAD_ATTR                       4: concesionario
+                        86      PRECALL                         3
+                        90      CALL                            3
+                        100     POP_TOP                         
+                        102     LOAD_GLOBAL                     11: NULL + print
+                        114     LOAD_CONST                      2: 'Archivo final de ventas perdidas guardado correctamente.'
+                        116     PRECALL                         1
+                        120     CALL                            1
+                        130     POP_TOP                         
+                        132     LOAD_CONST                      0: None
+                        134     RETURN_VALUE                    
+                        136     LOAD_GLOBAL                     11: NULL + print
+                        148     LOAD_CONST                      3: 'No hay datos para guardar.'
+                        150     PRECALL                         1
+                        154     CALL                            1
+                        164     POP_TOP                         
+                        166     LOAD_CONST                      0: None
+                        168     RETURN_VALUE                    
+                    [Exception Table]
+                (
+                    None
+                )
+            [Disassembly]
+                0       RESUME                          0
+                2       LOAD_NAME                       0: __name__
+                4       STORE_NAME                      1: __module__
+                6       LOAD_CONST                      0: 'VentasPerdidas'
+                8       STORE_NAME                      2: __qualname__
+                10      LOAD_CONST                      1: <CODE> __init__
+                12      MAKE_FUNCTION                   0
+                14      STORE_NAME                      3: __init__
+                16      LOAD_CONST                      2: <CODE> venta_perdida_nuevo_laredo_matriz
+                18      MAKE_FUNCTION                   0
+                20      STORE_NAME                      4: venta_perdida_nuevo_laredo_matriz
+                22      LOAD_CONST                      3: <CODE> venta_perdida_reynosa
+                24      MAKE_FUNCTION                   0
+                26      STORE_NAME                      5: venta_perdida_reynosa
+                28      LOAD_CONST                      4: <CODE> venta_perdida_matamoros
+                30      MAKE_FUNCTION                   0
+                32      STORE_NAME                      6: venta_perdida_matamoros
+                34      LOAD_CONST                      5: <CODE> venta_perdida_piedras_negras
+                36      MAKE_FUNCTION                   0
+                38      STORE_NAME                      7: venta_perdida_piedras_negras
+                40      LOAD_CONST                      6: <CODE> venta_perdida_nuevo_laredo_aeropuerto
+                42      MAKE_FUNCTION                   0
+                44      STORE_NAME                      8: venta_perdida_nuevo_laredo_aeropuerto
+                46      LOAD_CONST                      7: <CODE> venta_perdida_poza_rica
+                48      MAKE_FUNCTION                   0
+                50      STORE_NAME                      9: venta_perdida_poza_rica
+                52      LOAD_CONST                      8: <CODE> venta_perdida_valle_hermoso
+                54      MAKE_FUNCTION                   0
+                56      STORE_NAME                      10: venta_perdida_valle_hermoso
+                58      LOAD_CONST                      9: <CODE> venta_perdida_trp_nava
+                60      MAKE_FUNCTION                   0
+                62      STORE_NAME                      11: venta_perdida_trp_nava
+                64      LOAD_CONST                      10: <CODE> venta_perdida_trp_reynosa
+                66      MAKE_FUNCTION                   0
+                68      STORE_NAME                      12: venta_perdida_trp_reynosa
+                70      LOAD_CONST                      11: <CODE> venta_perdida_trp_nuevo_laredo
+                72      MAKE_FUNCTION                   0
+                74      STORE_NAME                      13: venta_perdida_trp_nuevo_laredo
+                76      LOAD_CONST                      12: <CODE> venta_perdida_trp_acuña
+                78      MAKE_FUNCTION                   0
+                80      STORE_NAME                      14: venta_perdida_trp_acuña
+                82      LOAD_CONST                      13: <CODE> proceso
+                84      MAKE_FUNCTION                   0
+                86      STORE_NAME                      15: proceso
+                88      LOAD_CONST                      14: <CODE> comprobar_documento
+                90      MAKE_FUNCTION                   0
+                92      STORE_NAME                      16: comprobar_documento
+                94      LOAD_CONST                      15: <CODE> comprobar_existencia_ventasperdidas
+                96      MAKE_FUNCTION                   0
+                98      STORE_NAME                      17: comprobar_existencia_ventasperdidas
+                100     LOAD_CONST                      19: (None,)
+                102     LOAD_CONST                      17: <CODE> creacion_filas_en_cero
+                104     MAKE_FUNCTION                   1
+                106     STORE_NAME                      18: creacion_filas_en_cero
+                108     LOAD_CONST                      18: <CODE> guardar_todo
+                110     MAKE_FUNCTION                   0
+                112     STORE_NAME                      19: guardar_todo
+                114     LOAD_CONST                      16: None
+                116     RETURN_VALUE                    
+            [Exception Table]
+        'VentasPerdidas'
+    [Disassembly]
+        0       RESUME                          0
+        2       LOAD_CONST                      0: '\nDESARROLLADOR\nLUIS A. PEREZ\n'
+        4       STORE_NAME                      0: __doc__
+        6       LOAD_CONST                      1: 0
+        8       LOAD_CONST                      2: None
+        10      IMPORT_NAME                     1: traceback
+        12      STORE_NAME                      1: traceback
+        14      LOAD_CONST                      1: 0
+        16      LOAD_CONST                      2: None
+        18      IMPORT_NAME                     2: os
+        20      STORE_NAME                      2: os
+        22      LOAD_CONST                      1: 0
+        24      LOAD_CONST                      2: None
+        26      IMPORT_NAME                     3: pandas
+        28      STORE_NAME                      4: pd
+        30      LOAD_CONST                      3: 3
+        32      LOAD_CONST                      4: ('Variables',)
+        34      IMPORT_NAME                     5: globalModulesShare.ContenedorVariables
+        36      IMPORT_FROM                     6: Variables
+        38      STORE_NAME                      6: Variables
+        40      POP_TOP                         
+        42      LOAD_CONST                      3: 3
+        44      LOAD_CONST                      5: ('Concesionarios',)
+        46      IMPORT_NAME                     7: globalModulesShare.ConcesionariosModel
+        48      IMPORT_FROM                     8: Concesionarios
+        50      STORE_NAME                      8: Concesionarios
+        52      POP_TOP                         
+        54      LOAD_CONST                      1: 0
+        56      LOAD_CONST                      2: None
+        58      IMPORT_NAME                     9: xlrd
+        60      STORE_NAME                      9: xlrd
+        62      LOAD_CONST                      1: 0
+        64      LOAD_CONST                      2: None
+        66      IMPORT_NAME                     10: locale
+        68      STORE_NAME                      10: locale
+        70      LOAD_CONST                      1: 0
+        72      LOAD_CONST                      6: ('sleep',)
+        74      IMPORT_NAME                     11: time
+        76      IMPORT_FROM                     12: sleep
+        78      STORE_NAME                      12: sleep
+        80      POP_TOP                         
+        82      PUSH_NULL                       
+        84      LOAD_BUILD_CLASS                
+        86      LOAD_CONST                      7: <CODE> VentasPerdidas
+        88      MAKE_FUNCTION                   0
+        90      LOAD_CONST                      8: 'VentasPerdidas'
+        92      LOAD_NAME                       6: Variables
+        94      PRECALL                         3
+        98      CALL                            3
+        108     STORE_NAME                      13: VentasPerdidas
+        110     LOAD_CONST                      2: None
+        112     RETURN_VALUE                    
+    [Exception Table]

@@ -1,0 +1,564 @@
+Reports_Logic/Rio_Bravo/Logica_Reportes/__pycache__/Contabilidad.cpython-311.pyc (Python 3.11)
+[Code]
+    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Contabilidad.py
+    Object Name: <module>
+    Qualified Name: <module>
+    Arg Count: 0
+    Pos Only Arg Count: 0
+    KW Only Arg Count: 0
+    Stack Size: 4
+    Flags: 0x00000000
+    [Names]
+        '__doc__'
+        'os'
+        'pandas'
+        'pd'
+        'globalModulesShare.ContenedorVariables'
+        'Variables'
+        'globalModulesShare.ConcesionariosModel'
+        'Concesionarios'
+        'ContabilidadAnalisis'
+    [Locals+Names]
+    [Constants]
+        '\nDESARROLLADOR\nLUIS A. PEREZ\n'
+        0
+        None
+        3
+        (
+            'Variables'
+        )
+        (
+            'Concesionarios'
+        )
+        [Code]
+            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Contabilidad.py
+            Object Name: ContabilidadAnalisis
+            Qualified Name: ContabilidadAnalisis
+            Arg Count: 0
+            Pos Only Arg Count: 0
+            KW Only Arg Count: 0
+            Stack Size: 1
+            Flags: 0x00000000
+            [Names]
+                '__name__'
+                '__module__'
+                '__qualname__'
+                '__init__'
+                'anexos_moimientos_gastos'
+            [Locals+Names]
+            [Constants]
+                'ContabilidadAnalisis'
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Contabilidad.py
+                    Object Name: __init__
+                    Qualified Name: ContabilidadAnalisis.__init__
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 2
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'Concesionarios'
+                        'concesionarioRioBravo'
+                        'concesionario'
+                        'Variables'
+                        'variables'
+                    [Locals+Names]
+                        'self'
+                    [Constants]
+                        None
+                    [Disassembly]
+                        0       RESUME                          0
+                        2       LOAD_GLOBAL                     1: NULL + Concesionarios
+                        14      PRECALL                         0
+                        18      CALL                            0
+                        28      LOAD_ATTR                       1: concesionarioRioBravo
+                        38      LOAD_FAST                       0: self
+                        40      STORE_ATTR                      2: concesionario
+                        50      LOAD_GLOBAL                     7: NULL + Variables
+                        62      PRECALL                         0
+                        66      CALL                            0
+                        76      LOAD_FAST                       0: self
+                        78      STORE_ATTR                      4: variables
+                        88      LOAD_CONST                      0: None
+                        90      RETURN_VALUE                    
+                    [Exception Table]
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Contabilidad.py
+                    Object Name: anexos_moimientos_gastos
+                    Qualified Name: ContabilidadAnalisis.anexos_moimientos_gastos
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Stack Size: 6
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'nombre_doc'
+                        'os'
+                        'path'
+                        'join'
+                        'variables'
+                        'ruta_Trabajos_kwrb'
+                        'pd'
+                        'read_excel'
+                        'fillna'
+                        'nombre_mes'
+                        'year_completo'
+                        'date_movement_config_document'
+                        'month'
+                        'read_json'
+                        'help_directory'
+                        'DataFrame'
+                        'apply'
+                        'columns'
+                        'lower'
+                        'global_date_format_dmy_mexican'
+                        'guardar_datos_dataframe'
+                        'concesionario'
+                    [Locals+Names]
+                        'self'
+                        'ruta'
+                        'data'
+                        'documento_json'
+                        'column_name'
+                        'cuentas_departamento'
+                        'cuentas_sucursal'
+                        'departamento_frame'
+                        'sucursales_frame'
+                    [Constants]
+                        None
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Contabilidad.py
+                            Object Name: cuentas_sucursal
+                            Qualified Name: ContabilidadAnalisis.anexos_moimientos_gastos.<locals>.cuentas_sucursal
+                            Arg Count: 2
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 4
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'iterrows'
+                                'Exception'
+                            [Locals+Names]
+                                'cuenta'
+                                'sucursales'
+                                'clave'
+                                '_'
+                                'fila'
+                            [Constants]
+                                None
+                                5
+                                7
+                                'numCuentaSucursal'
+                                'sucursal'
+                            [Disassembly]
+                                0       RESUME                          0
+                                2       NOP                             
+                                4       LOAD_FAST                       0: cuenta
+                                6       LOAD_CONST                      1: 5
+                                8       LOAD_CONST                      2: 7
+                                10      BUILD_SLICE                     2
+                                12      BINARY_SUBSCR                   
+                                22      STORE_FAST                      2: clave
+                                24      LOAD_FAST                       1: sucursales
+                                26      LOAD_METHOD                     0: iterrows
+                                48      PRECALL                         0
+                                52      CALL                            0
+                                62      GET_ITER                        
+                                64      FOR_ITER                        27 (to 120)
+                                66      UNPACK_SEQUENCE                 2
+                                70      STORE_FAST                      3: _
+                                72      STORE_FAST                      4: fila
+                                74      LOAD_FAST                       4: fila
+                                76      LOAD_CONST                      3: 'numCuentaSucursal'
+                                78      BINARY_SUBSCR                   
+                                88      LOAD_FAST                       2: clave
+                                90      COMPARE_OP                      2 (==)
+                                96      POP_JUMP_FORWARD_IF_FALSE       10 (to 118)
+                                98      LOAD_FAST                       4: fila
+                                100     LOAD_CONST                      4: 'sucursal'
+                                102     BINARY_SUBSCR                   
+                                112     SWAP                            2
+                                114     POP_TOP                         
+                                116     RETURN_VALUE                    
+                                118     JUMP_BACKWARD                   28 (to 64)
+                                120     JUMP_FORWARD                    16 (to 154)
+                                122     PUSH_EXC_INFO                   
+                                124     LOAD_GLOBAL                     2: Exception
+                                136     CHECK_EXC_MATCH                 
+                                138     POP_JUMP_FORWARD_IF_FALSE       3 (to 146)
+                                140     POP_TOP                         
+                                142     POP_EXCEPT                      
+                                144     JUMP_FORWARD                    4 (to 154)
+                                146     RERAISE                         0
+                                148     COPY                            3
+                                150     POP_EXCEPT                      
+                                152     RERAISE                         1
+                                154     LOAD_CONST                      0: None
+                                156     RETURN_VALUE                    
+                            [Exception Table]
+                                4 to 116 -> 122 [0] 
+                                118 to 120 -> 122 [0] 
+                                122 to 142 -> 148 [1] lasti
+                                146 to 148 -> 148 [1] lasti
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Contabilidad.py
+                            Object Name: cuentas_departamento
+                            Qualified Name: ContabilidadAnalisis.anexos_moimientos_gastos.<locals>.cuentas_departamento
+                            Arg Count: 2
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 4
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'iterrows'
+                                'Exception'
+                            [Locals+Names]
+                                'cuenta'
+                                'departamentos'
+                                'clave'
+                                '_'
+                                'fila'
+                            [Constants]
+                                None
+                                7
+                                9
+                                'numCuentaDepartamento'
+                                'departamento'
+                            [Disassembly]
+                                0       RESUME                          0
+                                2       NOP                             
+                                4       LOAD_FAST                       0: cuenta
+                                6       LOAD_CONST                      1: 7
+                                8       LOAD_CONST                      2: 9
+                                10      BUILD_SLICE                     2
+                                12      BINARY_SUBSCR                   
+                                22      STORE_FAST                      2: clave
+                                24      LOAD_FAST                       1: departamentos
+                                26      LOAD_METHOD                     0: iterrows
+                                48      PRECALL                         0
+                                52      CALL                            0
+                                62      GET_ITER                        
+                                64      FOR_ITER                        27 (to 120)
+                                66      UNPACK_SEQUENCE                 2
+                                70      STORE_FAST                      3: _
+                                72      STORE_FAST                      4: fila
+                                74      LOAD_FAST                       4: fila
+                                76      LOAD_CONST                      3: 'numCuentaDepartamento'
+                                78      BINARY_SUBSCR                   
+                                88      LOAD_FAST                       2: clave
+                                90      COMPARE_OP                      2 (==)
+                                96      POP_JUMP_FORWARD_IF_FALSE       10 (to 118)
+                                98      LOAD_FAST                       4: fila
+                                100     LOAD_CONST                      4: 'departamento'
+                                102     BINARY_SUBSCR                   
+                                112     SWAP                            2
+                                114     POP_TOP                         
+                                116     RETURN_VALUE                    
+                                118     JUMP_BACKWARD                   28 (to 64)
+                                120     JUMP_FORWARD                    16 (to 154)
+                                122     PUSH_EXC_INFO                   
+                                124     LOAD_GLOBAL                     2: Exception
+                                136     CHECK_EXC_MATCH                 
+                                138     POP_JUMP_FORWARD_IF_FALSE       3 (to 146)
+                                140     POP_TOP                         
+                                142     POP_EXCEPT                      
+                                144     JUMP_FORWARD                    4 (to 154)
+                                146     RERAISE                         0
+                                148     COPY                            3
+                                150     POP_EXCEPT                      
+                                152     RERAISE                         1
+                                154     LOAD_CONST                      0: None
+                                156     RETURN_VALUE                    
+                            [Exception Table]
+                                4 to 116 -> 122 [0] 
+                                118 to 120 -> 122 [0] 
+                                122 to 142 -> 148 [1] lasti
+                                146 to 148 -> 148 [1] lasti
+                        'AMR.xlsx'
+                        'Hoja2'
+                        (
+                            'sheet_name'
+                        )
+                        ''
+                        'Mes'
+                        'Año'
+                        'Prog'
+                        'anexos_movimientos_gastos.json'
+                        'series'
+                        (
+                            'typ'
+                        )
+                        'sucursales'
+                        'departamentos'
+                        'Cuenta'
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Contabilidad.py
+                            Object Name: <lambda>
+                            Qualified Name: ContabilidadAnalisis.anexos_moimientos_gastos.<locals>.<lambda>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 4
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                            [Locals+Names]
+                                'x'
+                                'cuentas_sucursal'
+                                'sucursales_frame'
+                            [Constants]
+                                None
+                            [Disassembly]
+                                0       COPY_FREE_VARS                  2
+                                2       RESUME                          0
+                                4       PUSH_NULL                       
+                                6       LOAD_DEREF                      1: cuentas_sucursal
+                                8       LOAD_FAST                       0: x
+                                10      LOAD_DEREF                      2: sucursales_frame
+                                12      PRECALL                         2
+                                16      CALL                            2
+                                26      RETURN_VALUE                    
+                            [Exception Table]
+                        'Sucursal'
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\Microsoft\ProccessRMPG73\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Contabilidad.py
+                            Object Name: <lambda>
+                            Qualified Name: ContabilidadAnalisis.anexos_moimientos_gastos.<locals>.<lambda>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Stack Size: 4
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                            [Locals+Names]
+                                'x'
+                                'cuentas_departamento'
+                                'departamento_frame'
+                            [Constants]
+                                None
+                            [Disassembly]
+                                0       COPY_FREE_VARS                  2
+                                2       RESUME                          0
+                                4       PUSH_NULL                       
+                                6       LOAD_DEREF                      1: cuentas_departamento
+                                8       LOAD_FAST                       0: x
+                                10      LOAD_DEREF                      2: departamento_frame
+                                12      PRECALL                         2
+                                16      CALL                            2
+                                26      RETURN_VALUE                    
+                            [Exception Table]
+                        'Departamento'
+                        'fecha'
+                    [Disassembly]
+                        0       MAKE_CELL                       5: cuentas_departamento
+                        2       MAKE_CELL                       6: cuentas_sucursal
+                        4       MAKE_CELL                       7: departamento_frame
+                        6       MAKE_CELL                       8: sucursales_frame
+                        8       RESUME                          0
+                        10      LOAD_CONST                      1: <CODE> cuentas_sucursal
+                        12      MAKE_FUNCTION                   0
+                        14      STORE_DEREF                     6: cuentas_sucursal
+                        16      LOAD_CONST                      2: <CODE> cuentas_departamento
+                        18      MAKE_FUNCTION                   0
+                        20      STORE_DEREF                     5: cuentas_departamento
+                        22      LOAD_CONST                      3: 'AMR.xlsx'
+                        24      LOAD_FAST                       0: self
+                        26      STORE_ATTR                      0: nombre_doc
+                        36      LOAD_GLOBAL                     2: os
+                        48      LOAD_ATTR                       2: path
+                        58      LOAD_METHOD                     3: join
+                        80      LOAD_FAST                       0: self
+                        82      LOAD_ATTR                       4: variables
+                        92      LOAD_ATTR                       5: ruta_Trabajos_kwrb
+                        102     LOAD_FAST                       0: self
+                        104     LOAD_ATTR                       0: nombre_doc
+                        114     PRECALL                         2
+                        118     CALL                            2
+                        128     STORE_FAST                      1: ruta
+                        130     LOAD_GLOBAL                     13: NULL + pd
+                        142     LOAD_ATTR                       7: read_excel
+                        152     LOAD_FAST                       1: ruta
+                        154     LOAD_CONST                      4: 'Hoja2'
+                        156     KW_NAMES                        5: ('sheet_name',)
+                        158     PRECALL                         2
+                        162     CALL                            2
+                        172     STORE_FAST                      2: data
+                        174     LOAD_FAST                       2: data
+                        176     LOAD_METHOD                     8: fillna
+                        198     LOAD_CONST                      6: ''
+                        200     PRECALL                         1
+                        204     CALL                            1
+                        214     STORE_FAST                      2: data
+                        216     LOAD_FAST                       0: self
+                        218     LOAD_ATTR                       4: variables
+                        228     LOAD_METHOD                     9: nombre_mes
+                        250     PRECALL                         0
+                        254     CALL                            0
+                        264     LOAD_FAST                       2: data
+                        266     LOAD_CONST                      7: 'Mes'
+                        268     STORE_SUBSCR                    
+                        272     LOAD_FAST                       0: self
+                        274     LOAD_ATTR                       4: variables
+                        284     LOAD_METHOD                     10: year_completo
+                        306     PRECALL                         0
+                        310     CALL                            0
+                        320     LOAD_FAST                       2: data
+                        322     LOAD_CONST                      8: 'Año'
+                        324     STORE_SUBSCR                    
+                        328     LOAD_FAST                       0: self
+                        330     LOAD_ATTR                       4: variables
+                        340     LOAD_METHOD                     11: date_movement_config_document
+                        362     PRECALL                         0
+                        366     CALL                            0
+                        376     LOAD_ATTR                       12: month
+                        386     LOAD_FAST                       2: data
+                        388     LOAD_CONST                      9: 'Prog'
+                        390     STORE_SUBSCR                    
+                        394     LOAD_GLOBAL                     13: NULL + pd
+                        406     LOAD_ATTR                       13: read_json
+                        416     LOAD_GLOBAL                     2: os
+                        428     LOAD_ATTR                       2: path
+                        438     LOAD_METHOD                     3: join
+                        460     LOAD_FAST                       0: self
+                        462     LOAD_ATTR                       4: variables
+                        472     LOAD_ATTR                       14: help_directory
+                        482     LOAD_CONST                      10: 'anexos_movimientos_gastos.json'
+                        484     PRECALL                         2
+                        488     CALL                            2
+                        498     LOAD_CONST                      11: 'series'
+                        500     KW_NAMES                        12: ('typ',)
+                        502     PRECALL                         2
+                        506     CALL                            2
+                        516     STORE_FAST                      3: documento_json
+                        518     LOAD_GLOBAL                     13: NULL + pd
+                        530     LOAD_ATTR                       15: DataFrame
+                        540     LOAD_FAST                       3: documento_json
+                        542     LOAD_CONST                      13: 'sucursales'
+                        544     BINARY_SUBSCR                   
+                        554     PRECALL                         1
+                        558     CALL                            1
+                        568     STORE_DEREF                     8: sucursales_frame
+                        570     LOAD_GLOBAL                     13: NULL + pd
+                        582     LOAD_ATTR                       15: DataFrame
+                        592     LOAD_FAST                       3: documento_json
+                        594     LOAD_CONST                      14: 'departamentos'
+                        596     BINARY_SUBSCR                   
+                        606     PRECALL                         1
+                        610     CALL                            1
+                        620     STORE_DEREF                     7: departamento_frame
+                        622     LOAD_FAST                       2: data
+                        624     LOAD_CONST                      15: 'Cuenta'
+                        626     BINARY_SUBSCR                   
+                        636     LOAD_METHOD                     16: apply
+                        658     LOAD_CLOSURE                    6: cuentas_sucursal
+                        660     LOAD_CLOSURE                    8: sucursales_frame
+                        662     BUILD_TUPLE                     2
+                        664     LOAD_CONST                      16: <CODE> <lambda>
+                        666     MAKE_FUNCTION                   8
+                        668     PRECALL                         1
+                        672     CALL                            1
+                        682     LOAD_FAST                       2: data
+                        684     LOAD_CONST                      17: 'Sucursal'
+                        686     STORE_SUBSCR                    
+                        690     LOAD_FAST                       2: data
+                        692     LOAD_CONST                      15: 'Cuenta'
+                        694     BINARY_SUBSCR                   
+                        704     LOAD_METHOD                     16: apply
+                        726     LOAD_CLOSURE                    5: cuentas_departamento
+                        728     LOAD_CLOSURE                    7: departamento_frame
+                        730     BUILD_TUPLE                     2
+                        732     LOAD_CONST                      18: <CODE> <lambda>
+                        734     MAKE_FUNCTION                   8
+                        736     PRECALL                         1
+                        740     CALL                            1
+                        750     LOAD_FAST                       2: data
+                        752     LOAD_CONST                      19: 'Departamento'
+                        754     STORE_SUBSCR                    
+                        758     LOAD_FAST                       2: data
+                        760     LOAD_ATTR                       17: columns
+                        770     GET_ITER                        
+                        772     FOR_ITER                        52 (to 878)
+                        774     STORE_FAST                      4: column_name
+                        776     LOAD_CONST                      20: 'fecha'
+                        778     LOAD_FAST                       4: column_name
+                        780     LOAD_METHOD                     18: lower
+                        802     PRECALL                         0
+                        806     CALL                            0
+                        816     CONTAINS_OP                     0 (in)
+                        818     POP_JUMP_FORWARD_IF_FALSE       28 (to 876)
+                        820     LOAD_FAST                       0: self
+                        822     LOAD_ATTR                       4: variables
+                        832     LOAD_METHOD                     19: global_date_format_dmy_mexican
+                        854     LOAD_FAST                       2: data
+                        856     LOAD_FAST                       4: column_name
+                        858     PRECALL                         2
+                        862     CALL                            2
+                        872     STORE_FAST                      2: data
+                        874     JUMP_BACKWARD                   52 (to 772)
+                        876     JUMP_BACKWARD                   53 (to 772)
+                        878     LOAD_FAST                       0: self
+                        880     LOAD_ATTR                       4: variables
+                        890     LOAD_METHOD                     20: guardar_datos_dataframe
+                        912     LOAD_FAST                       0: self
+                        914     LOAD_ATTR                       0: nombre_doc
+                        924     LOAD_FAST                       2: data
+                        926     LOAD_FAST                       0: self
+                        928     LOAD_ATTR                       21: concesionario
+                        938     PRECALL                         3
+                        942     CALL                            3
+                        952     POP_TOP                         
+                        954     LOAD_CONST                      0: None
+                        956     RETURN_VALUE                    
+                    [Exception Table]
+                None
+            [Disassembly]
+                0       RESUME                          0
+                2       LOAD_NAME                       0: __name__
+                4       STORE_NAME                      1: __module__
+                6       LOAD_CONST                      0: 'ContabilidadAnalisis'
+                8       STORE_NAME                      2: __qualname__
+                10      LOAD_CONST                      1: <CODE> __init__
+                12      MAKE_FUNCTION                   0
+                14      STORE_NAME                      3: __init__
+                16      LOAD_CONST                      2: <CODE> anexos_moimientos_gastos
+                18      MAKE_FUNCTION                   0
+                20      STORE_NAME                      4: anexos_moimientos_gastos
+                22      LOAD_CONST                      3: None
+                24      RETURN_VALUE                    
+            [Exception Table]
+        'ContabilidadAnalisis'
+    [Disassembly]
+        0       RESUME                          0
+        2       LOAD_CONST                      0: '\nDESARROLLADOR\nLUIS A. PEREZ\n'
+        4       STORE_NAME                      0: __doc__
+        6       LOAD_CONST                      1: 0
+        8       LOAD_CONST                      2: None
+        10      IMPORT_NAME                     1: os
+        12      STORE_NAME                      1: os
+        14      LOAD_CONST                      1: 0
+        16      LOAD_CONST                      2: None
+        18      IMPORT_NAME                     2: pandas
+        20      STORE_NAME                      3: pd
+        22      LOAD_CONST                      3: 3
+        24      LOAD_CONST                      4: ('Variables',)
+        26      IMPORT_NAME                     4: globalModulesShare.ContenedorVariables
+        28      IMPORT_FROM                     5: Variables
+        30      STORE_NAME                      5: Variables
+        32      POP_TOP                         
+        34      LOAD_CONST                      3: 3
+        36      LOAD_CONST                      5: ('Concesionarios',)
+        38      IMPORT_NAME                     6: globalModulesShare.ConcesionariosModel
+        40      IMPORT_FROM                     7: Concesionarios
+        42      STORE_NAME                      7: Concesionarios
+        44      POP_TOP                         
+        46      PUSH_NULL                       
+        48      LOAD_BUILD_CLASS                
+        50      LOAD_CONST                      6: <CODE> ContabilidadAnalisis
+        52      MAKE_FUNCTION                   0
+        54      LOAD_CONST                      7: 'ContabilidadAnalisis'
+        56      PRECALL                         2
+        60      CALL                            2
+        70      STORE_NAME                      8: ContabilidadAnalisis
+        72      LOAD_CONST                      2: None
+        74      RETURN_VALUE                    
+    [Exception Table]

@@ -1,0 +1,1156 @@
+Reports_Logic/Rio_Bravo/Logica_Reportes/__pycache__/Refacciones.cpython-310.pyc (Python 3.10)
+[Code]
+    File Name: c:\Users\Angel Rodriguez\OneDrive - Kenworth Del este\Documentos\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Refacciones.py
+    Object Name: <module>
+    Arg Count: 0
+    Pos Only Arg Count: 0
+    KW Only Arg Count: 0
+    Locals: 0
+    Stack Size: 4
+    Flags: 0x00000040 (CO_NOFREE)
+    [Names]
+        'os'
+        'pandas'
+        'pd'
+        'datetime'
+        'openpyxl'
+        'Workbook'
+        'openpyxl.utils.dataframe'
+        'dataframe_to_rows'
+        'globalModulesShare.ContenedorVariables'
+        'Variables'
+        'Refacciones'
+    [Var Names]
+    [Free Vars]
+    [Cell Vars]
+    [Constants]
+        0
+        None
+        (
+            '*'
+        )
+        (
+            'Workbook'
+        )
+        (
+            'dataframe_to_rows'
+        )
+        3
+        (
+            'Variables'
+        )
+        [Code]
+            File Name: c:\Users\Angel Rodriguez\OneDrive - Kenworth Del este\Documentos\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Refacciones.py
+            Object Name: Refacciones
+            Arg Count: 0
+            Pos Only Arg Count: 0
+            KW Only Arg Count: 0
+            Locals: 0
+            Stack Size: 2
+            Flags: 0x00000040 (CO_NOFREE)
+            [Names]
+                '__name__'
+                '__module__'
+                '__qualname__'
+                '__init__'
+                'Clasificacion_departamentos_refacciones'
+                'Clasificacion_departamentos_servicio'
+            [Var Names]
+            [Free Vars]
+            [Cell Vars]
+            [Constants]
+                'Refacciones'
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\OneDrive - Kenworth Del este\Documentos\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Refacciones.py
+                    Object Name: __init__
+                    Arg Count: 1
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Locals: 6
+                    Stack Size: 7
+                    Flags: 0x00000003 (CO_OPTIMIZED | CO_NEWLOCALS)
+                    [Names]
+                        'nombre_doc'
+                        'os'
+                        'path'
+                        'join'
+                        'Variables'
+                        'ruta_Trabajo'
+                        'pd'
+                        'read_excel'
+                        'replace'
+                        'drop'
+                        'columns'
+                        'copy'
+                        'select_dtypes'
+                        'columnas_fecha'
+                        'to_datetime'
+                        'dt'
+                        'strftime'
+                        'zip'
+                        'apply'
+                        'loc'
+                        'map'
+                        'str'
+                        'insert'
+                        'bool'
+                        'tolist'
+                        'astype'
+                        'basename'
+                        'comprobar_reporte_documento_rutas'
+                        'split'
+                        'to_excel'
+                        'to_csv'
+                    [Var Names]
+                        'self'
+                        'path'
+                        'df'
+                        'column_title'
+                        'column_bill_number'
+                        'columnas_bol'
+                    [Free Vars]
+                    [Cell Vars]
+                        'self'
+                    [Constants]
+                        None
+                        'RR.xlsx'
+                        'Hoja2'
+                        (
+                            'sheet_name'
+                        )
+                        ';'
+                        '-'
+                        True
+                        (
+                            'to_replace'
+                            'value'
+                            'regex'
+                        )
+                        (
+                            '% Margen'
+                            'Meta Ventas Por Vendedor'
+                            'Meta Margen Por Vendedor'
+                            'Meta Cantidad Por Vendedor'
+                            'Meta Ventas Por Sucursal'
+                            'Meta Margen Por Sucursal'
+                            'Meta Cantidad Por Sucursal'
+                            '% Comisión Por Margen'
+                            '% Comisión Por Ventas'
+                            'Comisión Por Margen'
+                            'Comisión Por Ventas'
+                            'EsBonificacion'
+                            'IdUsuario'
+                            'IdPaquete'
+                            'Paquete'
+                            'Descripción Paquete'
+                            'Cantidad Paquete'
+                            'Subtotal Paquete'
+                            'Potencial Total'
+                            'Tipo de Cambio del día'
+                            'OCCliente'
+                            '% Margen Sin Descuento'
+                        )
+                        1
+                        (
+                            'axis'
+                            'inplace'
+                        )
+                        0
+                        93
+                        'datetime64'
+                        (
+                            'include'
+                        )
+                        '%d/%m/%Y'
+                        'coerce'
+                        (
+                            'format'
+                            'errors'
+                        )
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\OneDrive - Kenworth Del este\Documentos\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Refacciones.py
+                            Object Name: <lambda>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Locals: 1
+                            Stack Size: 5
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'Clasificacion_departamentos_refacciones'
+                            [Var Names]
+                                'fila'
+                            [Free Vars]
+                                'self'
+                            [Cell Vars]
+                            [Constants]
+                                None
+                                'Sucursal'
+                                'DepartamentoDocto'
+                            [Disassembly]
+                                0       LOAD_DEREF                      0: self
+                                2       LOAD_METHOD                     0: Clasificacion_departamentos_refacciones
+                                4       LOAD_FAST                       0: fila
+                                6       LOAD_CONST                      1: 'Sucursal'
+                                8       BINARY_SUBSCR                   
+                                10      LOAD_FAST                       0: fila
+                                12      LOAD_CONST                      2: 'DepartamentoDocto'
+                                14      BINARY_SUBSCR                   
+                                16      CALL_METHOD                     2
+                                18      RETURN_VALUE                    
+                        'Refacciones.__init__.<locals>.<lambda>'
+                        (
+                            'axis'
+                        )
+                        'Departamento Venta'
+                        'Depa'
+                        [Code]
+                            File Name: c:\Users\Angel Rodriguez\OneDrive - Kenworth Del este\Documentos\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Refacciones.py
+                            Object Name: <lambda>
+                            Arg Count: 1
+                            Pos Only Arg Count: 0
+                            KW Only Arg Count: 0
+                            Locals: 1
+                            Stack Size: 7
+                            Flags: 0x00000013 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NESTED)
+                            [Names]
+                                'Clasificacion_departamentos_servicio'
+                            [Var Names]
+                                'fila'
+                            [Free Vars]
+                                'self'
+                            [Cell Vars]
+                            [Constants]
+                                None
+                                'Sucursal'
+                                'DepartamentoDocto'
+                                'Departamento Venta'
+                                'Depa'
+                            [Disassembly]
+                                0       LOAD_DEREF                      0: self
+                                2       LOAD_METHOD                     0: Clasificacion_departamentos_servicio
+                                4       LOAD_FAST                       0: fila
+                                6       LOAD_CONST                      1: 'Sucursal'
+                                8       BINARY_SUBSCR                   
+                                10      LOAD_FAST                       0: fila
+                                12      LOAD_CONST                      2: 'DepartamentoDocto'
+                                14      BINARY_SUBSCR                   
+                                16      LOAD_FAST                       0: fila
+                                18      LOAD_CONST                      3: 'Departamento Venta'
+                                20      BINARY_SUBSCR                   
+                                22      LOAD_FAST                       0: fila
+                                24      LOAD_CONST                      4: 'Depa'
+                                26      BINARY_SUBSCR                   
+                                28      CALL_METHOD                     4
+                                30      RETURN_VALUE                    
+                        'Refacc Mostrador'
+                        'Mostrador'
+                        'Area'
+                        'Refacc Servicio'
+                        'Servicio'
+                        'Número Factura'
+                        'Serie Factura'
+                        3
+                        False
+                        (
+                            'loc'
+                            'column'
+                            'value'
+                            'allow_duplicates'
+                        )
+                        '.'
+                        (
+                            'index'
+                        )
+                        'utf-8'
+                        (
+                            'encoding'
+                            'index'
+                        )
+                    [Disassembly]
+                        0       LOAD_CONST                      1: 'RR.xlsx'
+                        2       LOAD_DEREF                      0: self
+                        4       STORE_ATTR                      0: nombre_doc
+                        6       LOAD_GLOBAL                     1: os
+                        8       LOAD_ATTR                       2: path
+                        10      LOAD_METHOD                     3: join
+                        12      LOAD_GLOBAL                     4: Variables
+                        14      CALL_FUNCTION                   0
+                        16      LOAD_ATTR                       5: ruta_Trabajo
+                        18      LOAD_DEREF                      0: self
+                        20      LOAD_ATTR                       0: nombre_doc
+                        22      CALL_METHOD                     2
+                        24      STORE_FAST                      1: path
+                        26      LOAD_GLOBAL                     6: pd
+                        28      LOAD_ATTR                       7: read_excel
+                        30      LOAD_FAST                       1: path
+                        32      LOAD_CONST                      2: 'Hoja2'
+                        34      LOAD_CONST                      3: ('sheet_name',)
+                        36      CALL_FUNCTION_KW                2
+                        38      STORE_FAST                      2: df
+                        40      LOAD_FAST                       2: df
+                        42      LOAD_ATTR                       8: replace
+                        44      LOAD_CONST                      4: ';'
+                        46      LOAD_CONST                      5: '-'
+                        48      LOAD_CONST                      6: True
+                        50      LOAD_CONST                      7: ('to_replace', 'value', 'regex')
+                        52      CALL_FUNCTION_KW                3
+                        54      STORE_FAST                      2: df
+                        56      LOAD_FAST                       2: df
+                        58      LOAD_ATTR                       9: drop
+                        60      BUILD_LIST                      0
+                        62      LOAD_CONST                      8: ('% Margen', 'Meta Ventas Por Vendedor', 'Meta Margen Por Vendedor', 'Meta Cantidad Por Vendedor', 'Meta Ventas Por Sucursal', 'Meta Margen Por Sucursal', 'Meta Cantidad Por Sucursal', '% Comisión Por Margen', '% Comisión Por Ventas', 'Comisión Por Margen', 'Comisión Por Ventas', 'EsBonificacion', 'IdUsuario', 'IdPaquete', 'Paquete', 'Descripción Paquete', 'Cantidad Paquete', 'Subtotal Paquete', 'Potencial Total', 'Tipo de Cambio del día', 'OCCliente', '% Margen Sin Descuento')
+                        64      LIST_EXTEND                     1
+                        66      LOAD_CONST                      9: 1
+                        68      LOAD_CONST                      6: True
+                        70      LOAD_CONST                      10: ('axis', 'inplace')
+                        72      CALL_FUNCTION_KW                3
+                        74      POP_TOP                         
+                        76      LOAD_FAST                       2: df
+                        78      LOAD_FAST                       2: df
+                        80      LOAD_ATTR                       10: columns
+                        82      LOAD_CONST                      11: 0
+                        84      LOAD_CONST                      12: 93
+                        86      BUILD_SLICE                     2
+                        88      BINARY_SUBSCR                   
+                        90      BINARY_SUBSCR                   
+                        92      LOAD_METHOD                     11: copy
+                        94      CALL_METHOD                     0
+                        96      STORE_FAST                      2: df
+                        98      LOAD_FAST                       2: df
+                        100     LOAD_ATTR                       12: select_dtypes
+                        102     LOAD_CONST                      13: 'datetime64'
+                        104     BUILD_LIST                      1
+                        106     LOAD_CONST                      14: ('include',)
+                        108     CALL_FUNCTION_KW                1
+                        110     LOAD_ATTR                       10: columns
+                        112     LOAD_DEREF                      0: self
+                        114     STORE_ATTR                      13: columnas_fecha
+                        116     LOAD_DEREF                      0: self
+                        118     LOAD_ATTR                       13: columnas_fecha
+                        120     GET_ITER                        
+                        122     FOR_ITER                        25 (to 174)
+                        124     STORE_FAST                      3: column_title
+                        126     SETUP_FINALLY                   18 (to 164)
+                        128     LOAD_GLOBAL                     6: pd
+                        130     LOAD_ATTR                       14: to_datetime
+                        132     LOAD_FAST                       2: df
+                        134     LOAD_FAST                       3: column_title
+                        136     BINARY_SUBSCR                   
+                        138     LOAD_CONST                      15: '%d/%m/%Y'
+                        140     LOAD_CONST                      16: 'coerce'
+                        142     LOAD_CONST                      17: ('format', 'errors')
+                        144     CALL_FUNCTION_KW                3
+                        146     LOAD_ATTR                       15: dt
+                        148     LOAD_METHOD                     16: strftime
+                        150     LOAD_CONST                      15: '%d/%m/%Y'
+                        152     CALL_METHOD                     1
+                        154     LOAD_FAST                       2: df
+                        156     LOAD_FAST                       3: column_title
+                        158     STORE_SUBSCR                    
+                        160     POP_BLOCK                       
+                        162     JUMP_ABSOLUTE                   61 (to 122)
+                        164     POP_TOP                         
+                        166     POP_TOP                         
+                        168     POP_TOP                         
+                        170     POP_EXCEPT                      
+                        172     JUMP_ABSOLUTE                   61 (to 122)
+                        174     LOAD_GLOBAL                     17: zip
+                        176     LOAD_FAST                       2: df
+                        178     LOAD_ATTR                       18: apply
+                        180     LOAD_CLOSURE                    0: self
+                        182     BUILD_TUPLE                     1
+                        184     LOAD_CONST                      18: <CODE> <lambda>
+                        186     LOAD_CONST                      19: 'Refacciones.__init__.<locals>.<lambda>'
+                        188     MAKE_FUNCTION                   8
+                        190     LOAD_CONST                      9: 1
+                        192     LOAD_CONST                      20: ('axis',)
+                        194     CALL_FUNCTION_KW                2
+                        196     CALL_FUNCTION_EX                0
+                        198     UNPACK_SEQUENCE                 2
+                        200     LOAD_FAST                       2: df
+                        202     LOAD_CONST                      21: 'Departamento Venta'
+                        204     STORE_SUBSCR                    
+                        206     LOAD_FAST                       2: df
+                        208     LOAD_CONST                      22: 'Depa'
+                        210     STORE_SUBSCR                    
+                        212     LOAD_GLOBAL                     17: zip
+                        214     LOAD_FAST                       2: df
+                        216     LOAD_ATTR                       18: apply
+                        218     LOAD_CLOSURE                    0: self
+                        220     BUILD_TUPLE                     1
+                        222     LOAD_CONST                      23: <CODE> <lambda>
+                        224     LOAD_CONST                      19: 'Refacciones.__init__.<locals>.<lambda>'
+                        226     MAKE_FUNCTION                   8
+                        228     LOAD_CONST                      9: 1
+                        230     LOAD_CONST                      20: ('axis',)
+                        232     CALL_FUNCTION_KW                2
+                        234     CALL_FUNCTION_EX                0
+                        236     UNPACK_SEQUENCE                 2
+                        238     LOAD_FAST                       2: df
+                        240     LOAD_CONST                      21: 'Departamento Venta'
+                        242     STORE_SUBSCR                    
+                        244     LOAD_FAST                       2: df
+                        246     LOAD_CONST                      22: 'Depa'
+                        248     STORE_SUBSCR                    
+                        250     LOAD_CONST                      24: 'Refacc Mostrador'
+                        252     LOAD_FAST                       2: df
+                        254     LOAD_ATTR                       19: loc
+                        256     LOAD_FAST                       2: df
+                        258     LOAD_CONST                      22: 'Depa'
+                        260     BINARY_SUBSCR                   
+                        262     LOAD_CONST                      25: 'Mostrador'
+                        264     COMPARE_OP                      2 (==)
+                        266     LOAD_CONST                      26: 'Area'
+                        268     BUILD_TUPLE                     2
+                        270     STORE_SUBSCR                    
+                        272     LOAD_CONST                      27: 'Refacc Servicio'
+                        274     LOAD_FAST                       2: df
+                        276     LOAD_ATTR                       19: loc
+                        278     LOAD_FAST                       2: df
+                        280     LOAD_CONST                      22: 'Depa'
+                        282     BINARY_SUBSCR                   
+                        284     LOAD_CONST                      28: 'Servicio'
+                        286     COMPARE_OP                      2 (==)
+                        288     LOAD_CONST                      26: 'Area'
+                        290     BUILD_TUPLE                     2
+                        292     STORE_SUBSCR                    
+                        294     LOAD_FAST                       2: df
+                        296     LOAD_CONST                      29: 'Número Factura'
+                        298     BINARY_SUBSCR                   
+                        300     LOAD_METHOD                     20: map
+                        302     LOAD_GLOBAL                     21: str
+                        304     CALL_METHOD                     1
+                        306     LOAD_FAST                       2: df
+                        308     LOAD_CONST                      30: 'Serie Factura'
+                        310     BINARY_SUBSCR                   
+                        312     LOAD_METHOD                     20: map
+                        314     LOAD_GLOBAL                     21: str
+                        316     CALL_METHOD                     1
+                        318     BINARY_ADD                      
+                        320     STORE_FAST                      4: column_bill_number
+                        322     LOAD_FAST                       2: df
+                        324     LOAD_ATTR                       9: drop
+                        326     LOAD_CONST                      29: 'Número Factura'
+                        328     LOAD_CONST                      30: 'Serie Factura'
+                        330     BUILD_LIST                      2
+                        332     LOAD_CONST                      9: 1
+                        334     LOAD_CONST                      6: True
+                        336     LOAD_CONST                      10: ('axis', 'inplace')
+                        338     CALL_FUNCTION_KW                3
+                        340     POP_TOP                         
+                        342     LOAD_FAST                       2: df
+                        344     LOAD_ATTR                       22: insert
+                        346     LOAD_CONST                      31: 3
+                        348     LOAD_CONST                      29: 'Número Factura'
+                        350     LOAD_FAST                       4: column_bill_number
+                        352     LOAD_CONST                      32: False
+                        354     LOAD_CONST                      33: ('loc', 'column', 'value', 'allow_duplicates')
+                        356     CALL_FUNCTION_KW                4
+                        358     POP_TOP                         
+                        360     LOAD_FAST                       2: df
+                        362     LOAD_ATTR                       12: select_dtypes
+                        364     LOAD_GLOBAL                     23: bool
+                        366     LOAD_CONST                      14: ('include',)
+                        368     CALL_FUNCTION_KW                1
+                        370     LOAD_ATTR                       10: columns
+                        372     LOAD_METHOD                     24: tolist
+                        374     CALL_METHOD                     0
+                        376     STORE_FAST                      5: columnas_bol
+                        378     LOAD_FAST                       2: df
+                        380     LOAD_FAST                       5: columnas_bol
+                        382     BINARY_SUBSCR                   
+                        384     LOAD_METHOD                     25: astype
+                        386     LOAD_GLOBAL                     21: str
+                        388     CALL_METHOD                     1
+                        390     LOAD_FAST                       2: df
+                        392     LOAD_FAST                       5: columnas_bol
+                        394     STORE_SUBSCR                    
+                        396     LOAD_GLOBAL                     1: os
+                        398     LOAD_ATTR                       2: path
+                        400     LOAD_METHOD                     26: basename
+                        402     LOAD_GLOBAL                     4: Variables
+                        404     CALL_FUNCTION                   0
+                        406     LOAD_METHOD                     27: comprobar_reporte_documento_rutas
+                        408     LOAD_DEREF                      0: self
+                        410     LOAD_ATTR                       0: nombre_doc
+                        412     CALL_METHOD                     1
+                        414     CALL_METHOD                     1
+                        416     LOAD_METHOD                     28: split
+                        418     LOAD_CONST                      34: '.'
+                        420     CALL_METHOD                     1
+                        422     LOAD_CONST                      9: 1
+                        424     BINARY_SUBSCR                   
+                        426     LOAD_DEREF                      0: self
+                        428     LOAD_ATTR                       0: nombre_doc
+                        430     LOAD_METHOD                     28: split
+                        432     LOAD_CONST                      34: '.'
+                        434     CALL_METHOD                     1
+                        436     LOAD_CONST                      9: 1
+                        438     BINARY_SUBSCR                   
+                        440     COMPARE_OP                      2 (==)
+                        442     POP_JUMP_IF_FALSE               236 (to 472)
+                        444     LOAD_FAST                       2: df
+                        446     LOAD_ATTR                       29: to_excel
+                        448     LOAD_GLOBAL                     4: Variables
+                        450     CALL_FUNCTION                   0
+                        452     LOAD_METHOD                     27: comprobar_reporte_documento_rutas
+                        454     LOAD_DEREF                      0: self
+                        456     LOAD_ATTR                       0: nombre_doc
+                        458     CALL_METHOD                     1
+                        460     LOAD_CONST                      32: False
+                        462     LOAD_CONST                      35: ('index',)
+                        464     CALL_FUNCTION_KW                2
+                        466     POP_TOP                         
+                        468     LOAD_CONST                      0: None
+                        470     RETURN_VALUE                    
+                        472     LOAD_FAST                       2: df
+                        474     LOAD_ATTR                       30: to_csv
+                        476     LOAD_GLOBAL                     4: Variables
+                        478     CALL_FUNCTION                   0
+                        480     LOAD_METHOD                     27: comprobar_reporte_documento_rutas
+                        482     LOAD_DEREF                      0: self
+                        484     LOAD_ATTR                       0: nombre_doc
+                        486     CALL_METHOD                     1
+                        488     LOAD_CONST                      36: 'utf-8'
+                        490     LOAD_CONST                      32: False
+                        492     LOAD_CONST                      37: ('encoding', 'index')
+                        494     CALL_FUNCTION_KW                3
+                        496     POP_TOP                         
+                        498     LOAD_CONST                      0: None
+                        500     RETURN_VALUE                    
+                'Refacciones.__init__'
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\OneDrive - Kenworth Del este\Documentos\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Refacciones.py
+                    Object Name: Clasificacion_departamentos_refacciones
+                    Arg Count: 3
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Locals: 5
+                    Stack Size: 3
+                    Flags: 0x00000043 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NOFREE)
+                    [Names]
+                        'lower'
+                        'title'
+                    [Var Names]
+                        'self'
+                        'valor_sucursal'
+                        'valor_departamento_documento'
+                        'departamento_venta'
+                        'depa'
+                    [Free Vars]
+                    [Cell Vars]
+                    [Constants]
+                        None
+                        'matamoros'
+                        'refacciones'
+                        'Mostrador '
+                        'Mostrador'
+                        'trp acuña'
+                        'Mostrador TRP Acuña'
+                        'poza rica'
+                        'nuevo laredo (matriz)'
+                        'Mostrador NL Matriz'
+                        'trp nava'
+                        'Mostrador TRP Nava'
+                        'valle hermoso'
+                        'piedras negras'
+                        'trp reynosa'
+                        'Mostrador TRP Reynosa'
+                        'trp nuevo laredo'
+                        'Mostrador TRP Nuevo Laredo'
+                        'nuevo laredo (aeropuerto)'
+                        'Mostrador NL Aeropuerto'
+                        'reynosa'
+                    [Disassembly]
+                        0       LOAD_CONST                      0: None
+                        2       STORE_FAST                      3: departamento_venta
+                        4       LOAD_CONST                      0: None
+                        6       STORE_FAST                      4: depa
+                        8       LOAD_FAST                       1: valor_sucursal
+                        10      LOAD_METHOD                     0: lower
+                        12      CALL_METHOD                     0
+                        14      LOAD_CONST                      1: 'matamoros'
+                        16      COMPARE_OP                      2 (==)
+                        18      POP_JUMP_IF_FALSE               28 (to 56)
+                        20      LOAD_FAST                       2: valor_departamento_documento
+                        22      LOAD_METHOD                     0: lower
+                        24      CALL_METHOD                     0
+                        26      LOAD_CONST                      2: 'refacciones'
+                        28      COMPARE_OP                      2 (==)
+                        30      POP_JUMP_IF_FALSE               28 (to 56)
+                        32      LOAD_CONST                      3: 'Mostrador '
+                        34      LOAD_FAST                       1: valor_sucursal
+                        36      LOAD_METHOD                     1: title
+                        38      CALL_METHOD                     0
+                        40      BINARY_ADD                      
+                        42      STORE_FAST                      3: departamento_venta
+                        44      LOAD_CONST                      4: 'Mostrador'
+                        46      STORE_FAST                      4: depa
+                        48      LOAD_FAST                       3: departamento_venta
+                        50      LOAD_FAST                       4: depa
+                        52      BUILD_TUPLE                     2
+                        54      RETURN_VALUE                    
+                        56      LOAD_FAST                       1: valor_sucursal
+                        58      LOAD_METHOD                     0: lower
+                        60      CALL_METHOD                     0
+                        62      LOAD_CONST                      5: 'trp acuña'
+                        64      COMPARE_OP                      2 (==)
+                        66      POP_JUMP_IF_FALSE               48 (to 96)
+                        68      LOAD_FAST                       2: valor_departamento_documento
+                        70      LOAD_METHOD                     0: lower
+                        72      CALL_METHOD                     0
+                        74      LOAD_CONST                      2: 'refacciones'
+                        76      COMPARE_OP                      2 (==)
+                        78      POP_JUMP_IF_FALSE               48 (to 96)
+                        80      LOAD_CONST                      6: 'Mostrador TRP Acuña'
+                        82      STORE_FAST                      3: departamento_venta
+                        84      LOAD_CONST                      4: 'Mostrador'
+                        86      STORE_FAST                      4: depa
+                        88      LOAD_FAST                       3: departamento_venta
+                        90      LOAD_FAST                       4: depa
+                        92      BUILD_TUPLE                     2
+                        94      RETURN_VALUE                    
+                        96      LOAD_FAST                       1: valor_sucursal
+                        98      LOAD_METHOD                     0: lower
+                        100     CALL_METHOD                     0
+                        102     LOAD_CONST                      7: 'poza rica'
+                        104     COMPARE_OP                      2 (==)
+                        106     POP_JUMP_IF_FALSE               72 (to 144)
+                        108     LOAD_FAST                       2: valor_departamento_documento
+                        110     LOAD_METHOD                     0: lower
+                        112     CALL_METHOD                     0
+                        114     LOAD_CONST                      2: 'refacciones'
+                        116     COMPARE_OP                      2 (==)
+                        118     POP_JUMP_IF_FALSE               72 (to 144)
+                        120     LOAD_CONST                      3: 'Mostrador '
+                        122     LOAD_FAST                       1: valor_sucursal
+                        124     LOAD_METHOD                     1: title
+                        126     CALL_METHOD                     0
+                        128     BINARY_ADD                      
+                        130     STORE_FAST                      3: departamento_venta
+                        132     LOAD_CONST                      4: 'Mostrador'
+                        134     STORE_FAST                      4: depa
+                        136     LOAD_FAST                       3: departamento_venta
+                        138     LOAD_FAST                       4: depa
+                        140     BUILD_TUPLE                     2
+                        142     RETURN_VALUE                    
+                        144     LOAD_FAST                       1: valor_sucursal
+                        146     LOAD_METHOD                     0: lower
+                        148     CALL_METHOD                     0
+                        150     LOAD_CONST                      8: 'nuevo laredo (matriz)'
+                        152     COMPARE_OP                      2 (==)
+                        154     POP_JUMP_IF_FALSE               92 (to 184)
+                        156     LOAD_FAST                       2: valor_departamento_documento
+                        158     LOAD_METHOD                     0: lower
+                        160     CALL_METHOD                     0
+                        162     LOAD_CONST                      2: 'refacciones'
+                        164     COMPARE_OP                      2 (==)
+                        166     POP_JUMP_IF_FALSE               92 (to 184)
+                        168     LOAD_CONST                      9: 'Mostrador NL Matriz'
+                        170     STORE_FAST                      3: departamento_venta
+                        172     LOAD_CONST                      4: 'Mostrador'
+                        174     STORE_FAST                      4: depa
+                        176     LOAD_FAST                       3: departamento_venta
+                        178     LOAD_FAST                       4: depa
+                        180     BUILD_TUPLE                     2
+                        182     RETURN_VALUE                    
+                        184     LOAD_FAST                       1: valor_sucursal
+                        186     LOAD_METHOD                     0: lower
+                        188     CALL_METHOD                     0
+                        190     LOAD_CONST                      10: 'trp nava'
+                        192     COMPARE_OP                      2 (==)
+                        194     POP_JUMP_IF_FALSE               112 (to 224)
+                        196     LOAD_FAST                       2: valor_departamento_documento
+                        198     LOAD_METHOD                     0: lower
+                        200     CALL_METHOD                     0
+                        202     LOAD_CONST                      2: 'refacciones'
+                        204     COMPARE_OP                      2 (==)
+                        206     POP_JUMP_IF_FALSE               112 (to 224)
+                        208     LOAD_CONST                      11: 'Mostrador TRP Nava'
+                        210     STORE_FAST                      3: departamento_venta
+                        212     LOAD_CONST                      4: 'Mostrador'
+                        214     STORE_FAST                      4: depa
+                        216     LOAD_FAST                       3: departamento_venta
+                        218     LOAD_FAST                       4: depa
+                        220     BUILD_TUPLE                     2
+                        222     RETURN_VALUE                    
+                        224     LOAD_FAST                       1: valor_sucursal
+                        226     LOAD_METHOD                     0: lower
+                        228     CALL_METHOD                     0
+                        230     LOAD_CONST                      12: 'valle hermoso'
+                        232     COMPARE_OP                      2 (==)
+                        234     POP_JUMP_IF_FALSE               136 (to 272)
+                        236     LOAD_FAST                       2: valor_departamento_documento
+                        238     LOAD_METHOD                     0: lower
+                        240     CALL_METHOD                     0
+                        242     LOAD_CONST                      2: 'refacciones'
+                        244     COMPARE_OP                      2 (==)
+                        246     POP_JUMP_IF_FALSE               136 (to 272)
+                        248     LOAD_CONST                      3: 'Mostrador '
+                        250     LOAD_FAST                       1: valor_sucursal
+                        252     LOAD_METHOD                     1: title
+                        254     CALL_METHOD                     0
+                        256     BINARY_ADD                      
+                        258     STORE_FAST                      3: departamento_venta
+                        260     LOAD_CONST                      4: 'Mostrador'
+                        262     STORE_FAST                      4: depa
+                        264     LOAD_FAST                       3: departamento_venta
+                        266     LOAD_FAST                       4: depa
+                        268     BUILD_TUPLE                     2
+                        270     RETURN_VALUE                    
+                        272     LOAD_FAST                       1: valor_sucursal
+                        274     LOAD_METHOD                     0: lower
+                        276     CALL_METHOD                     0
+                        278     LOAD_CONST                      13: 'piedras negras'
+                        280     COMPARE_OP                      2 (==)
+                        282     POP_JUMP_IF_FALSE               160 (to 320)
+                        284     LOAD_FAST                       2: valor_departamento_documento
+                        286     LOAD_METHOD                     0: lower
+                        288     CALL_METHOD                     0
+                        290     LOAD_CONST                      2: 'refacciones'
+                        292     COMPARE_OP                      2 (==)
+                        294     POP_JUMP_IF_FALSE               160 (to 320)
+                        296     LOAD_CONST                      3: 'Mostrador '
+                        298     LOAD_FAST                       1: valor_sucursal
+                        300     LOAD_METHOD                     1: title
+                        302     CALL_METHOD                     0
+                        304     BINARY_ADD                      
+                        306     STORE_FAST                      3: departamento_venta
+                        308     LOAD_CONST                      4: 'Mostrador'
+                        310     STORE_FAST                      4: depa
+                        312     LOAD_FAST                       3: departamento_venta
+                        314     LOAD_FAST                       4: depa
+                        316     BUILD_TUPLE                     2
+                        318     RETURN_VALUE                    
+                        320     LOAD_FAST                       1: valor_sucursal
+                        322     LOAD_METHOD                     0: lower
+                        324     CALL_METHOD                     0
+                        326     LOAD_CONST                      14: 'trp reynosa'
+                        328     COMPARE_OP                      2 (==)
+                        330     POP_JUMP_IF_FALSE               180 (to 360)
+                        332     LOAD_FAST                       2: valor_departamento_documento
+                        334     LOAD_METHOD                     0: lower
+                        336     CALL_METHOD                     0
+                        338     LOAD_CONST                      2: 'refacciones'
+                        340     COMPARE_OP                      2 (==)
+                        342     POP_JUMP_IF_FALSE               180 (to 360)
+                        344     LOAD_CONST                      15: 'Mostrador TRP Reynosa'
+                        346     STORE_FAST                      3: departamento_venta
+                        348     LOAD_CONST                      4: 'Mostrador'
+                        350     STORE_FAST                      4: depa
+                        352     LOAD_FAST                       3: departamento_venta
+                        354     LOAD_FAST                       4: depa
+                        356     BUILD_TUPLE                     2
+                        358     RETURN_VALUE                    
+                        360     LOAD_FAST                       1: valor_sucursal
+                        362     LOAD_METHOD                     0: lower
+                        364     CALL_METHOD                     0
+                        366     LOAD_CONST                      16: 'trp nuevo laredo'
+                        368     COMPARE_OP                      2 (==)
+                        370     POP_JUMP_IF_FALSE               200 (to 400)
+                        372     LOAD_FAST                       2: valor_departamento_documento
+                        374     LOAD_METHOD                     0: lower
+                        376     CALL_METHOD                     0
+                        378     LOAD_CONST                      2: 'refacciones'
+                        380     COMPARE_OP                      2 (==)
+                        382     POP_JUMP_IF_FALSE               200 (to 400)
+                        384     LOAD_CONST                      17: 'Mostrador TRP Nuevo Laredo'
+                        386     STORE_FAST                      3: departamento_venta
+                        388     LOAD_CONST                      4: 'Mostrador'
+                        390     STORE_FAST                      4: depa
+                        392     LOAD_FAST                       3: departamento_venta
+                        394     LOAD_FAST                       4: depa
+                        396     BUILD_TUPLE                     2
+                        398     RETURN_VALUE                    
+                        400     LOAD_FAST                       1: valor_sucursal
+                        402     LOAD_METHOD                     0: lower
+                        404     CALL_METHOD                     0
+                        406     LOAD_CONST                      18: 'nuevo laredo (aeropuerto)'
+                        408     COMPARE_OP                      2 (==)
+                        410     POP_JUMP_IF_FALSE               220 (to 440)
+                        412     LOAD_FAST                       2: valor_departamento_documento
+                        414     LOAD_METHOD                     0: lower
+                        416     CALL_METHOD                     0
+                        418     LOAD_CONST                      2: 'refacciones'
+                        420     COMPARE_OP                      2 (==)
+                        422     POP_JUMP_IF_FALSE               220 (to 440)
+                        424     LOAD_CONST                      19: 'Mostrador NL Aeropuerto'
+                        426     STORE_FAST                      3: departamento_venta
+                        428     LOAD_CONST                      4: 'Mostrador'
+                        430     STORE_FAST                      4: depa
+                        432     LOAD_FAST                       3: departamento_venta
+                        434     LOAD_FAST                       4: depa
+                        436     BUILD_TUPLE                     2
+                        438     RETURN_VALUE                    
+                        440     LOAD_FAST                       1: valor_sucursal
+                        442     LOAD_METHOD                     0: lower
+                        444     CALL_METHOD                     0
+                        446     LOAD_CONST                      20: 'reynosa'
+                        448     COMPARE_OP                      2 (==)
+                        450     POP_JUMP_IF_FALSE               240 (to 480)
+                        452     LOAD_FAST                       2: valor_departamento_documento
+                        454     LOAD_METHOD                     0: lower
+                        456     CALL_METHOD                     0
+                        458     LOAD_CONST                      2: 'refacciones'
+                        460     COMPARE_OP                      2 (==)
+                        462     POP_JUMP_IF_FALSE               240 (to 480)
+                        464     LOAD_CONST                      3: 'Mostrador '
+                        466     LOAD_FAST                       1: valor_sucursal
+                        468     LOAD_METHOD                     1: title
+                        470     CALL_METHOD                     0
+                        472     BINARY_ADD                      
+                        474     STORE_FAST                      3: departamento_venta
+                        476     LOAD_CONST                      4: 'Mostrador'
+                        478     STORE_FAST                      4: depa
+                        480     LOAD_FAST                       3: departamento_venta
+                        482     LOAD_FAST                       4: depa
+                        484     BUILD_TUPLE                     2
+                        486     RETURN_VALUE                    
+                'Refacciones.Clasificacion_departamentos_refacciones'
+                [Code]
+                    File Name: c:\Users\Angel Rodriguez\OneDrive - Kenworth Del este\Documentos\LUIS_ANGEL_VALLEJO\programakw\App\Reports_Logic\Rio_Bravo\Logica_Reportes\Refacciones.py
+                    Object Name: Clasificacion_departamentos_servicio
+                    Arg Count: 5
+                    Pos Only Arg Count: 0
+                    KW Only Arg Count: 0
+                    Locals: 5
+                    Stack Size: 3
+                    Flags: 0x00000043 (CO_OPTIMIZED | CO_NEWLOCALS | CO_NOFREE)
+                    [Names]
+                        'lower'
+                        'title'
+                    [Var Names]
+                        'self'
+                        'valor_sucursal'
+                        'valor_departamento_documento'
+                        'departamento_venta'
+                        'depa'
+                    [Free Vars]
+                    [Cell Vars]
+                    [Constants]
+                        None
+                        'matamoros'
+                        'taller de servicio'
+                        'Servicio '
+                        'Servicio'
+                        'trp acuña'
+                        'Servicio TRP Acuña'
+                        'poza rica'
+                        'nuevo laredo (matriz)'
+                        'Servicio NL Matriz'
+                        'trp nava'
+                        'Servicio TRP Nava'
+                        'valle hermoso'
+                        'piedras negras'
+                        'trp reynosa'
+                        'Servicio TRP Reynosa'
+                        'trp nuevo laredo'
+                        'Servicio TRP Nuevo Laredo'
+                        'nuevo laredo (aeropuerto)'
+                        'Servicio NL Aeropuerto'
+                        'reynosa'
+                    [Disassembly]
+                        0       LOAD_FAST                       1: valor_sucursal
+                        2       LOAD_METHOD                     0: lower
+                        4       CALL_METHOD                     0
+                        6       LOAD_CONST                      1: 'matamoros'
+                        8       COMPARE_OP                      2 (==)
+                        10      POP_JUMP_IF_FALSE               24 (to 48)
+                        12      LOAD_FAST                       2: valor_departamento_documento
+                        14      LOAD_METHOD                     0: lower
+                        16      CALL_METHOD                     0
+                        18      LOAD_CONST                      2: 'taller de servicio'
+                        20      COMPARE_OP                      2 (==)
+                        22      POP_JUMP_IF_FALSE               24 (to 48)
+                        24      LOAD_CONST                      3: 'Servicio '
+                        26      LOAD_FAST                       1: valor_sucursal
+                        28      LOAD_METHOD                     1: title
+                        30      CALL_METHOD                     0
+                        32      BINARY_ADD                      
+                        34      STORE_FAST                      3: departamento_venta
+                        36      LOAD_CONST                      4: 'Servicio'
+                        38      STORE_FAST                      4: depa
+                        40      LOAD_FAST                       3: departamento_venta
+                        42      LOAD_FAST                       4: depa
+                        44      BUILD_TUPLE                     2
+                        46      RETURN_VALUE                    
+                        48      LOAD_FAST                       1: valor_sucursal
+                        50      LOAD_METHOD                     0: lower
+                        52      CALL_METHOD                     0
+                        54      LOAD_CONST                      5: 'trp acuña'
+                        56      COMPARE_OP                      2 (==)
+                        58      POP_JUMP_IF_FALSE               44 (to 88)
+                        60      LOAD_FAST                       2: valor_departamento_documento
+                        62      LOAD_METHOD                     0: lower
+                        64      CALL_METHOD                     0
+                        66      LOAD_CONST                      2: 'taller de servicio'
+                        68      COMPARE_OP                      2 (==)
+                        70      POP_JUMP_IF_FALSE               44 (to 88)
+                        72      LOAD_CONST                      6: 'Servicio TRP Acuña'
+                        74      STORE_FAST                      3: departamento_venta
+                        76      LOAD_CONST                      4: 'Servicio'
+                        78      STORE_FAST                      4: depa
+                        80      LOAD_FAST                       3: departamento_venta
+                        82      LOAD_FAST                       4: depa
+                        84      BUILD_TUPLE                     2
+                        86      RETURN_VALUE                    
+                        88      LOAD_FAST                       1: valor_sucursal
+                        90      LOAD_METHOD                     0: lower
+                        92      CALL_METHOD                     0
+                        94      LOAD_CONST                      7: 'poza rica'
+                        96      COMPARE_OP                      2 (==)
+                        98      POP_JUMP_IF_FALSE               68 (to 136)
+                        100     LOAD_FAST                       2: valor_departamento_documento
+                        102     LOAD_METHOD                     0: lower
+                        104     CALL_METHOD                     0
+                        106     LOAD_CONST                      2: 'taller de servicio'
+                        108     COMPARE_OP                      2 (==)
+                        110     POP_JUMP_IF_FALSE               68 (to 136)
+                        112     LOAD_CONST                      3: 'Servicio '
+                        114     LOAD_FAST                       1: valor_sucursal
+                        116     LOAD_METHOD                     1: title
+                        118     CALL_METHOD                     0
+                        120     BINARY_ADD                      
+                        122     STORE_FAST                      3: departamento_venta
+                        124     LOAD_CONST                      4: 'Servicio'
+                        126     STORE_FAST                      4: depa
+                        128     LOAD_FAST                       3: departamento_venta
+                        130     LOAD_FAST                       4: depa
+                        132     BUILD_TUPLE                     2
+                        134     RETURN_VALUE                    
+                        136     LOAD_FAST                       1: valor_sucursal
+                        138     LOAD_METHOD                     0: lower
+                        140     CALL_METHOD                     0
+                        142     LOAD_CONST                      8: 'nuevo laredo (matriz)'
+                        144     COMPARE_OP                      2 (==)
+                        146     POP_JUMP_IF_FALSE               88 (to 176)
+                        148     LOAD_FAST                       2: valor_departamento_documento
+                        150     LOAD_METHOD                     0: lower
+                        152     CALL_METHOD                     0
+                        154     LOAD_CONST                      2: 'taller de servicio'
+                        156     COMPARE_OP                      2 (==)
+                        158     POP_JUMP_IF_FALSE               88 (to 176)
+                        160     LOAD_CONST                      9: 'Servicio NL Matriz'
+                        162     STORE_FAST                      3: departamento_venta
+                        164     LOAD_CONST                      4: 'Servicio'
+                        166     STORE_FAST                      4: depa
+                        168     LOAD_FAST                       3: departamento_venta
+                        170     LOAD_FAST                       4: depa
+                        172     BUILD_TUPLE                     2
+                        174     RETURN_VALUE                    
+                        176     LOAD_FAST                       1: valor_sucursal
+                        178     LOAD_METHOD                     0: lower
+                        180     CALL_METHOD                     0
+                        182     LOAD_CONST                      10: 'trp nava'
+                        184     COMPARE_OP                      2 (==)
+                        186     POP_JUMP_IF_FALSE               108 (to 216)
+                        188     LOAD_FAST                       2: valor_departamento_documento
+                        190     LOAD_METHOD                     0: lower
+                        192     CALL_METHOD                     0
+                        194     LOAD_CONST                      2: 'taller de servicio'
+                        196     COMPARE_OP                      2 (==)
+                        198     POP_JUMP_IF_FALSE               108 (to 216)
+                        200     LOAD_CONST                      11: 'Servicio TRP Nava'
+                        202     STORE_FAST                      3: departamento_venta
+                        204     LOAD_CONST                      4: 'Servicio'
+                        206     STORE_FAST                      4: depa
+                        208     LOAD_FAST                       3: departamento_venta
+                        210     LOAD_FAST                       4: depa
+                        212     BUILD_TUPLE                     2
+                        214     RETURN_VALUE                    
+                        216     LOAD_FAST                       1: valor_sucursal
+                        218     LOAD_METHOD                     0: lower
+                        220     CALL_METHOD                     0
+                        222     LOAD_CONST                      12: 'valle hermoso'
+                        224     COMPARE_OP                      2 (==)
+                        226     POP_JUMP_IF_FALSE               132 (to 264)
+                        228     LOAD_FAST                       2: valor_departamento_documento
+                        230     LOAD_METHOD                     0: lower
+                        232     CALL_METHOD                     0
+                        234     LOAD_CONST                      2: 'taller de servicio'
+                        236     COMPARE_OP                      2 (==)
+                        238     POP_JUMP_IF_FALSE               132 (to 264)
+                        240     LOAD_CONST                      3: 'Servicio '
+                        242     LOAD_FAST                       1: valor_sucursal
+                        244     LOAD_METHOD                     1: title
+                        246     CALL_METHOD                     0
+                        248     BINARY_ADD                      
+                        250     STORE_FAST                      3: departamento_venta
+                        252     LOAD_CONST                      4: 'Servicio'
+                        254     STORE_FAST                      4: depa
+                        256     LOAD_FAST                       3: departamento_venta
+                        258     LOAD_FAST                       4: depa
+                        260     BUILD_TUPLE                     2
+                        262     RETURN_VALUE                    
+                        264     LOAD_FAST                       1: valor_sucursal
+                        266     LOAD_METHOD                     0: lower
+                        268     CALL_METHOD                     0
+                        270     LOAD_CONST                      13: 'piedras negras'
+                        272     COMPARE_OP                      2 (==)
+                        274     POP_JUMP_IF_FALSE               156 (to 312)
+                        276     LOAD_FAST                       2: valor_departamento_documento
+                        278     LOAD_METHOD                     0: lower
+                        280     CALL_METHOD                     0
+                        282     LOAD_CONST                      2: 'taller de servicio'
+                        284     COMPARE_OP                      2 (==)
+                        286     POP_JUMP_IF_FALSE               156 (to 312)
+                        288     LOAD_CONST                      3: 'Servicio '
+                        290     LOAD_FAST                       1: valor_sucursal
+                        292     LOAD_METHOD                     1: title
+                        294     CALL_METHOD                     0
+                        296     BINARY_ADD                      
+                        298     STORE_FAST                      3: departamento_venta
+                        300     LOAD_CONST                      4: 'Servicio'
+                        302     STORE_FAST                      4: depa
+                        304     LOAD_FAST                       3: departamento_venta
+                        306     LOAD_FAST                       4: depa
+                        308     BUILD_TUPLE                     2
+                        310     RETURN_VALUE                    
+                        312     LOAD_FAST                       1: valor_sucursal
+                        314     LOAD_METHOD                     0: lower
+                        316     CALL_METHOD                     0
+                        318     LOAD_CONST                      14: 'trp reynosa'
+                        320     COMPARE_OP                      2 (==)
+                        322     POP_JUMP_IF_FALSE               176 (to 352)
+                        324     LOAD_FAST                       2: valor_departamento_documento
+                        326     LOAD_METHOD                     0: lower
+                        328     CALL_METHOD                     0
+                        330     LOAD_CONST                      2: 'taller de servicio'
+                        332     COMPARE_OP                      2 (==)
+                        334     POP_JUMP_IF_FALSE               176 (to 352)
+                        336     LOAD_CONST                      15: 'Servicio TRP Reynosa'
+                        338     STORE_FAST                      3: departamento_venta
+                        340     LOAD_CONST                      4: 'Servicio'
+                        342     STORE_FAST                      4: depa
+                        344     LOAD_FAST                       3: departamento_venta
+                        346     LOAD_FAST                       4: depa
+                        348     BUILD_TUPLE                     2
+                        350     RETURN_VALUE                    
+                        352     LOAD_FAST                       1: valor_sucursal
+                        354     LOAD_METHOD                     0: lower
+                        356     CALL_METHOD                     0
+                        358     LOAD_CONST                      16: 'trp nuevo laredo'
+                        360     COMPARE_OP                      2 (==)
+                        362     POP_JUMP_IF_FALSE               196 (to 392)
+                        364     LOAD_FAST                       2: valor_departamento_documento
+                        366     LOAD_METHOD                     0: lower
+                        368     CALL_METHOD                     0
+                        370     LOAD_CONST                      2: 'taller de servicio'
+                        372     COMPARE_OP                      2 (==)
+                        374     POP_JUMP_IF_FALSE               196 (to 392)
+                        376     LOAD_CONST                      17: 'Servicio TRP Nuevo Laredo'
+                        378     STORE_FAST                      3: departamento_venta
+                        380     LOAD_CONST                      4: 'Servicio'
+                        382     STORE_FAST                      4: depa
+                        384     LOAD_FAST                       3: departamento_venta
+                        386     LOAD_FAST                       4: depa
+                        388     BUILD_TUPLE                     2
+                        390     RETURN_VALUE                    
+                        392     LOAD_FAST                       1: valor_sucursal
+                        394     LOAD_METHOD                     0: lower
+                        396     CALL_METHOD                     0
+                        398     LOAD_CONST                      18: 'nuevo laredo (aeropuerto)'
+                        400     COMPARE_OP                      2 (==)
+                        402     POP_JUMP_IF_FALSE               216 (to 432)
+                        404     LOAD_FAST                       2: valor_departamento_documento
+                        406     LOAD_METHOD                     0: lower
+                        408     CALL_METHOD                     0
+                        410     LOAD_CONST                      2: 'taller de servicio'
+                        412     COMPARE_OP                      2 (==)
+                        414     POP_JUMP_IF_FALSE               216 (to 432)
+                        416     LOAD_CONST                      19: 'Servicio NL Aeropuerto'
+                        418     STORE_FAST                      3: departamento_venta
+                        420     LOAD_CONST                      4: 'Servicio'
+                        422     STORE_FAST                      4: depa
+                        424     LOAD_FAST                       3: departamento_venta
+                        426     LOAD_FAST                       4: depa
+                        428     BUILD_TUPLE                     2
+                        430     RETURN_VALUE                    
+                        432     LOAD_FAST                       1: valor_sucursal
+                        434     LOAD_METHOD                     0: lower
+                        436     CALL_METHOD                     0
+                        438     LOAD_CONST                      20: 'reynosa'
+                        440     COMPARE_OP                      2 (==)
+                        442     POP_JUMP_IF_FALSE               236 (to 472)
+                        444     LOAD_FAST                       2: valor_departamento_documento
+                        446     LOAD_METHOD                     0: lower
+                        448     CALL_METHOD                     0
+                        450     LOAD_CONST                      2: 'taller de servicio'
+                        452     COMPARE_OP                      2 (==)
+                        454     POP_JUMP_IF_FALSE               236 (to 472)
+                        456     LOAD_CONST                      3: 'Servicio '
+                        458     LOAD_FAST                       1: valor_sucursal
+                        460     LOAD_METHOD                     1: title
+                        462     CALL_METHOD                     0
+                        464     BINARY_ADD                      
+                        466     STORE_FAST                      3: departamento_venta
+                        468     LOAD_CONST                      4: 'Servicio'
+                        470     STORE_FAST                      4: depa
+                        472     LOAD_FAST                       3: departamento_venta
+                        474     LOAD_FAST                       4: depa
+                        476     BUILD_TUPLE                     2
+                        478     RETURN_VALUE                    
+                'Refacciones.Clasificacion_departamentos_servicio'
+                None
+            [Disassembly]
+                0       LOAD_NAME                       0: __name__
+                2       STORE_NAME                      1: __module__
+                4       LOAD_CONST                      0: 'Refacciones'
+                6       STORE_NAME                      2: __qualname__
+                8       LOAD_CONST                      1: <CODE> __init__
+                10      LOAD_CONST                      2: 'Refacciones.__init__'
+                12      MAKE_FUNCTION                   0
+                14      STORE_NAME                      3: __init__
+                16      LOAD_CONST                      3: <CODE> Clasificacion_departamentos_refacciones
+                18      LOAD_CONST                      4: 'Refacciones.Clasificacion_departamentos_refacciones'
+                20      MAKE_FUNCTION                   0
+                22      STORE_NAME                      4: Clasificacion_departamentos_refacciones
+                24      LOAD_CONST                      5: <CODE> Clasificacion_departamentos_servicio
+                26      LOAD_CONST                      6: 'Refacciones.Clasificacion_departamentos_servicio'
+                28      MAKE_FUNCTION                   0
+                30      STORE_NAME                      5: Clasificacion_departamentos_servicio
+                32      LOAD_CONST                      7: None
+                34      RETURN_VALUE                    
+        'Refacciones'
+    [Disassembly]
+        0       LOAD_CONST                      0: 0
+        2       LOAD_CONST                      1: None
+        4       IMPORT_NAME                     0: os
+        6       STORE_NAME                      0: os
+        8       LOAD_CONST                      0: 0
+        10      LOAD_CONST                      1: None
+        12      IMPORT_NAME                     1: pandas
+        14      STORE_NAME                      2: pd
+        16      LOAD_CONST                      0: 0
+        18      LOAD_CONST                      2: ('*',)
+        20      IMPORT_NAME                     3: datetime
+        22      IMPORT_STAR                     
+        24      LOAD_CONST                      0: 0
+        26      LOAD_CONST                      3: ('Workbook',)
+        28      IMPORT_NAME                     4: openpyxl
+        30      IMPORT_FROM                     5: Workbook
+        32      STORE_NAME                      5: Workbook
+        34      POP_TOP                         
+        36      LOAD_CONST                      0: 0
+        38      LOAD_CONST                      4: ('dataframe_to_rows',)
+        40      IMPORT_NAME                     6: openpyxl.utils.dataframe
+        42      IMPORT_FROM                     7: dataframe_to_rows
+        44      STORE_NAME                      7: dataframe_to_rows
+        46      POP_TOP                         
+        48      LOAD_CONST                      5: 3
+        50      LOAD_CONST                      6: ('Variables',)
+        52      IMPORT_NAME                     8: globalModulesShare.ContenedorVariables
+        54      IMPORT_FROM                     9: Variables
+        56      STORE_NAME                      9: Variables
+        58      POP_TOP                         
+        60      LOAD_BUILD_CLASS                
+        62      LOAD_CONST                      7: <CODE> Refacciones
+        64      LOAD_CONST                      8: 'Refacciones'
+        66      MAKE_FUNCTION                   0
+        68      LOAD_CONST                      8: 'Refacciones'
+        70      LOAD_NAME                       9: Variables
+        72      CALL_FUNCTION                   3
+        74      STORE_NAME                      10: Refacciones
+        76      LOAD_CONST                      1: None
+        78      RETURN_VALUE                    
